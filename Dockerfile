@@ -1,4 +1,4 @@
-FROM oven/bun:1.4.5-alpine AS build
+FROM --platform=$BUILDPLATFORM oven/bun:1.4.5-alpine AS build
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml ./
@@ -10,7 +10,7 @@ COPY public/ ./public/
 COPY src/ ./src/
 COPY scripts/ ./scripts/
 COPY qa/model.test.ts ./qa/model.test.ts
-RUN bun run build
+RUN bun run test && bun run build
 
 FROM nginx:stable-alpine
 COPY deploy/nginx-gzip.conf /etc/nginx/conf.d/gzip.conf

@@ -24,14 +24,23 @@ bun run preview
 
 ## Запуск на сервере за HAProxy
 
-Docker устанавливает зависимости через pnpm, собирает атлас в Bun и переносит `dist` в образ Nginx. Nginx отдаёт файлы по HTTP на порту `80`. HAProxy принимает внешние запросы и завершает TLS.
+После каждого пуша в `master` GitHub Actions проверяет модель, собирает атлас и публикует образ в GHCR для `linux/amd64` и `linux/arm64`. Тег `latest` обновляется после успешной сборки. Тег `sha-<полный SHA коммита>` позволяет выбрать конкретную версию. Nginx отдаёт файлы по HTTP на порту `80`, а HAProxy принимает внешние запросы и завершает TLS.
 
-Если HAProxy запущен на том же хосте, опубликуйте порт контейнера на loopback-интерфейсе:
+Если HAProxy запущен на том же хосте, сохраните на сервере `compose.yaml`:
+
+```yaml
+services:
+  bmw-x1-f48-atlas:
+    image: ghcr.io/nazarukroman/bmw-x1-f48-atlas:latest
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:4180:80'
+```
+
+Для запуска и последующих обновлений выполните:
 
 ```sh
-docker build -t bmw-x1-f48-atlas .
-docker run -d --name bmw-x1-f48-atlas --restart unless-stopped \
-  -p 127.0.0.1:4180:80 bmw-x1-f48-atlas
+docker compose up -d --pull always
 ```
 
 Направьте нужный домен из существующего HTTPS frontend в этот backend:
@@ -43,9 +52,9 @@ backend bmw_xdrive_atlas
     server atlas 127.0.0.1:4180 check
 ```
 
-Если HAProxy тоже запущен в Docker, подключите атлас к общей сети через `--network` вместо `-p` и укажите в backend `bmw-x1-f48-atlas:80`. Для обновления адреса после пересоздания контейнера используйте Docker DNS в `resolvers` HAProxy.
+Если HAProxy тоже запущен в Docker, подключите сервис атласа к общей сети Compose и укажите в backend `bmw-x1-f48-atlas:80`. Секция `ports` в этой схеме не требуется. Для обновления адреса после пересоздания контейнера используйте Docker DNS в `resolvers` HAProxy.
 
-Из GitHub Container Registry (`ghcr.io`) можно скачивать готовый образ вместо сборки на сервере. Для обновлений используйте тег версии или SHA коммита.
+Для приватного пакета до первого скачивания войдите в GHCR токеном с правом `read:packages`.
 
 ## С чего начать
 
