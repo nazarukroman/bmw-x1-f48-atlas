@@ -9,7 +9,7 @@
     "skipLibCheck": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
-    "types": ["vite/client"]
+    "types": ["bun"]
   },
-  "include": ["src"]
+  "include": ["src", "scripts", "qa/model.test.ts"]
 }

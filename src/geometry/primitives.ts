@@ -1,4 +1,4 @@
-import * as T from 'three';
+import * as T from 'three/webgpu';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { SimFrame } from '../simulation';
@@ -6,7 +6,7 @@ import type { SimFrame } from '../simulation';
 export type XYZ = [number, number, number];
 export type Axis = 'x' | 'y' | 'z';
 export type Surface = 'shell' | 'lid';
-export type MakeUp = (frame: SimFrame, explode: number, fault: string | null, mode: string) => void;
+export type MakeUp = (frame: SimFrame, explode: number, showLoads: boolean) => void;
 export const tau = Math.PI * 2;
 export const v = (p: XYZ) => new T.Vector3(...p);
 const axes = { x: new T.Vector3(1, 0, 0), y: new T.Vector3(0, 1, 0), z: new T.Vector3(0, 0, 1) };
@@ -46,20 +46,12 @@ export function materials() {
     copper: metal(0xac7646, 0.45, 0.71),
     brass: metal(0xc7a15e, 0.35),
     steel: metal(0xd2dbdd, 0.21),
-    red: metal(0xdd522c, 0.69, 0.18),
     fluid: new T.MeshStandardMaterial({
       color: 0x43b6c8,
       roughness: 0.35,
       metalness: 0.25,
       transparent: true,
       opacity: 0.65,
-    }),
-    oil: new T.MeshStandardMaterial({
-      color: 0xce8547,
-      roughness: 0.16,
-      metalness: 0.15,
-      transparent: true,
-      opacity: 0.74,
     }),
     blue: metal(0x4b9ed8, 0.35, 0.5),
   };

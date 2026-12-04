@@ -1,9 +1,7 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from 'bun:test';
 
 import { parts } from '../src/catalog.ts';
-import { diagnose } from '../src/diagnostics.ts';
-import { faults } from '../src/faults.ts';
 import { differentialGearRatio, finalDriveRatio, initialFrame, scenarios, stepSimulation } from '../src/simulation.ts';
 import { sources } from '../src/sources.ts';
 
@@ -11,13 +9,13 @@ function near(actual: number, expected: number) {
   assert.ok(Math.abs(actual - expected) < 1e-8, `Expected ${actual} to be near ${expected}`);
 }
 
-function run(id: string, controls: Partial<(typeof scenarios)[number]['inputs']> = {}, faultId?: string) {
+function run(id: string, controls: Partial<(typeof scenarios)[number]['inputs']> = {}) {
   const scenario = scenarios.find((item) => item.id === id);
   assert.ok(scenario);
   const inputs = { ...scenario.inputs, ...controls };
   let frame = initialFrame();
   for (let tick = 0; tick < 600; tick++) {
-    frame = stepSimulation(frame, inputs, 1 / 60, id, faultId);
+    frame = stepSimulation(frame, inputs, 1 / 60, id);
   }
   return frame;
 }
@@ -47,7 +45,7 @@ test('an open coupling rolls from both ends; engine braking reverses load while 
   assert.ok(braking.leftAngle > 0 && braking.pinionAngle > 0);
 });
 
-test('cornering changes left and right speeds; pressure suppresses clutch slip and faults limit torque', () => {
+test('cornering changes left and right speeds and pressure suppresses clutch slip', () => {
   const leftTurn = run('corner', { steering: 230 });
   const rightTurn = run('corner', { steering: -230 });
   near(leftTurn.leftAngle, rightTurn.rightAngle);
@@ -55,15 +53,6 @@ test('cornering changes left and right speeds; pressure suppresses clutch slip a
   const open = run('front-slip', { manual: 0 });
   const locked = run('front-slip', { manual: 1 });
   assert.ok(open.inputAngle - open.pinionAngle > locked.inputAngle - locked.pinionAngle);
-  const pumpFault = run('front-slip', { manual: 1 }, 'pump-failure');
-  const circuitFault = run('front-slip', { manual: 1 }, 'low-pressure');
-  const worn = run('front-slip', { manual: 1 }, 'clutch-wear');
-  const disabled = run('front-slip', { manual: 1 }, 'control-failure');
-  assert.ok(pumpFault.pressure < locked.pressure && circuitFault.pressure < locked.pressure);
-  assert.ok(worn.rearLoad < locked.rearLoad);
-  near(worn.pressure, locked.pressure);
-  near(disabled.pumpAngle, 0);
-  near(disabled.rearLoad, 0);
 });
 
 test('the piston takes up clearance before the clutch can transmit any rear torque', () => {
@@ -79,17 +68,7 @@ test('the piston takes up clearance before the clutch can transmit any rear torq
   assert.ok(clamped.closure > 0 && clamped.rearLoad > 0);
 });
 
-test('the symptom guide can leave causes unranked, explain opposing evidence and suggest checks outside the rear axle', () => {
-  assert.deepEqual(diagnose({}), []);
-  assert.deepEqual(diagnose({ temperature: 'hot' }), []);
-  assert.equal(diagnose({ sound: 'whistle', rpm: 'yes', speed: 'no' })[0].part, 'engine');
-  assert.equal(diagnose({ errors: 'yes' })[0].part, 'ecu');
-  const road = diagnose({ sound: 'hum', speed: 'yes', turn: 'side', lift: 'yes' });
-  const wheel = road.find((item) => item.part === 'wheels');
-  assert.ok(wheel && wheel.for.length && wheel.against.length && wheel.check.length);
-});
-
-test('all catalog, fault and source references resolve; current and historical numbers are searchable records', () => {
+test('all catalog and source references resolve; current and historical numbers are searchable records', () => {
   const ids = new Set(parts.map((part) => part.id));
   const sourceIds = new Set(sources.map((source) => source.id));
   assert.equal(ids.size, parts.length);
@@ -98,11 +77,6 @@ test('all catalog, fault and source references resolve; current and historical n
     for (const id of part.related) assert.ok(ids.has(id), id);
     assert.ok(part.sources.length);
     for (const id of part.sources) assert.ok(sourceIds.has(id), id);
-  }
-  for (const fault of faults) {
-    assert.ok(fault.parts.length && fault.sources.length);
-    for (const id of fault.parts) assert.ok(ids.has(id), id);
-    for (const id of fault.sources) assert.ok(sourceIds.has(id), id);
   }
   const numbers = new Set(parts.flatMap((part) => [part.number, ...(part.supplies ?? []).map((item) => item.number)]));
   for (const number of [
@@ -152,7 +126,7 @@ test('rendered gears have matching contact directions and the inside wheels turn
   const zero = initialFrame();
   for (const steering of [-200, 200]) {
     const frame = stepSimulation(zero, { ...preset.inputs, steering }, 0.001, preset.id);
-    for (const update of vehicle.updates) update(frame, 0, null, 'cutaway');
+    for (const update of vehicle.updates) update(frame, 0, false);
     vehicle.root.updateMatrixWorld(true);
     const wheels = vehicle.parts.filter((part) => part.id === 'wheels');
     for (const front of [false, true]) {
@@ -177,7 +151,7 @@ test('rendered gears have matching contact directions and the inside wheels turn
   const pinionMarker = pinion.worldToLocal(contact.clone());
   const crownMarker = crown.worldToLocal(contact.clone());
   const frame = stepSimulation(zero, { ...preset.inputs, steering: 0 }, 0.001, preset.id);
-  for (const update of assembly.updates) update(frame, 0, null, 'cutaway');
+  for (const update of assembly.updates) update(frame, 0, false);
   const pinionTravel = pinion.localToWorld(pinionMarker).sub(contact);
   const crownTravel = crown.localToWorld(crownMarker).sub(contact);
   assert.ok(pinionTravel.length() > 0 && crownTravel.length() > 0);

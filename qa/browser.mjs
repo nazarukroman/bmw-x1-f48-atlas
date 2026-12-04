@@ -7,10 +7,11 @@ import { chromium } from 'playwright';
 const directory = join(dirname(fileURLToPath(import.meta.url)), 'screenshots');
 await mkdir(directory, { recursive: true });
 const address = process.env.ATLAS_URL || 'http://127.0.0.1:4178';
+const expectedRenderer = process.env.ATLAS_RENDERER || 'webgpu';
 const browser = await chromium.launch({
   channel: process.env.ATLAS_BROWSER || 'chrome',
   headless: true,
-  args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+  args: ['--enable-unsafe-webgpu', '--enable-webgl', '--enable-unsafe-swiftshader'],
 });
 const errors = [];
 const externalRequests = [];
@@ -40,15 +41,31 @@ async function setRange(name, value) {
 try {
   await page.goto(address);
   await page.locator('#scene[data-ready=true] canvas').waitFor({ timeout: 60000 });
+  assert.equal(await page.locator('#scene').getAttribute('data-renderer'), expectedRenderer);
+  assert.deepEqual(
+    await page.locator('[data-mode]').evaluateAll((buttons) => buttons.map((button) => button.dataset.mode)),
+    ['vehicle', 'assembly', 'simulation'],
+  );
   await page.evaluate(() => document.fonts.ready);
+  const canvasAtStart = await page.locator('#scene canvas').elementHandle();
+  assert.ok(canvasAtStart);
   await capture('01-construction');
   await page.locator('[data-view="assembled"]').click();
   await page.locator('[data-view="transparent"]').click();
   await setRange('explode', 75);
   assert.equal(await page.locator('[data-output=explode]').innerText(), '75%');
+  assert.equal(await page.locator('[data-range=explode]').evaluate((input) => input === document.activeElement), true);
   await setRange('explode', 0);
   await page.locator('[data-view=cutaway]').click();
-  await page.locator('#part-search').fill('33108663457');
+  const rearGroup = page.locator('[data-fold=rear]');
+  await rearGroup.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await rearGroup.getAttribute('aria-expanded'), 'false');
+  assert.equal(await rearGroup.evaluate((button) => button === document.activeElement), true);
+  await page.keyboard.press('Enter');
+  const search = page.locator('#part-search');
+  await search.fill('33108663457');
+  assert.equal(await search.evaluate((input) => input === document.activeElement), true);
   await page.locator('#tree-content [data-part=pump]').click();
   assert.match(await page.locator('#inspector').innerText(), /33108663457/);
   await press('isolate');
@@ -68,6 +85,11 @@ try {
   await press('play');
   await capture('02-transmission');
   await mode('simulation');
+  assert.equal(
+    await page.locator('#scene canvas').evaluate((canvas, initial) => canvas === initial, canvasAtStart),
+    true,
+  );
+  await canvasAtStart.dispose();
   const scenarioIds = await page
     .locator('[data-scenario]')
     .evaluateAll((buttons) => buttons.map((b) => b.dataset.scenario));
@@ -93,32 +115,6 @@ try {
   await press('play');
   assert.notEqual(await page.locator('[data-val=pressure]').innerText(), 'Нет');
   await capture('03-simulation');
-  await mode('faults');
-  const faultIds = await page.locator('[data-fault]').evaluateAll((buttons) => buttons.map((b) => b.dataset.fault));
-  assert.equal(faultIds.length, 13);
-  for (const id of faultIds) {
-    await page.locator(`[data-fault="${id}"]`).click();
-    await page.locator('[data-damage=no]').click();
-    const healthy = await page.locator('#inspector .info-section p').first().innerText();
-    await page.locator('[data-damage=yes]').click();
-    assert.notEqual(await page.locator('#inspector .info-section p').first().innerText(), healthy);
-  }
-  await page.locator('[data-fault="chipped-tooth"]').click();
-  await page.locator('[data-damage=no]').click();
-  assert.match(await page.locator('#inspector').innerText(), /Исправный узел/);
-  await page.locator('[data-damage=yes]').click();
-  await press('step');
-  await capture('04-faults');
-  await page.locator('[data-fault="shaft-vibration"]').click();
-  assert.match(await page.locator('#view-caption').innerText(), /трансмиссии/);
-  await mode('diagnostics');
-  await page.locator('[data-answer=sound]').selectOption('whistle');
-  await page.locator('[data-answer=gas]').selectOption('yes');
-  await page.locator('[data-answer=rpm]').selectOption('yes');
-  assert.match(await page.locator('.candidate-name').first().innerText(), /Двигатель/i);
-  await capture('05-diagnostics');
-  await press('clear-answers');
-  assert.equal(await page.locator('.candidate-name').count(), 0);
   await press('vehicle-info');
   assert.match(await page.locator('dialog').innerText(), /11DG · ECE/);
   await press('close-dialog');
@@ -143,6 +139,8 @@ try {
   assert.equal(await page.locator('.drawer-open').count(), 0);
   await page.setViewportSize({ width: 390, height: 844 });
   await mode('assembly');
+  assert.equal(await page.locator('.mobile-tools [data-action=outline]:visible').count(), 1);
+  assert.equal(await page.locator('.mobile-tools [data-action=inspector]:visible').count(), 1);
   await capture('07-mobile');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await page.reload();
@@ -168,20 +166,27 @@ try {
   assert.deepEqual(externalRequests, []);
   const fallback = await browser.newPage({ reducedMotion: 'reduce' });
   await fallback.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined });
+  });
+  await fallback.goto(address);
+  await fallback.locator('#scene[data-renderer=webgl2][data-ready=true]').waitFor();
+  await fallback.locator('[data-mode=vehicle]').click();
+  assert.match(await fallback.locator('#inspector').innerText(), /двигател/i);
+  await fallback.close();
+  const textOnly = await browser.newPage({ reducedMotion: 'reduce' });
+  await textOnly.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined });
     const oldContext = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type, ...args) {
       return type === 'webgl2' || type === 'webgl' ? null : oldContext.call(this, type, ...args);
     };
   });
-  await fallback.goto(address);
-  await fallback.locator('#scene[data-ready=unavailable]').waitFor();
-  await fallback.locator('[data-mode=diagnostics]').click();
-  await fallback.locator('[data-answer=rpm]').selectOption('yes');
-  assert.match(await fallback.locator('#inspector').innerText(), /двигател/i);
-  await fallback.close();
-  console.log(
-    'Проверены пять разделов, поиск, видимость, камера, шаг, давление, диагностика, планшет и телефон. Внешних запросов и ошибок браузера нет.',
-  );
+  await textOnly.goto(address);
+  await textOnly.locator('#scene[data-ready=unavailable]').waitFor();
+  await textOnly.locator('[data-mode=vehicle]').click();
+  assert.match(await textOnly.locator('#inspector').innerText(), /двигател/i);
+  await textOnly.close();
+  console.log(`Проверены три раздела атласа (${expectedRenderer}), резервный WebGL 2 и режим без 3D.`);
 } finally {
   await browser.close();
 }

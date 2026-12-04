@@ -1,517 +1,420 @@
 import './style.css';
-import { faults } from './faults';
-import { diagnose } from './diagnostics';
-import { initialFrame, scenarios, stepSimulation } from './simulation';
-import { catalog, inspector, outline, sourceList, treeContent, updateMeters, type UiState } from './panels';
-import { controls, simSettings } from './controls';
-import { modes, renderShell, type Mode, type View } from './shell';
-import { createAtlasScene } from './scene';
-import researchUrl from '../RESEARCH.md?url';
-import { icon } from './icons';
+import { LitElement, html, nothing, type PropertyValues } from 'lit';
+import { catalog } from './catalog';
+import { dialogContent, dialogTitles, type DialogId } from './dialog-content';
+import { action, footer, header, modes, pageHeading, type Mode, type View } from './shell';
+import { initialFrame, scenarios, stepSimulation, type SimFrame } from './simulation';
+import { initialUiState, stateForMode, type UiState } from './ui-state';
+import { AtlasViewport } from './viewport';
 
-const root = document.querySelector<HTMLElement>('#app')!;
-root.innerHTML = renderShell();
-const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-const dialog = byId<HTMLDialogElement>('dialog');
-const initialScenario = scenarios.find((sc) => sc.id === 'acceleration')!;
-const state: UiState = {
-  mode: 'assembly',
-  model: 'assembly',
-  view: 'cutaway',
-  selected: 'assembly',
-  scenario: initialScenario.id,
-  fault: faults[0].id,
-  damaged: true,
-  exploded: 0,
-  labels: true,
-  running: false,
-  playback: 1,
-  hidden: [],
-  isolated: null,
-  related: false,
-  query: '',
-  folded: new Set(['vehicle']),
-  inspectTab: 'detail',
-  answers: {},
-  inputs: { ...initialScenario.inputs },
-  drawer: null,
-};
-let frame = initialFrame();
-let lastUpdate = performance.now();
-let lastPanelUpdate = 0;
-let disposeHandle = 0;
-const scene = createAtlasScene(byId('scene'), (id) => selectPart(id));
-function updateViewFoot() {
-  const caption = byId('view-scale');
-  if (state.model === 'vehicle' && ['vehicle', 'simulation'].includes(state.mode)) {
-    caption.innerHTML =
-      '<span class="flow-key"><b>Поток момента</b><span><i></i>Передняя ось</span><span><i class="rear-flow"></i>Задняя ось</span></span>';
-    caption.title =
-      'Движение маркеров показывает направление потока мощности, размер — относительную нагрузку. Вращение вала сохраняется и без маркеров.';
-  } else if (state.model === 'assembly' && state.mode === 'simulation') {
-    caption.innerHTML =
-      '<span class="flow-key"><b>Нагрузка</b><span><i class="rear-flow"></i>Тяга</span><span><i></i>Обратный момент</span></span>';
-    caption.title = 'Пятно контакта и реакции опор показаны условно. Цвет обозначает направление нагрузки.';
-  } else {
-    caption.textContent = 'Геометрия схематична';
-    caption.title = '';
+function isView(value: string | null | undefined): value is View {
+  return value === 'assembled' || value === 'cutaway' || value === 'transparent';
+}
+
+function isModel(value: string | null | undefined): value is UiState['model'] {
+  return value === 'assembly' || value === 'vehicle';
+}
+
+class AtlasApp extends LitElement {
+  static override properties = {
+    state: { state: true },
+    telemetry: { state: true },
+    openDialog: { state: true },
+    announcement: { state: true },
+  };
+  declare private state: UiState;
+  declare private telemetry: SimFrame;
+  declare private openDialog: DialogId | null;
+  declare private announcement: string;
+  private frame = initialFrame();
+  private events?: AbortController;
+  private animation = 0;
+  private lastUpdate = 0;
+  private lastReport = 0;
+
+  constructor() {
+    super();
+    this.state = initialUiState();
+    this.telemetry = this.frame;
+    this.openDialog = null;
+    this.announcement = '';
   }
-}
-function setScene() {
-  updateViewFoot();
-  const ids =
-    state.mode === 'diagnostics'
-      ? diagnose(state.answers).map((r) => r.part)
-      : state.related
-        ? (catalog.get(state.selected)?.related ?? [])
-        : [];
-  const highlighted = [
-    ...new Set(
-      ids.map((id) => {
-        const p = catalog.get(id);
-        if (state.model !== 'vehicle' || !p || p.group === 'vehicle') return id;
-        return p.group === 'clutch' ? 'clutch' : 'housing';
-      }),
-    ),
-  ];
-  scene.setState({ ...state, highlighted, fault: state.mode === 'faults' && state.damaged ? state.fault : null });
-}
-function syncLink() {
-  const params = new URLSearchParams({ mode: state.mode, model: state.model, part: state.selected, view: state.view });
-  if (state.mode === 'faults') params.set('fault', state.fault);
-  if (state.mode === 'simulation') params.set('scenario', state.scenario);
-  history.replaceState(null, '', `#${params}`);
-}
-function updateOutline() {
-  const rail = byId('outline'),
-    previousScroll = rail.querySelector('.rail-scroll')?.scrollTop ?? 0;
-  rail.innerHTML = outline(state);
-  rail.querySelector('.rail-scroll')!.scrollTop = previousScroll;
-  rail.classList.toggle('drawer-open', state.drawer === 'outline');
-}
-function updateInspector() {
-  byId('inspector').innerHTML = inspector(state);
-  if (state.mode === 'simulation') updateMeters(frame);
-}
-function render() {
-  document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => {
-    if (b.dataset.mode === state.mode) b.setAttribute('aria-current', 'page');
-    else b.removeAttribute('aria-current');
-  });
-  const mode = modes.find((m) => m.id === state.mode)!;
-  byId('page-title').textContent = mode.title;
-  byId('view-caption').textContent =
-    state.model === 'vehicle'
-      ? 'Компоновка трансмиссии'
-      : state.isolated
-        ? 'Изолированная деталь'
-        : state.view === 'cutaway'
-          ? 'Разрез агрегата'
-          : state.view === 'assembled'
-            ? 'Агрегат в сборе'
-            : 'Прозрачный корпус';
-  byId('model-ref').textContent = state.model === 'vehicle' ? 'F48 / xDrive' : 'Сборка / 33 10 8 871 238';
-  updateOutline();
-  updateInspector();
-  byId('controls').innerHTML = controls(state);
-  setScene();
-  syncLink();
-}
-function showDialog(title: string, html: string) {
-  byId('dialog-title').textContent = title;
-  byId('dialog-body').innerHTML = html;
-  if (!dialog.open) dialog.showModal();
-  dialog.scrollTop = 0;
-}
-function setScenario(id: string) {
-  const sc = scenarios.find((x) => x.id === id);
-  if (!sc) return;
-  state.scenario = sc.id;
-  state.inputs = { ...sc.inputs };
-  frame = initialFrame();
-  scene.animate(frame);
-}
-function setFault(id: string) {
-  const f = faults.find((x) => x.id === id);
-  if (!f) return;
-  state.fault = id;
-  state.selected = f.parts[0];
-  state.model = catalog.get(state.selected)?.group === 'vehicle' ? 'vehicle' : 'assembly';
-  state.isolated = null;
-  state.hidden = [];
-  state.damaged = true;
-  state.exploded = 0;
-  frame = initialFrame();
-  scene.animate(frame);
-}
-function changeMode(id: Mode, save = true) {
-  state.mode = id;
-  state.drawer = null;
-  state.running = false;
-  state.query = '';
-  state.isolated = null;
-  state.hidden = [];
-  state.related = false;
-  state.exploded = 0;
-  state.inspectTab = 'detail';
-  state.selected = 'assembly';
-  state.view = 'cutaway';
-  state.model = id === 'vehicle' || id === 'diagnostics' ? 'vehicle' : 'assembly';
-  state.folded = new Set(id === 'vehicle' ? ['rear', 'clutch'] : ['vehicle']);
-  if (id === 'faults') setFault(state.fault);
-  if (id === 'vehicle') state.selected = 'engine';
-  frame = initialFrame();
-  scene.animate(frame);
-  if (save) {
-    render();
-    scene.resetView();
+
+  protected override createRenderRoot() {
+    return this;
   }
-}
-function restoreLink() {
-  const params = new URLSearchParams(location.hash.slice(1));
-  const mode = modes.find((m) => m.id === params.get('mode'));
-  if (mode) changeMode(mode.id, false);
-  const fault = params.get('fault'),
-    sc = params.get('scenario'),
-    part = catalog.get(params.get('part') ?? '');
-  if (fault && state.mode === 'faults') setFault(fault);
-  if (sc && state.mode === 'simulation') setScenario(sc);
-  if (part) {
-    state.selected = part.id;
-    if (part.group === 'vehicle') state.model = 'vehicle';
-    else if (state.mode === 'assembly' || state.mode === 'vehicle') state.model = 'assembly';
-    state.folded.delete(part.group);
+
+  override connectedCallback() {
+    super.connectedCallback();
+    this.events = new AbortController();
+    const options = { signal: this.events.signal };
+    this.addEventListener('click', this.onClick, options);
+    this.addEventListener('input', this.onInput, options);
+    this.addEventListener('change', this.onChange, options);
+    this.addEventListener('atlas-part', this.onScenePart, options);
+    document.addEventListener('keydown', this.onKeyDown, options);
+    document.addEventListener('pointerdown', this.onPointerDown, options);
+    window.addEventListener('hashchange', this.restoreLink, options);
+    window.addEventListener('pagehide', this.onPageHide, options);
+    this.restoreLink();
   }
-  const model = params.get('model');
-  if (model === 'assembly' || model === 'vehicle') state.model = model;
-  const v = params.get('view');
-  if (v === 'assembled' || v === 'cutaway' || v === 'transparent') state.view = v;
-  render();
-}
-function selectPart(id: string) {
-  const p = catalog.get(id);
-  if (!p) return;
-  if (dialog.open) dialog.close();
-  if (['vehicle', 'assembly'].includes(state.mode)) {
-    const newMode = p.group === 'vehicle' ? 'vehicle' : 'assembly';
-    if (newMode !== state.mode) {
-      const search = state.query;
-      changeMode(newMode, false);
-      state.query = search;
-    }
+
+  override disconnectedCallback() {
+    this.events?.abort();
+    this.stopAnimation();
+    super.disconnectedCallback();
   }
-  state.selected = id;
-  state.model = p.group === 'vehicle' ? 'vehicle' : 'assembly';
-  state.drawer = null;
-  state.isolated = null;
-  state.related = false;
-  const reveal = new Set([id, 'assembly']);
-  if (p.group === 'clutch') reveal.add('clutch');
-  if (id === 'friction-disc' || id === 'steel-disc') reveal.add('clutch-pack');
-  state.hidden = state.hidden.filter((h) => !reveal.has(h));
-  state.folded.delete(p.group);
-  state.inspectTab = 'detail';
-  render();
-  scene.focus(id);
-  byId('announcement').textContent = p.name;
-}
-function advance(seconds: number) {
-  frame = stepSimulation(
-    frame,
-    state.inputs,
-    seconds,
-    state.scenario,
-    state.mode === 'faults' && state.damaged ? state.fault : undefined,
-  );
-  scene.animate(frame);
-}
-function tick(now: number) {
-  if (state.running && !document.hidden) {
-    advance(Math.min((now - lastUpdate) / 1000, 0.1) * state.playback);
-    if (now - lastPanelUpdate > 180) {
-      updateMeters(frame);
-      lastPanelUpdate = now;
-    }
+
+  private get viewport() {
+    const viewport = this.querySelector('atlas-viewport');
+    return viewport instanceof AtlasViewport ? viewport : null;
   }
-  lastUpdate = now;
-  disposeHandle = requestAnimationFrame(tick);
-}
-function selectModel(model: 'assembly' | 'vehicle') {
-  state.model = model;
-  state.selected = 'assembly';
-  state.isolated = null;
-  state.related = false;
-  render();
-  scene.resetView();
-}
-function help() {
-  showDialog(
-    'Управление атласом',
-    `<dl class="help-grid"><dt>Вращать</dt><dd>Перетаскивайте модель мышью или одним пальцем.</dd><dt>Перемещать</dt><dd>Правая кнопка мыши и перетаскивание. На сенсорном экране используйте два пальца.</dd><dt>Масштаб</dt><dd>Колесо мыши, жест двумя пальцами или кнопки + и −.</dd><dt>Клавиатура</dt><dd>Перейдите на модель клавишей Tab. Стрелки вращают, Q и E наклоняют, Home возвращает исходный ракурс.</dd><dt>Детали</dt><dd>Выберите компонент на модели или в дереве. Его карточка содержит сведения о работе, ремонте и источниках.</dd></dl><div class="note">Разрез, размеры и величина видимого дефекта условны. Номера деталей для заказа проверяют по VIN и маркировке.</div>`,
-  );
-}
-function explainPart() {
-  const p = catalog.get(state.selected) ?? catalog.get('assembly')!;
-  const html = inspector({ ...state, mode: 'assembly', selected: p.id });
-  const temp = document.createElement('div');
-  temp.innerHTML = html;
-  showDialog(p.name, temp.querySelector('.detail-body')!.innerHTML);
-}
-async function handleAction(id: string) {
-  switch (id) {
-    case 'fullscreen':
-      try {
-        if (document.fullscreenElement) await document.exitFullscreen();
-        else await document.documentElement.requestFullscreen();
-      } catch {
-        showDialog(
-          'Полноэкранный режим',
-          '<p>Браузер ограничил полноэкранный режим. Откройте страницу в отдельной вкладке или используйте полноэкранную команду браузера.</p>',
-        );
-      }
-      return;
-    case 'help':
-      help();
-      return;
-    case 'vehicle-info':
-      showDialog(
-        'Автомобиль',
-        `<dl class="vehicle-facts"><dt>Модель</dt><dd>BMW X1 F48 LCI xDrive20i</dd><dt>Каталожный код</dt><dd>11DG · ECE</dd><dt>Двигатель</dt><dd>B46D · бензин, 2,0 л</dd><dt>Коробка передач</dt><dd>GA8G45AW · 8 ступеней</dd><dt>Задний агрегат</dt><dd>33108841514 · позиция в каталоге до 02.2024</dd><dt>Сервисная замена</dt><dd>33108871238</dd></dl><p class="dialog-note">VIN и маркировка установленного агрегата уточняют индивидуальную комплектацию и совместимость при заказе.</p>`,
-      );
-      return;
-    case 'sources':
-      showDialog(
-        'Технические источники',
-        `<p class="soft">Схемы семейства F48 и каталог модели 11DG. Даты выпуска и границы применимости указаны для каждого материала.</p>${sourceList()}<a class="btn" href="${researchUrl}" download="RESEARCH.md">${icon('file')}Скачать исследование</a>`,
-      );
-      return;
-    case 'close-dialog':
+
+  private get dialog() {
+    return this.querySelector<HTMLDialogElement>('#dialog');
+  }
+
+  protected override updated(changed: PropertyValues) {
+    if (changed.has('state')) this.syncLink();
+    if (!changed.has('openDialog')) return;
+    const dialog = this.dialog;
+    if (!dialog) return;
+    if (this.openDialog) {
+      if (!dialog.open) dialog.showModal();
+      dialog.scrollTop = 0;
+    } else if (dialog.open) {
       dialog.close();
-      return;
-    case 'outline':
-      state.drawer = 'outline';
-      updateOutline();
-      byId('outline').querySelector<HTMLElement>('button')?.focus();
-      return;
-    case 'close-drawer':
-      state.drawer = null;
-      updateOutline();
-      document.querySelector<HTMLElement>('.mobile-tools [data-action=outline]')?.focus();
-      return;
-    case 'inspector':
-      byId('inspector').scrollIntoView({ block: 'start', behavior: 'instant' });
-      return;
-    case 'reset-view':
-      scene.resetView();
-      return;
-    case 'zoom-in':
-      scene.zoom(1.22);
-      return;
-    case 'zoom-out':
-      scene.zoom(1 / 1.22);
-      return;
-    case 'inspect-part':
-      explainPart();
-      return;
-    case 'related':
-      state.related = !state.related;
-      break;
-    case 'isolate':
-      state.isolated = state.isolated ? null : state.selected;
-      state.hidden = state.hidden.filter((h) => h !== state.selected);
-      render();
-      if (state.isolated) scene.focus(state.selected);
-      else scene.resetView();
-      return;
-    case 'hide-part':
-      state.hidden = state.hidden.includes(state.selected)
-        ? state.hidden.filter((h) => h !== state.selected)
-        : [...state.hidden, state.selected];
-      state.isolated = null;
-      break;
-    case 'show-all':
-      state.hidden = [];
-      state.isolated = null;
-      break;
-    case 'clear-answers':
-      state.answers = {};
-      selectModel('vehicle');
-      return;
-    case 'sim-settings':
-      showDialog('Параметры движения', simSettings(state));
-      return;
-    case 'play':
-      state.running = !state.running;
-      lastUpdate = performance.now();
-      break;
-    case 'step':
-      state.running = false;
-      advance(0.12 * state.playback);
-      break;
-    default:
-      return;
-  }
-  render();
-}
-root.addEventListener('click', (e) => {
-  const b = (e.target as Element).closest<HTMLButtonElement>('button');
-  if (!b) return;
-  if (e.detail === 0) {
-    const section = b.closest<HTMLElement>('#controls,#inspector,#outline,#dialog-body');
-    const attribute = b.getAttributeNames().find((name) => name.startsWith('data-'));
-    if (section?.id && attribute) {
-      const selector = `[${attribute}="${CSS.escape(b.getAttribute(attribute) ?? '')}"]`;
-      queueMicrotask(() => {
-        if (document.activeElement !== document.body || dialog.open) return;
-        section.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
-      });
     }
   }
-  const { mode, part, fold, fault, scenario, view, action: act, damage, model, inspectTab } = b.dataset;
-  if (act) {
-    void handleAction(act);
-    return;
+
+  private setState(next: UiState) {
+    const wasPlaying = this.state.running;
+    this.state = next;
+    if (wasPlaying === next.running) return;
+    if (next.running) {
+      this.lastUpdate = performance.now();
+      this.animation = requestAnimationFrame(this.tick);
+    } else {
+      this.stopAnimation();
+      this.publishTelemetry();
+    }
   }
-  if (mode) {
-    changeMode(mode as Mode);
-    return;
+
+  private patch(changes: Partial<UiState>) {
+    this.setState({ ...this.state, ...changes });
   }
-  if (part) {
-    selectPart(part);
-    return;
+
+  private syncLink() {
+    const { mode, model, selected, view, scenario } = this.state;
+    const params = new URLSearchParams({ mode, model, part: selected, view });
+    if (mode === 'simulation') params.set('scenario', scenario);
+    const hash = `#${params}`;
+    if (hash !== location.hash) history.replaceState(null, '', hash);
   }
-  if (fold) {
-    if (state.folded.has(fold)) state.folded.delete(fold);
-    else state.folded.add(fold);
-    updateOutline();
-    return;
+
+  private restoreLink = () => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const mode = modes.find((item) => item.id === params.get('mode'));
+    let next = mode ? stateForMode(this.state, mode.id) : this.state;
+    const scenario = scenarios.find((item) => item.id === params.get('scenario'));
+    if (scenario && next.mode === 'simulation')
+      next = { ...next, scenario: scenario.id, inputs: { ...scenario.inputs } };
+    const part = catalog.get(params.get('part') ?? '');
+    if (part) {
+      const folded = new Set(next.folded);
+      folded.delete(part.group);
+      const model = part.group === 'vehicle' ? 'vehicle' : next.mode === 'simulation' ? next.model : 'assembly';
+      next = { ...next, selected: part.id, model, folded };
+    }
+    const model = params.get('model');
+    const view = params.get('view');
+    if (isModel(model)) next = { ...next, model };
+    if (isView(view)) next = { ...next, view };
+    this.setState(next);
+    if (mode) this.resetSimulation();
+  };
+
+  private changeMode(mode: Mode) {
+    this.setState(stateForMode(this.state, mode));
+    this.resetSimulation();
+    void this.afterViewportUpdate((viewport) => viewport.resetView());
   }
-  if (fault) {
-    setFault(fault);
-    state.drawer = null;
-    render();
-    scene.resetView();
-    return;
+
+  private selectPart(id: string) {
+    const part = catalog.get(id);
+    if (!part) return;
+    this.openDialog = null;
+    const model = part.group === 'vehicle' ? 'vehicle' : 'assembly';
+    let next = this.state;
+    if (next.mode !== 'simulation' && next.mode !== model) {
+      next = { ...stateForMode(next, model), query: next.query };
+      this.resetSimulation();
+    }
+    const reveal = new Set([id, 'assembly']);
+    if (part.group === 'clutch') reveal.add('clutch');
+    if (id === 'friction-disc' || id === 'steel-disc') reveal.add('clutch-pack');
+    const folded = new Set(next.folded);
+    folded.delete(part.group);
+    this.setState({
+      ...next,
+      selected: id,
+      model,
+      drawer: null,
+      isolated: null,
+      related: false,
+      hidden: next.hidden.filter((item) => !reveal.has(item)),
+      folded,
+    });
+    this.announcement = part.name;
+    void this.afterViewportUpdate((viewport) => viewport.focusPart(id));
   }
-  if (scenario) {
-    setScenario(scenario);
-    state.drawer = null;
-    render();
-    return;
+
+  private setScenario(id: string, closeDrawer: boolean) {
+    const scenario = scenarios.find((item) => item.id === id);
+    if (!scenario) return;
+    this.patch({
+      scenario: scenario.id,
+      inputs: { ...scenario.inputs },
+      drawer: closeDrawer ? null : this.state.drawer,
+    });
+    this.resetSimulation();
   }
-  if (inspectTab) {
-    state.inspectTab = inspectTab as UiState['inspectTab'];
-    if (dialog.open) explainPart();
-    else updateInspector();
-    return;
+
+  private resetSimulation() {
+    this.frame = initialFrame();
+    this.viewport?.setFrame(this.frame);
+    this.publishTelemetry();
   }
-  if (model) {
-    selectModel(model as UiState['model']);
-    return;
+
+  private publishTelemetry(now = performance.now()) {
+    this.telemetry = this.frame;
+    this.lastReport = now;
   }
-  if (view) {
-    state.view = view as View;
-    if (view === 'assembled') state.exploded = 0;
-    render();
-    return;
+
+  private advance(seconds: number) {
+    this.frame = stepSimulation(this.frame, this.state.inputs, seconds, this.state.scenario);
+    this.viewport?.setFrame(this.frame);
   }
-  if (damage) {
-    state.damaged = damage === 'yes';
-    render();
+
+  private tick = (now: number) => {
+    if (!this.isConnected || !this.state.running) return;
+    if (!document.hidden) {
+      this.advance(Math.min((now - this.lastUpdate) / 1000, 0.1) * this.state.playback);
+      if (now - this.lastReport > 180) this.publishTelemetry(now);
+    }
+    this.lastUpdate = now;
+    this.animation = requestAnimationFrame(this.tick);
+  };
+
+  private stopAnimation() {
+    cancelAnimationFrame(this.animation);
+    this.animation = 0;
   }
-});
-root.addEventListener('input', (evt) => {
-  const input = evt.target as HTMLInputElement;
-  if (input.id === 'part-search') {
-    state.query = input.value;
-    byId('tree-content').innerHTML = treeContent(state);
-    return;
+
+  private async afterViewportUpdate(action: (viewport: AtlasViewport) => void) {
+    await this.updateComplete;
+    const viewport = this.viewport;
+    if (!viewport || !this.isConnected) return;
+    await viewport.updateComplete;
+    if (this.isConnected) action(viewport);
   }
-  const key = input.dataset.range;
-  if (!key) return;
-  const value = Number(input.value);
-  document.querySelector<HTMLOutputElement>(`[data-output="${key}"]`)!.value = `${value}${input.dataset.unit}`;
-  input.style.setProperty(
-    '--fill',
-    `${((value - Number(input.min)) / (Number(input.max) - Number(input.min))) * 100}%`,
-  );
-  switch (key) {
-    case 'explode':
-      state.exploded = value / 100;
-      setScene();
-      break;
-    case 'throttle':
-    case 'grip':
-    case 'manual':
-      state.inputs[key] = value / 100;
-      break;
-    case 'speed':
-    case 'steering':
-      state.inputs[key] = value;
-      break;
+
+  private async setDrawer(open: boolean) {
+    this.patch({ drawer: open ? 'outline' : null });
+    await this.updateComplete;
+    const selector = open ? '#outline button' : '.mobile-tools [data-action=outline]';
+    this.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
   }
-});
-root.addEventListener('change', (evt) => {
-  const input = evt.target as HTMLInputElement;
-  if (input.dataset.check === 'labels') {
-    state.labels = input.checked;
-    setScene();
-    return;
+
+  private async handleAction(id: string) {
+    const state = this.state;
+    switch (id) {
+      case 'fullscreen':
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else await document.documentElement.requestFullscreen();
+        } catch {
+          this.openDialog = 'fullscreen';
+        }
+        break;
+      case 'help':
+      case 'vehicle-info':
+      case 'sources':
+      case 'sim-settings':
+        this.openDialog = id;
+        break;
+      case 'close-dialog':
+        this.openDialog = null;
+        break;
+      case 'outline':
+        await this.setDrawer(true);
+        break;
+      case 'close-drawer':
+        await this.setDrawer(false);
+        break;
+      case 'inspector':
+        this.querySelector('#inspector')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        break;
+      case 'reset-view':
+        this.viewport?.resetView();
+        break;
+      case 'zoom-in':
+      case 'zoom-out':
+        this.viewport?.zoom(id === 'zoom-in' ? 1.22 : 1 / 1.22);
+        break;
+      case 'related':
+        this.patch({ related: !state.related });
+        break;
+      case 'isolate': {
+        const isolated = state.isolated ? null : state.selected;
+        this.patch({ isolated, hidden: state.hidden.filter((item) => item !== state.selected) });
+        await this.afterViewportUpdate((viewport) => {
+          if (isolated) viewport.focusPart(isolated);
+          else viewport.resetView();
+        });
+        break;
+      }
+      case 'hide-part': {
+        const hidden = state.hidden.includes(state.selected)
+          ? state.hidden.filter((item) => item !== state.selected)
+          : [...state.hidden, state.selected];
+        this.patch({ hidden, isolated: null });
+        break;
+      }
+      case 'show-all':
+        this.patch({ hidden: [], isolated: null });
+        break;
+      case 'play':
+        this.patch({ running: !state.running });
+        break;
+      case 'step':
+        this.patch({ running: false });
+        this.advance(0.12 * state.playback);
+        this.publishTelemetry();
+        break;
+    }
   }
-  if (input.dataset.check === 'manual') {
-    state.inputs.manual = input.checked ? 0 : null;
-    byId('dialog-body').innerHTML = simSettings(state);
-    return;
+
+  private onClick = (event: MouseEvent) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest('button');
+    if (!button) return;
+    const { mode, part, fold, scenario, view, action: id, model } = button.dataset;
+    if (id) {
+      void this.handleAction(id);
+    } else if (mode) {
+      const target = modes.find((item) => item.id === mode);
+      if (target) this.changeMode(target.id);
+    } else if (part) {
+      this.selectPart(part);
+    } else if (fold) {
+      const folded = new Set(this.state.folded);
+      if (folded.has(fold)) folded.delete(fold);
+      else folded.add(fold);
+      this.patch({ folded });
+    } else if (scenario) {
+      this.setScenario(scenario, true);
+    } else if (isModel(model)) {
+      this.patch({ model, selected: 'assembly', isolated: null, related: false });
+      void this.afterViewportUpdate((viewport) => viewport.resetView());
+    } else if (isView(view)) {
+      this.patch({ view, exploded: view === 'assembled' ? 0 : this.state.exploded });
+    }
+  };
+
+  private onInput = (event: Event) => {
+    if (!(event.target instanceof HTMLInputElement)) return;
+    const input = event.target;
+    if (input.id === 'part-search') {
+      this.patch({ query: input.value });
+      return;
+    }
+    const value = Number(input.value);
+    const key = input.dataset.range;
+    if (key === 'explode') this.patch({ exploded: value / 100 });
+    if (key === 'throttle' || key === 'grip' || key === 'manual')
+      this.patch({ inputs: { ...this.state.inputs, [key]: value / 100 } });
+    if (key === 'speed' || key === 'steering') this.patch({ inputs: { ...this.state.inputs, [key]: value } });
+  };
+
+  private onChange = (event: Event) => {
+    const target = event.target;
+    if (target instanceof HTMLInputElement) {
+      if (target.dataset.check === 'labels') this.patch({ labels: target.checked });
+      if (target.dataset.check === 'manual')
+        this.patch({ inputs: { ...this.state.inputs, manual: target.checked ? 0 : null } });
+    } else if (target instanceof HTMLSelectElement) {
+      if (target.id === 'playback') this.patch({ playback: Number(target.value) });
+      if (target.id === 'settings-preset' || target.id === 'scenario-select') this.setScenario(target.value, false);
+    }
+  };
+
+  private onScenePart = (event: Event) => {
+    if (event instanceof CustomEvent && typeof event.detail === 'string') this.selectPart(event.detail);
+  };
+
+  private onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && this.state.drawer) void this.setDrawer(false);
+  };
+
+  private onPointerDown = (event: PointerEvent) => {
+    if (!this.state.drawer || !(event.target instanceof Element)) return;
+    if (!event.target.closest('#outline, [data-action=outline]')) this.patch({ drawer: null });
+  };
+
+  private onPageHide = (event: PageTransitionEvent) => {
+    if (event.persisted) return;
+    this.events?.abort();
+    this.stopAnimation();
+    this.viewport?.release();
+  };
+
+  private onDialogClose = () => {
+    if (!this.dialog?.open) this.openDialog = null;
+  };
+
+  protected override render() {
+    const state = this.state;
+    return html`${header(state.mode)}
+      <main>
+        ${pageHeading(state.mode)}
+        <div class="mobile-tools">
+          ${action('outline', 'menu', 'Навигатор')}${action('inspector', 'info', 'Инспектор')}
+        </div>
+        <div class="workspace" id="workspace">
+          <atlas-outline
+            class="outline rail ${state.drawer === 'outline' ? 'drawer-open' : ''}"
+            id="outline"
+            role="complementary"
+            aria-label="Навигатор"
+            .state=${state}
+          ></atlas-outline>
+          <atlas-viewport
+            class="stage-column"
+            role="region"
+            aria-label="Интерактивная модель"
+            .state=${state}
+          ></atlas-viewport>
+          <atlas-inspector
+            class="inspector rail"
+            id="inspector"
+            role="complementary"
+            aria-label="Инспектор"
+            .state=${state}
+            .frame=${this.telemetry}
+          ></atlas-inspector>
+        </div>
+        ${footer()}
+      </main>
+      <dialog id="dialog" aria-labelledby="dialog-title" @close=${this.onDialogClose}>
+        <div class="dialog-head">
+          <h2 id="dialog-title">${this.openDialog ? dialogTitles[this.openDialog] : nothing}</h2>
+          ${action('close-dialog', 'close', 'Закрыть', true)}
+        </div>
+        <div id="dialog-body">${this.openDialog ? dialogContent(this.openDialog, state) : nothing}</div>
+      </dialog>
+      <div id="announcement" class="sr-only" role="status">${this.announcement}</div>`;
   }
-  if (input.dataset.answer) {
-    state.answers[input.dataset.answer] = input.value;
-    const top = diagnose(state.answers)[0];
-    state.selected = top?.part ?? 'assembly';
-    state.model = catalog.get(state.selected)?.group === 'vehicle' ? 'vehicle' : 'assembly';
-    updateInspector();
-    byId('controls').innerHTML = controls(state);
-    setScene();
-    syncLink();
-    byId('model-ref').textContent = state.model === 'vehicle' ? 'F48 / xDrive' : 'Сборка / 33 10 8 871 238';
-    byId('view-caption').textContent = state.model === 'vehicle' ? 'Компоновка трансмиссии' : 'Разрез агрегата';
-    byId('announcement').textContent = `Вариантов для проверки: ${diagnose(state.answers).length}`;
-    return;
-  }
-  if (input.id === 'settings-preset') {
-    setScenario(input.value);
-    byId('dialog-body').innerHTML = simSettings(state);
-    render();
-    return;
-  }
-  if (input.id === 'playback') state.playback = Number(input.value);
-  if (input.id === 'scenario-select') {
-    setScenario(input.value);
-    render();
-  }
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && state.drawer) {
-    void handleAction('close-drawer');
-  }
-});
-document.addEventListener('pointerdown', (e) => {
-  if (
-    state.drawer === 'outline' &&
-    !byId('outline').contains(e.target as Node) &&
-    !(e.target as Element).closest('[data-action=outline]')
-  ) {
-    state.drawer = null;
-    updateOutline();
-  }
-});
-dialog.addEventListener('close', () => {
-  if (state.mode === 'simulation') updateInspector();
-});
-window.addEventListener('hashchange', restoreLink);
-restoreLink();
-disposeHandle = requestAnimationFrame(tick);
-if (import.meta.hot)
-  import.meta.hot.dispose(() => {
-    cancelAnimationFrame(disposeHandle);
-    scene.dispose();
-  });
+}
+
+customElements.define('atlas-app', AtlasApp);

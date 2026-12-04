@@ -1,27 +1,36 @@
 {
-  "name": "bmw-xdrive-atlas",
+  "name": "bmw-x1-f48-atlas",
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "bun": ">=1.4.5"
+  },
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build --base=./",
-    "preview": "vite preview --host 127.0.0.1",
-    "test": "node --experimental-strip-types --test qa/model.test.ts",
-    "test:browser": "node qa/browser.mjs"
+    "dev": "bun --no-env-file --watch scripts/dev.ts",
+    "build": "bun run typecheck && bun --no-env-file scripts/build.ts",
+    "preview": "bun --no-env-file scripts/preview.ts",
+    "test": "bun --no-env-file test qa/model.test.ts",
+    "test:browser": "bun --no-env-file qa/browser.mjs",
+    "typecheck": "bun --bun tsc --noEmit",
+    "lint": "bun --bun oxlint src scripts qa",
+    "format": "bun --bun oxfmt src scripts qa index.html package.json tsconfig.json",
+    "format:check": "bun --bun oxfmt --check src scripts qa index.html package.json tsconfig.json"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.0",
     "@fontsource/ibm-plex-mono": "5.3.0",
+    "lit": "3.3.3",
     "lucide": "1.86.0",
     "three": "0.187.0"
   },
   "devDependencies": {
+    "@types/bun": "1.4.5",
     "@types/three": "0.187.0",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
     "playwright": "1.65.2",
-    "typescript": "7.0.2",
-    "vite": "8.4.1"
+    "typescript": "7.0.2"
   }
 }

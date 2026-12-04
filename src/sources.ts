@@ -30,7 +30,7 @@ export const sources: Source[] = [
     id: 'etk-rear',
     title: 'Каталог BMW · задний привод 11DG, лист 33_2452',
     url: 'https://www.realoem.com/bmw/enUS/showparts?diagId=33_2452&id=11DG-EUR-11-2018-F48N-BMW-X1_20iX',
-    scope: 'Схема 11DG, редакции агрегата и SEL, до 02/2024, масло G3.',
+    scope: 'Схема 11DG, редакции агрегата и дата окончания каталожной строки, масло G3.',
   },
   {
     id: 'etk-hoc',
@@ -61,25 +61,5 @@ export const sources: Source[] = [
     title: 'Каталог BMW · задние выходные валы, 33_2454',
     url: 'https://www.realoem.com/bmw/enUS/showparts?diagId=33_2454&id=11DG-EUR-11-2018-F48N-BMW-X1_20iX',
     scope: 'Схема 11DG. Указан задний выходной вал 33207646867.',
-  },
-  {
-    id: 'bmw-sib',
-    title: 'BMW SIB 33 01 22 · гул и рывки в поворотах',
-    url: 'https://static.nhtsa.gov/odi/tsbs/2022/MC-10215752-9999.pdf',
-    scope:
-      'BMW North America, 27 мая 2022. F48/F39 xDrive производства с 1 ноября 2014 по 1 мая 2020 года. Описывает симптомы при маневрировании и показывает зону сапуна HOC.',
-  },
-  {
-    id: 'skf',
-    title: 'SKF · Bearing damage and failure analysis',
-    url: 'https://vehicleaftermarket.skf.com/binaries/pub12/Images/0901d1968064c148-Bearing-failures---14219_2-EN_tcm_12-297619.pdf',
-    scope: 'Признаки выкрашивания дорожек, нарушения смазки и посадки. Общая механика подшипников качения.',
-  },
-  {
-    id: 'spicer',
-    title: 'Dana Spicer · проверка главной пары',
-    url: 'https://spicerparts.com/videos/ask-expert-tech-tips-for-rebuilding-genuine-dana-axles',
-    scope:
-      'Демонстрация методов измерения бокового зазора, преднатяга и оценки пятна контакта на мосту Dana. Численные допуски BMW для этой ревизии не опубликованы.',
   },
 ];

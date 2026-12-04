@@ -140,13 +140,7 @@ function clamp(value: number, min = 0, max = 1): number {
   return Math.max(min, Math.min(max, value));
 }
 
-export function stepSimulation(
-  previous: SimFrame,
-  inputs: SimInputs,
-  dt: number,
-  scenarioId: string,
-  faultId?: string,
-): SimFrame {
+export function stepSimulation(previous: SimFrame, inputs: SimInputs, dt: number, scenarioId: string): SimFrame {
   const seconds = Math.max(0, dt);
   if (seconds === 0) return previous;
   const speed = clamp(inputs.speed, 0, 150);
@@ -156,25 +150,20 @@ export function stepSimulation(
   const braking = scenarioId === 'engine-braking' && throttle === 0 && speed > 0;
   const slipDemand = throttle * (1 - grip);
   const automatic = braking ? 0.26 : clamp((throttle - 0.16) * 1.15 + slipDemand * 0.8);
-  const request = clamp(inputs.manual ?? automatic);
-  const pumpDemand = faultId === 'control-failure' ? 0 : request;
-  const pumpEfficiency = faultId === 'pump-failure' ? 0.11 : 1;
-  const circuitEfficiency = faultId === 'low-pressure' ? 0.18 : 1;
-  const pressureTarget = pumpDemand * pumpEfficiency * circuitEfficiency;
-  const pressure = previous.pressure + (pressureTarget - previous.pressure) * -Math.expm1(-seconds * 3.8);
+  const pumpDemand = clamp(inputs.manual ?? automatic);
+  const pressure = previous.pressure + (pumpDemand - previous.pressure) * -Math.expm1(-seconds * 3.8);
   const contactPressure = 0.012;
   const stroke = clamp(pressure / contactPressure);
   const closure = clamp((pressure - contactPressure) / (1 - contactPressure));
-  const coupling = closure * (faultId === 'clutch-wear' ? 0.28 : 1);
   const load = braking ? -0.43 : throttle;
   const rearGrip = scenarioId === 'front-slip' ? 1 : grip;
   const frontLoad = load * grip;
-  const rearLoad = load * coupling * rearGrip;
+  const rearLoad = load * closure * rearGrip;
   return {
     time: previous.time + seconds,
     ...advanceKinematics(
       previous,
-      { speed, steering, throttle, slipDemand, coupling, pumpSpeed: pumpDemand * pumpEfficiency * 7.2 },
+      { speed, steering, throttle, slipDemand, coupling: closure, pumpSpeed: pumpDemand * 7.2 },
       seconds,
     ),
     pressure,

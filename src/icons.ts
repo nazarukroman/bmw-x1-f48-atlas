@@ -1,13 +1,12 @@
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import {
   createElement,
-  Activity,
   ArrowDownUp,
   ArrowLeftRight,
   ArrowRight,
   BookOpen,
   Box,
   CarFront,
-  Check,
   ChevronDown,
   ChevronRight,
   CircleHelp,
@@ -40,14 +39,12 @@ import {
   Play,
   Plus,
   Radio,
-  RotateCcw,
   ScanLine,
   Search,
   Settings2,
   SlidersHorizontal,
   Snowflake,
   StepForward,
-  TriangleAlert,
   Waves,
   Wrench,
   X,
@@ -55,14 +52,12 @@ import {
 } from 'lucide';
 
 const icons = {
-  activity: Activity,
   height: ArrowDownUp,
   axle: ArrowLeftRight,
   next: ArrowRight,
   book: BookOpen,
   box: Box,
   car: CarFront,
-  check: Check,
   down: ChevronDown,
   right: ChevronRight,
   help: CircleHelp,
@@ -95,14 +90,12 @@ const icons = {
   play: Play,
   plus: Plus,
   sensor: Radio,
-  reset: RotateCcw,
   scan: ScanLine,
   search: Search,
   settings: Settings2,
   sliders: SlidersHorizontal,
   snow: Snowflake,
   step: StepForward,
-  warning: TriangleAlert,
   waves: Waves,
   tool: Wrench,
   close: X,
@@ -110,7 +103,7 @@ const icons = {
 };
 export type Icon = keyof typeof icons;
 const markup = new Map<Icon, string>();
-export function icon(name: Icon): string {
+export function icon(name: Icon) {
   let svg = markup.get(name);
   if (!svg) {
     svg = createElement(icons[name], {
@@ -122,5 +115,5 @@ export function icon(name: Icon): string {
     }).outerHTML;
     markup.set(name, svg);
   }
-  return svg;
+  return unsafeSVG(svg);
 }

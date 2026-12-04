@@ -1,4 +1,4 @@
-import * as T from 'three';
+import * as T from 'three/webgpu';
 import {
   annularBolts,
   around,
@@ -167,9 +167,8 @@ function rearAxle(m: Mechanism, p: Palette) {
   const diff = part(m, 'differential', [rear + 0.01, -0.16, 0], [0, 0, 0], [0, 0, 0.46]);
   const side = child(diff);
   cylinder(side, 'z', 0.197, 1.03, [0, 0, 0], p.shaft);
-  m.updates.push((f, _e, fault) => {
+  m.updates.push((f) => {
     spin.rotation.x = -f.inputAngle;
-    spin.position.y = fault === 'shaft-vibration' ? Math.sin(f.inputAngle) * 0.053 : 0;
     side.rotation.z = f.carrierAngle;
   });
 }

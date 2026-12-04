@@ -1,4 +1,4 @@
-import * as T from 'three';
+import * as T from 'three/webgpu';
 import {
   annularBolts,
   around,
@@ -209,44 +209,18 @@ function bearings(
   });
   instances(cage, rollerGeo, p.steel, rotations);
   ring(cage, axis, center + 0.019, center - 0.02, 0.018, around(axis, sign * 0.089, 0, 0), p.brass);
-  const pits = child(parent);
-  for (let i = 0; i < 13; i++) {
-    const a = 0.7 + (i % 7) * 0.121 + (i % 3) * 0.013;
-    const pit = ball(
-      pits,
-      0.015 + (i % 3) * 0.004,
-      around(axis, sign * 0.091, r - 0.032 - (i % 2) * 0.013, a),
-      p.recess,
-    );
-    pit.scale[axis] = 0.25;
-  }
-  const preloadRing = ring(
-    parent,
-    axis,
-    r - 0.001,
-    r - 0.064,
-    0.034,
-    around(axis, sign * 0.096, 0, 0),
-    p.copper,
-    0.38,
-    2.4,
-  );
   const reactionMaterial = new T.MeshBasicMaterial({ color: 0xe8aa51 });
   const reaction = child(parent);
   cylinder(reaction, 'y', 0.015, 0.23, [0, 0.115, 0], reactionMaterial, 8);
   cylinder(reaction, 'y', 0.057, 0.112, [0, 0.28, 0], reactionMaterial, 10, 0);
   const bearingBase = kind === 'pinion' ? new T.Vector3(0.58, 0.84, 0.21) : new T.Vector3(0.2, 0.84, 0.58);
   const direction = new T.Vector3();
-  model.updates.push((f, _e, fault, mode) => {
+  model.updates.push((f, _e, showLoads) => {
     cage.rotation[axis] = (kind === 'pinion' ? -f.pinionAngle : f.carrierAngle) * 0.42;
-    pits.visible = fault === (kind === 'pinion' ? 'pinion-wear' : 'carrier-wear');
-    const preloaded = kind === 'pinion' && fault === 'preload';
-    preloadRing.visible = preloaded;
-    cage.position[axis] = preloaded ? sign * 0.045 : 0;
     direction.copy(bearingBase);
     direction[axis] *= Math.sign(f.rearLoad) || 1;
     direction.normalize();
-    reaction.visible = mode === 'simulation' && Math.abs(f.rearLoad) > 0.012;
+    reaction.visible = showLoads && Math.abs(f.rearLoad) > 0.012;
     reaction.position.copy(direction).multiplyScalar(r + 0.04);
     reaction.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), direction);
     reaction.scale.setScalar(0.87 + 0.77 * Math.abs(f.rearLoad));
@@ -318,10 +292,8 @@ function addClutch(model: Mechanism, p: Palette) {
   const se = part(model, 'seal', [-2.53, 0, 0], [-1.22, 0.08, 0], [0, 0.36, 0.16]);
   ring(se, 'x', 0.418, 0.255, 0.085, [0, 0, 0], p.rubber);
   ring(se, 'x', 0.355, 0.268, 0.026, [-0.061, 0, 0], p.black);
-  const oilDrop = ball(se, 0.089, [-0.04, -0.44, 0.21], p.oil);
-  oilDrop.scale.y = 1.65;
   const pack = part(model, 'clutch-pack', [-1.53, 0, 0], [-0.78, 0.16, 0], [0, 0.71, 0.24]);
-  const row: { g: T.Group; x: number; input: boolean; wear: T.Group | null }[] = [];
+  const row: { g: T.Group; x: number; input: boolean }[] = [];
   for (let i = 0; i < 13; i++) {
     const x = (i - 6) * 0.085;
     const input = i % 2 === 0;
@@ -330,18 +302,6 @@ function addClutch(model: Mechanism, p: Palette) {
     const g = child(parent, [x, 0, 0]);
     const outer = input ? 0.805 : 0.77;
     ring(g, 'x', outer, input ? 0.454 : 0.393, 0.052, [0, 0, 0], input ? p.copper : p.silver);
-    const wear = input ? child(g) : null;
-    if (wear) {
-      for (const [j, start] of [0.45, 2.39, 4.62].entries()) {
-        const end = start + 0.54 - j * 0.07;
-        for (const side of [-1, 1]) {
-          ring(wear, 'x', 0.73, 0.6, 0.001, [side * 0.0392, 0, 0], p.gear, start, end);
-          ring(wear, 'x', 0.69, 0.674, 0.001, [side * 0.04, 0, 0], p.recess, start + 0.04, end - 0.06);
-        }
-        ring(wear, 'x', 0.807, 0.794, 0.048, [0, 0, 0], p.dark, start, end);
-      }
-      packStatic(wear);
-    }
     if (input) {
       ring(g, 'x', 0.75, 0.54, 0.015, [0.031, 0, 0], p.brass);
       ring(g, 'x', 0.75, 0.54, 0.015, [-0.031, 0, 0], p.brass);
@@ -350,7 +310,7 @@ function addClutch(model: Mechanism, p: Palette) {
     } else {
       repeatRadially(g, 'x', 16, new T.BoxGeometry(0.052, 0.083, 0.079), p.gear, [0, 0.391, 0]);
     }
-    row.push({ g, x, input, wear });
+    row.push({ g, x, input });
     packStatic(g);
   }
   const pistonTravel = 1.02 * (1.13 - 0.76);
@@ -441,18 +401,16 @@ function addClutch(model: Mechanism, p: Palette) {
     p.fluid,
   );
   const pulse = ball(hydraulic, 0.054, [-0.12, -0.67, 0.58], p.fluid);
-  model.updates.push((f, e, fault) => {
+  model.updates.push((f, e) => {
     drive.rotation.x = -f.inputAngle;
-    row.forEach(({ g, x, input, wear }) => {
+    row.forEach(({ g, x, input }) => {
       g.position.x = x * (1.13 + 1.52 * e) + (0.51 - x) * (1.13 - 0.76) * f.stroke;
       g.rotation.x = input ? -f.inputAngle : -f.pinionAngle;
-      if (wear) wear.visible = fault === 'clutch-wear';
     });
     plunger.position.x = pistonTravel * f.stroke;
     pumpImpeller.rotation.x = f.pumpAngle;
     hydraulic.visible = f.pressure > 0.015;
     pulse.scale.setScalar(0.5 + 0.5 * f.pressure);
-    oilDrop.visible = fault === 'seal-leak';
   });
 }
 function addDrive(model: Mechanism, p: Palette) {
@@ -553,12 +511,9 @@ function addDrive(model: Mechanism, p: Palette) {
     p.gear,
   );
   const flank = child(ringSpin, [0, 0, 0.076]);
-  const crownTeeth = teeth(flank, 'z', 34, 0.917, 1.069, 0.19, p, -0.12, -1.09);
+  teeth(flank, 'z', 34, 0.917, 1.069, 0.19, p, -0.12, -1.09);
   annularBolts(ringSpin, 'z', 10, 0.099, 0.742, 0.073, p, 0.21);
   ring(ringSpin, 'z', 0.82, 0.8, 0.021, [0, 0, 0.104], p.silver);
-  const damagedTooth = new T.Matrix4();
-  crownTeeth.getMatrixAt(4, damagedTooth);
-  const clipped = damagedTooth.clone().multiply(new T.Matrix4().makeScale(0.956, 0.956, 0.35));
   const ca = part(model, 'differential', [cx, 0, 0], [0.38, 0.29, 0.4], [0.2, 0.39, 0.28]);
   const carrier = child(ca);
   for (const s of [-1, 1]) {
@@ -625,53 +580,23 @@ function addDrive(model: Mechanism, p: Palette) {
     const bc = part(model, 'diff-bearing', [cx, 0, sign * 0.72], [0.43, 0.34, sign * 1.32], [0.22, 0.18, 0]);
     bearings(bc, 'z', 0.42, 0.241, p, model, 'diff', sign);
   }
-  const oil = part(model, 'housing', [1.12, -0.94, 0.04], [0.23, -0.35, 0]);
-  const pool = ball(oil, 0.77, [0, 0, 0], p.oil);
-  pool.scale.set(1.15, 0.23, 0.89);
   const marks = child(body, [cx, 0, -0.48]);
-  const spot = ball(marks, 0.085, [-0.97, 0.045, 0.12], p.red);
-  spot.scale.x = 0.31;
   const contactMaterial = new T.MeshBasicMaterial({ color: 0xe8aa51 });
   const contact = ball(marks, 0.106, [-0.99, 0, 0.13], contactMaterial);
   contact.scale.set(0.43, 1, 0.67);
-  const freePlay = child(crown, [0, 0, 0.18]);
-  const rangeMaterial = new T.MeshBasicMaterial({ color: 0xff8556 });
-  const firstLimit = 2.1;
-  const secondLimit = 2.36;
-  ring(freePlay, 'z', 1.14, 1.105, 0.024, [0, 0, 0], rangeMaterial, firstLimit, secondLimit);
-  for (const limit of [firstLimit, secondLimit]) {
-    rod(freePlay, around('z', 0, 1.03, limit), around('z', 0, 1.19, limit), 0.014, rangeMaterial);
-  }
-  let toothIsDamaged = false;
-  model.updates.push((f, _e, fault, mode) => {
+  model.updates.push((f, _e, showLoads) => {
     spin.rotation.x = -f.pinionAngle;
-    spin.position.y = fault === 'gear-mesh' ? 0.055 : 0;
-    freePlay.visible = fault === 'backlash';
     ringSpin.rotation.z = f.carrierAngle;
     carrier.rotation.z = f.carrierAngle;
     sides[0].rotation.z = f.rightAngle;
     sides[1].rotation.z = f.leftAngle;
     spiders[0].rotation.y = -f.spiderAngle;
     spiders[1].rotation.y = f.spiderAngle;
-    const damage = fault === 'chipped-tooth';
-    if (damage !== toothIsDamaged) {
-      crownTeeth.setMatrixAt(4, damage ? clipped : damagedTooth);
-      crownTeeth.instanceMatrix.needsUpdate = true;
-      toothIsDamaged = damage;
-    }
-    pool.visible = mode === 'faults';
-    pool.position.y = fault === 'low-oil' ? -0.15 : 0;
-    pool.scale.set(
-      fault === 'low-oil' ? 0.62 : 1.15,
-      fault === 'low-oil' ? 0.045 : 0.18,
-      fault === 'low-oil' ? 0.57 : 0.89,
-    );
     const load = Math.abs(f.rearLoad);
-    contact.visible = mode === 'simulation' && load > 0.012;
+    contact.visible = showLoads && load > 0.012;
     contact.position.y = f.rearLoad < 0 ? -0.105 : 0.105;
     contact.scale.set(0.35 + load * 0.32, 0.82 + load, 0.56 + load * 0.25);
     contactMaterial.color.setHex(f.rearLoad < 0 ? 0x79cef6 : 0xe8aa51);
-    spot.visible = fault === 'gear-mesh';
   });
 }
 export function buildAssembly(p: Palette) {

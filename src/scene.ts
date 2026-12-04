@@ -1,4 +1,5 @@
-import * as T from 'three';
+import * as T from 'three/webgpu';
+import { color, float, fwidth, mix, positionWorld, smoothstep } from 'three/tsl';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildAssembly } from './geometry/assembly';
@@ -18,7 +19,6 @@ export interface SceneState {
   hidden: string[];
   isolated: string | null;
   highlighted: string[];
-  fault: string | null;
   labels: boolean;
 }
 export interface AtlasScene {
@@ -38,8 +38,11 @@ const starts: SceneState = {
   hidden: [],
   isolated: null,
   highlighted: [],
-  fault: null,
   labels: true,
+};
+const sceneModels = {
+  assembly: { build: buildAssembly, floor: -1.53 },
+  vehicle: { build: buildVehicle, floor: -0.937 },
 };
 const titles: Record<string, string> = Object.fromEntries(catalog.map((part) => [part.id, part.name]));
 const defaultCallouts: Record<string, string> = {
@@ -50,21 +53,6 @@ const defaultCallouts: Record<string, string> = {
   propshaft: 'Карданный вал',
   housing: 'Задний редуктор',
   clutch: 'Муфта HOC',
-};
-const faultParts: Record<string, string[]> = {
-  'pinion-wear': ['pinion-bearing'],
-  'carrier-wear': ['diff-bearing'],
-  'gear-mesh': ['ring-gear', 'pinion'],
-  'chipped-tooth': ['ring-gear'],
-  preload: ['pinion-bearing'],
-  backlash: ['ring-gear', 'pinion'],
-  'low-oil': ['housing'],
-  'clutch-wear': ['clutch-pack', 'friction-disc'],
-  'pump-failure': ['pump'],
-  'low-pressure': ['piston', 'pump'],
-  'control-failure': ['ecu'],
-  'seal-leak': ['seal'],
-  'shaft-vibration': ['propshaft', 'support'],
 };
 const plateFamily = new Set(['clutch-pack', 'friction-disc', 'steel-disc']);
 const clutchFamily = new Set([
@@ -116,20 +104,21 @@ function matCleanup(root: T.Object3D, extra: T.Material[]) {
   tex.forEach((t) => t.dispose());
 }
 function viewportGrid() {
-  const material = new T.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    uniforms: { base: { value: new T.Color(0x345170) }, fine: { value: new T.Color(0x233a52) } },
-    vertexShader: `varying vec3 pos;void main(){vec4 world=modelMatrix*vec4(position,1.);pos=world.xyz;gl_Position=projectionMatrix*viewMatrix*world;}`,
-    fragmentShader: `uniform vec3 base;uniform vec3 fine;varying vec3 pos;
-    float line(vec2 p){vec2 a=abs(fract(p-.5)-.5)/max(fwidth(p),vec2(.0001));return 1.-min(min(a.x,a.y),1.);}
-    void main(){float fade=1.-smoothstep(2.,14.,length(pos.xz));float minor=line(pos.xz*2.);float major=line(pos.xz*.5);gl_FragColor=vec4(mix(fine,base,major),max(minor*.55,major*.70)*fade);
-    #include <colorspace_fragment>
-    }`,
-  });
+  const material = new T.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, toneMapped: false });
+  const groundPosition = positionWorld.xz;
+  const gridLine = (scale: number) => {
+    const point = groundPosition.mul(scale);
+    const edge = point.sub(0.5).fract().sub(0.5).abs().div(fwidth(point).max(0.0001));
+    return float(1).sub(edge.x.min(edge.y).min(1));
+  };
+  const minor = gridLine(2);
+  const major = gridLine(0.5);
+  const fade = float(1).sub(smoothstep(2, 14, groundPosition.length()));
+  material.colorNode = mix(color(0x233a52), color(0x345170), major);
+  material.opacityNode = minor.mul(0.55).max(major.mul(0.7)).mul(fade);
   const plane = new T.Mesh(new T.PlaneGeometry(60, 60), material);
   plane.rotation.x = -Math.PI / 2;
-  plane.position.y = -1.53;
+  plane.position.y = sceneModels.assembly.floor;
   return plane;
 }
 function ns<K extends keyof SVGElementTagNameMap>(tag: K) {
@@ -152,19 +141,22 @@ function looksVisible(obj: T.Object3D, root: T.Object3D) {
 function localTilt() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
-function makeRenderer() {
-  return new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
-}
-export function createAtlasScene(container: HTMLElement, onSelect: (id: string) => void): AtlasScene {
-  let renderer: T.WebGLRenderer;
+export async function createAtlasScene(container: HTMLElement, onSelect: (id: string) => void): Promise<AtlasScene> {
+  const status = document.createElement('p');
+  status.className = 'graphics-status';
+  status.setAttribute('role', 'status');
+  status.textContent = 'Загружается 3D-модель…';
+  container.append(status);
+  const renderer = new T.WebGPURenderer({
+    antialias: true,
+    alpha: false,
+    powerPreference: 'high-performance',
+    forceWebGL: !navigator.gpu,
+  });
   try {
-    renderer = makeRenderer();
+    await renderer.init();
   } catch {
-    const note = document.createElement('p');
-    note.className = 'webgl-error';
-    note.textContent =
-      'Для 3D-модели нужен WebGL 2. Каталог деталей, сценарии и диагностические пояснения доступны в панелях.';
-    container.append(note);
+    status.textContent = 'Для 3D-модели нужен WebGPU или WebGL 2. Описания деталей и сценарии доступны в панелях.';
     container.dataset.ready = 'unavailable';
     return {
       setState() {},
@@ -173,10 +165,11 @@ export function createAtlasScene(container: HTMLElement, onSelect: (id: string) 
       resetView() {},
       focus() {},
       dispose() {
-        note.remove();
+        status.remove();
       },
     };
   }
+  container.dataset.renderer = renderer.coordinateSystem === T.WebGPUCoordinateSystem ? 'webgpu' : 'webgl2';
   const world = new T.Scene();
   world.background = new T.Color(0x101a29);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
@@ -233,24 +226,31 @@ export function createAtlasScene(container: HTMLElement, onSelect: (id: string) 
   world.add(fill);
   const grid = viewportGrid();
   world.add(grid);
-  const ground = new T.Mesh(new T.PlaneGeometry(60, 60), new T.ShadowMaterial({ opacity: 0.29, depthWrite: false }));
+  const ground = new T.Mesh(
+    new T.PlaneGeometry(60, 60),
+    new T.ShadowNodeMaterial({ opacity: 0.29, depthWrite: false }),
+  );
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = grid.position.y + 0.006;
   ground.receiveShadow = true;
   world.add(ground);
   const palette = materials();
-  const assembly = buildAssembly(palette),
-    vehicle = buildVehicle(palette);
-  world.add(assembly.root, vehicle.root);
-  vehicle.root.visible = false;
-  for (const model of [assembly, vehicle])
-    model.root.traverse((node) => {
+  const mechanisms = new Map<SceneState['model'], Mechanism>();
+  function mechanismFor(id: SceneState['model']) {
+    const existing = mechanisms.get(id);
+    if (existing) return existing;
+    const mechanism = sceneModels[id].build(palette);
+    mechanism.root.traverse((node) => {
       if (node instanceof T.Mesh) {
         node.userData.baseMaterial = node.material;
       }
     });
+    mechanisms.set(id, mechanism);
+    world.add(mechanism.root);
+    return mechanism;
+  }
   let current: SceneState = { ...starts };
-  let model: Mechanism = assembly;
+  let model = mechanismFor(current.model);
   let motion = initialFrame();
   let width = 1,
     height = 1;
@@ -279,11 +279,10 @@ export function createAtlasScene(container: HTMLElement, onSelect: (id: string) 
       mat.roughness = 0.48;
       mat.metalness = 0.27;
     } else {
-      const color =
-        style === 'fault' ? 0xd85e3a : style === 'selected' ? 0x448bc4 : style === 'related' ? 0x528a9c : 0x6e9dba;
+      const color = style === 'selected' ? 0x448bc4 : style === 'related' ? 0x528a9c : 0x6e9dba;
       mat.color.lerp(new T.Color(color), style === 'related' ? 0.33 : 0.51);
       mat.emissive?.setHex(color);
-      mat.emissiveIntensity = style === 'fault' ? 0.22 : 0.09;
+      mat.emissiveIntensity = 0.09;
     }
     detours.set(key, mat);
     return mat;
@@ -302,8 +301,6 @@ export function createAtlasScene(container: HTMLElement, onSelect: (id: string) 
     callouts.length = 0;
     let ids: string[];
     if (current.isolated && current.isolated !== 'assembly') ids = [current.isolated];
-    else if (current.mode === 'diagnostics' && current.highlighted.length) ids = current.highlighted.slice(0, 3);
-    else if (current.fault) ids = (faultParts[current.fault] ?? []).slice(0, 2);
     else if (current.selected && current.selected !== 'assembly' && model.anchors.has(current.selected))
       ids = [current.selected];
     else if (current.model === 'vehicle') ids = ['engine', 'propshaft', 'housing'];
@@ -314,7 +311,7 @@ export function createAtlasScene(container: HTMLElement, onSelect: (id: string) 
       if (!current.labels || !anchor || !anchor.part.group.visible) continue;
       const text = shortNames(id);
       const box = svgElement('g', {}, linesLayer);
-      const ink = current.fault ? '#ec9275' : '#83add2';
+      const ink = '#83add2';
       const line = svgElement(
         'polyline',
         { fill: 'none', stroke: ink, 'stroke-width': '1', 'stroke-opacity': '.72' },
@@ -346,17 +343,8 @@ export function createAtlasScene(container: HTMLElement, onSelect: (id: string) 
         !current.hidden.some((item) => includesPart(item, id)) &&
         (!current.isolated || includesPart(current.isolated, id));
       part.group.visible = partVisible;
-      const affected = !!current.fault && faultParts[current.fault]?.includes(id);
       const selected = includesPart(current.selected, id) && current.selected !== 'assembly';
-      const role = affected
-        ? 'fault'
-        : selected
-          ? 'selected'
-          : current.highlighted.includes(id)
-            ? 'related'
-            : hover === id
-              ? 'hover'
-              : '';
+      const role = selected ? 'selected' : current.highlighted.includes(id) ? 'related' : hover === id ? 'hover' : '';
       part.group.traverse((n) => {
         if (!(n instanceof T.Mesh)) return;
         const shell = n.userData.shell;
@@ -597,7 +585,7 @@ export function createAtlasScene(container: HTMLElement, onSelect: (id: string) 
   intersection.observe(container);
   function refreshModel() {
     for (const p of model.parts) p.group.position.copy(p.base).addScaledVector(p.travel, explosion);
-    for (const fn of model.updates) fn(motion, explosion, current.fault, current.mode);
+    for (const fn of model.updates) fn(motion, explosion, current.mode === 'simulation');
     model.root.updateMatrixWorld(true);
   }
   function draw(now: number) {
@@ -639,22 +627,18 @@ export function createAtlasScene(container: HTMLElement, onSelect: (id: string) 
     renderer.render(world, cam);
     syncLabels();
     invalid = false;
+    status.remove();
     container.dataset.ready = 'true';
   }
-  const contextLost = (e: Event) => {
-    e.preventDefault();
+  const reportDeviceLost = renderer.onDeviceLost.bind(renderer);
+  renderer.onDeviceLost = (info) => {
+    if (disposed) return;
+    reportDeviceLost(info);
+    cancelAnimationFrame(frameId);
     container.dataset.ready = 'lost';
-    const note = document.createElement('p');
-    note.className = 'webgl-error';
-    note.textContent = 'Графический контекст временно потерян. Каталог и описания доступны.';
-    container.append(note);
+    status.textContent = '3D-графика остановилась. Перезагрузите страницу, чтобы вернуть модель.';
+    container.append(status);
   };
-  const restored = () => {
-    container.querySelector('.webgl-error')?.remove();
-    invalid = true;
-  };
-  canvas.addEventListener('webglcontextlost', contextLost);
-  canvas.addEventListener('webglcontextrestored', restored);
   resize();
   pose(undefined, true);
   refreshModel();
@@ -665,11 +649,13 @@ export function createAtlasScene(container: HTMLElement, onSelect: (id: string) 
     setState(next) {
       const previous = current;
       current = { ...next };
-      model = current.model === 'vehicle' ? vehicle : assembly;
-      vehicle.root.visible = model === vehicle;
-      assembly.root.visible = model === assembly;
-      grid.position.y = model === vehicle ? -0.937 : -1.53;
-      ground.position.y = grid.position.y + 0.006;
+      if (previous.model !== current.model) {
+        model.root.visible = false;
+        model = mechanismFor(current.model);
+        model.root.visible = true;
+        grid.position.y = sceneModels[current.model].floor;
+        ground.position.y = grid.position.y + 0.006;
+      }
       if (previous.model !== current.model || previous.exploded !== current.exploded) fitFrame();
       if (previous.model !== current.model) pose(undefined, true);
       refreshModel();
@@ -696,8 +682,7 @@ export function createAtlasScene(container: HTMLElement, onSelect: (id: string) 
       canvas.removeEventListener('pointerup', pointerUp);
       canvas.removeEventListener('pointermove', move);
       canvas.removeEventListener('pointerleave', leave);
-      canvas.removeEventListener('webglcontextlost', contextLost);
-      canvas.removeEventListener('webglcontextrestored', restored);
+      status.remove();
       matCleanup(world, [...Object.values(palette), ...detours.values()]);
       probe.dispose();
       renderer.dispose();

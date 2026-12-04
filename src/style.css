@@ -18,6 +18,11 @@
   font-weight: 400;
   font-display: swap;
 }
+
+atlas-app {
+  display: block;
+}
+
 :root {
   font:
     14px/1.5 Inter,
@@ -615,10 +620,6 @@ h1 {
   background: #fff;
   box-shadow: 0 1px 2px #173b690c;
 }
-.seg.health button[data-damage='yes'][aria-pressed='true'] {
-  color: #a74d1e;
-  border-color: #eac8af;
-}
 .toggle {
   display: flex;
   align-items: center;
@@ -788,21 +789,6 @@ code {
 .part-no code {
   font-size: 12px;
 }
-.info-tabs {
-  display: flex;
-  border-bottom: 1px solid var(--line);
-  gap: 15px;
-}
-.info-tabs button {
-  padding: 7px 0 8px;
-  color: var(--muted);
-  font-size: 11.5px;
-  font-weight: 560;
-}
-.info-tabs button[aria-pressed='true'] {
-  box-shadow: inset 0 -2px #2874dc;
-  color: #145cb9;
-}
 .info-section,
 .telemetry {
   margin-top: 16px;
@@ -837,8 +823,7 @@ code {
   flex-direction: column;
   gap: 3px;
 }
-.part-chip,
-.candidate-name {
+.part-chip {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -847,13 +832,11 @@ code {
   color: #2467b6;
   padding: 4px 0;
 }
-.part-chip svg,
-.candidate-name svg {
+.part-chip svg {
   width: 14px;
   height: 14px;
 }
-.part-chip svg:last-child,
-.candidate-name svg:last-child {
+.part-chip svg:last-child {
   margin-left: auto;
 }
 .source-link {
@@ -889,8 +872,7 @@ code {
   margin-top: 2px;
 }
 .source-link:hover b,
-.part-chip:hover,
-.candidate-name:hover {
+.part-chip:hover {
   text-decoration: underline;
 }
 .supply {
@@ -914,9 +896,6 @@ code {
 .choice-num {
   font: 11px var(--mono);
   color: #6a8199;
-}
-.fault-color {
-  color: #ac5020;
 }
 footer {
   min-height: 39px;
@@ -965,21 +944,6 @@ select {
 .play-controls .primary:hover {
   background: #175ab6;
 }
-.symptom-form {
-  padding: 14px;
-}
-.symptom-form label {
-  display: flex;
-  flex-direction: column;
-  font-size: 12px;
-  font-weight: 550;
-  gap: 4px;
-  margin: 0 0 13px;
-}
-.symptom-form select {
-  width: 100%;
-  font-weight: 400;
-}
 .meter-row {
   margin: 11px 0;
 }
@@ -1008,18 +972,6 @@ select {
 .telemetry small {
   font-size: 10px;
   color: var(--muted);
-}
-.candidate {
-  border-top: 1px solid var(--line);
-  padding: 12px 0;
-}
-.candidate-name {
-  font-size: 14px;
-  font-weight: 620;
-  width: 100%;
-}
-.candidate .info-section {
-  margin-top: 9px;
 }
 dialog {
   background: white;
@@ -1365,7 +1317,6 @@ dialog::backdrop {
   .mode-nav button,
   .seg button,
   .part-chip,
-  .info-tabs button,
   .toggle {
     min-height: 40px;
   }
@@ -1379,7 +1330,7 @@ dialog::backdrop {
     transition-duration: 0.01ms !important;
   }
 }
-.webgl-error {
+.graphics-status {
   position: absolute;
   inset: 33% 12% auto;
   text-align: center;
