@@ -1,0 +1,5 @@
+{
+  "plugins": ["typescript", "import", "oxc"],
+  "categories": { "correctness": "error" },
+  "ignorePatterns": ["**/node_modules/**", "**/dist/**"]
+}
