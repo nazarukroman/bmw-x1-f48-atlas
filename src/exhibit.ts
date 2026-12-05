@@ -3,14 +3,13 @@ import { LitElement, html, nothing, type PropertyValues } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { icon } from './icons';
 import { vehicleProfile } from './vehicle-profile';
-import { sources } from './sources';
+import type { Part } from './catalog';
 import { initialFrame, scenarios, stepSimulation } from './simulation';
 import {
   clutchSteps,
   exhibitPart,
   exhibitStart,
   findParts,
-  formatNumber,
   rearLevels,
   systems,
   type BodyLayer,
@@ -50,6 +49,8 @@ class AtlasExhibit extends LitElement {
     loadingDetail: { state: true },
     playing: { state: true },
     announcement: { state: true },
+    cardClosed: { state: true },
+    detailedBody: { state: true },
   };
 
   declare private state: ExhibitState;
@@ -59,6 +60,8 @@ class AtlasExhibit extends LitElement {
   declare private loadingDetail: boolean;
   declare private playing: boolean;
   declare private announcement: string;
+  declare private cardClosed: boolean;
+  declare private detailedBody: boolean;
   private theme = storedTheme();
   private scene?: ExhibitScene;
   private buildRevision = 0;
@@ -80,6 +83,8 @@ class AtlasExhibit extends LitElement {
     this.loadingDetail = false;
     this.playing = false;
     this.announcement = '';
+    this.cardClosed = false;
+    this.detailedBody = false;
   }
 
   protected override createRenderRoot() {
@@ -146,6 +151,7 @@ class AtlasExhibit extends LitElement {
         return;
       }
       this.scene = scene;
+      this.detailedBody = scene.detailedBody;
       this.graphics = 'ready';
       await this.applyState(null);
     } catch (error) {
@@ -197,6 +203,7 @@ class AtlasExhibit extends LitElement {
 
   private go(changes: Partial<ExhibitState>, name: string) {
     this.history.push({ state: this.state, camera: this.scene?.capture() });
+    this.cardClosed = false;
     this.stopDemo();
     this.activeFrame = initialFrame();
     this.overlay = null;
@@ -212,6 +219,7 @@ class AtlasExhibit extends LitElement {
 
   private back() {
     const previous = this.history.pop();
+    this.cardClosed = false;
     this.stopDemo();
     this.activeFrame = initialFrame();
     if (!previous) {
@@ -227,6 +235,7 @@ class AtlasExhibit extends LitElement {
   private reassemble() {
     const returnCamera = this.history[0]?.camera;
     this.history = [];
+    this.cardClosed = false;
     this.stopDemo();
     this.activeFrame = initialFrame();
     this.overlay = null;
@@ -283,6 +292,7 @@ class AtlasExhibit extends LitElement {
     )
       id = 'clutch-pack';
     if (id !== this.state.part) this.selectPart(id);
+    else if (this.cardClosed) void this.setCardClosed(false);
   }
 
   private setAngle(angle: ExhibitAngle) {
@@ -302,6 +312,10 @@ class AtlasExhibit extends LitElement {
   private shortcuts = (event: KeyboardEvent) => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
     const editable = event.target instanceof HTMLElement && event.target.closest('input, textarea, [contenteditable]');
+    if (event.key === 'Escape' && !this.overlay && !this.cardClosed && this.state.level !== 'podium') {
+      event.preventDefault();
+      void this.setCardClosed(true);
+    }
     if (event.key === '/' && !editable && !this.overlay) {
       event.preventDefault();
       this.overlay = 'search';
@@ -363,13 +377,60 @@ class AtlasExhibit extends LitElement {
     return exhibitPart(this.state.part ?? '')?.name ?? 'Трансмиссия и полный привод';
   }
 
+  private async setCardClosed(closed: boolean) {
+    this.cardClosed = closed;
+    await this.updateComplete;
+    this.querySelector<HTMLElement>(closed ? '#exhibit-show-card' : '#exhibit-card .exhibit-heading')?.focus({
+      preventScroll: true,
+    });
+  }
+
+  private closeCardButton() {
+    return html`<button
+      type="button"
+      class="exhibit-card-close"
+      aria-label="Закрыть карточку"
+      @click=${() => this.setCardClosed(true)}
+    >
+      ${icon('close')}
+    </button>`;
+  }
+
+  private partNumbers(part: Part) {
+    if (!part.number) return nothing;
+    const items = [
+      { name: part.id === 'assembly' ? 'Агрегат в сборе' : 'Номер BMW', number: part.number },
+      ...(part.supplies ?? []),
+    ];
+    return html`<dl class="exhibit-part-numbers">
+      ${items.map(
+        ({ name, number }) =>
+          html`<div>
+            <dt>${part.id === 'assembly' ? (name.match(/до \d{2}\/\d{4}/)?.[0] ?? name) : name}</dt>
+            <dd>
+              <a
+                href=${`https://www.realoem.com/bmw/enUS/partxref?q=${number}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                >${number}</a
+              >
+            </dd>
+          </div>`,
+      )}
+    </dl>`;
+  }
+
   private details() {
     const state = this.state;
     if (state.step !== null) return this.demoCard(state.step);
     if (state.level === 'podium') return nothing;
     const part = exhibitPart(state.part ?? '');
-    return html`<aside class="exhibit-card" aria-label="Карточка узла">
-      <h1 class="exhibit-heading" tabindex="-1">${this.cardTitle()}</h1>
+    return html`<aside id="exhibit-card" class="exhibit-card" aria-label="Карточка узла" ?hidden=${this.cardClosed}>
+      <div class="exhibit-card-head">
+        <h1 class="exhibit-heading" tabindex="-1">${this.cardTitle()}</h1>
+        ${this.closeCardButton()}
+      </div>
+      ${part ? this.partNumbers(part) : nothing}
       ${
         state.level === 'assembly'
           ? html`<div class="exhibit-card-actions">
@@ -397,8 +458,8 @@ class AtlasExhibit extends LitElement {
       }
       ${state.level === 'interior' && state.part !== 'heater' ? html`<p>Осмотрите руль, приборную панель, центральную консоль и сиденья. Вращайте взгляд мышью, пальцем или стрелками.</p>` : nothing}
       ${
-        part && state.part !== 'door'
-          ? html`<p>${part.purpose}</p>
+        part && part.id !== 'assembly' && state.part !== 'door'
+          ? html` <p>${part.purpose}</p>
               <p>${part.operation}</p>
               ${
                 state.level !== 'interior' && part.related.length
@@ -407,50 +468,24 @@ class AtlasExhibit extends LitElement {
                       ${part.related.map((id) => html`<button @click=${() => this.selectPart(id)}>${exhibitPart(id)?.name}</button>`)}
                     </details>`
                   : nothing
-              }
-              ${
-                part.number
-                  ? html`<dl class="exhibit-number">
-                        <dt>${part.id === 'assembly' ? 'Агрегат в сборе' : 'Номер BMW'}</dt>
-                        <dd>${formatNumber(part.number)}</dd>
-                        ${part.supplies?.map(
-                          (item) =>
-                            html`<dt>${item.name}</dt>
-                              <dd>${formatNumber(item.number)}</dd>`,
-                        )}
-                      </dl>
-                      <p class="exhibit-note">
-                        Каталожные данные RealOEM для 11DG. Применимость к конкретной машине требует сверки по BMW
-                        ETK/AIR.
-                      </p>`
-                  : nothing
-              }
-              ${
-                part.sources.length
-                  ? html`<details class="exhibit-links">
-                      <summary>Источники</summary>
-                      ${part.sources.map((id) => {
-                        const source = sources.find((item) => item.id === id);
-                        return source
-                          ? html`<a href=${source.url} target="_blank" rel="noopener noreferrer">${source.title}</a>`
-                          : nothing;
-                      })}
-                    </details>`
-                  : nothing
               }`
           : nothing
       }
-      <p class="exhibit-note">
-        ${state.level === 'interior' ? accuracy : 'Компоновка по схеме BMW F48. Форма, размеры и ревизия внутренних деталей условны.'}
-      </p>
+      ${part?.number ? html`<p class="exhibit-note">Данные для 11DG. Применимость к машине уточняется по BMW ETK/AIR.</p>` : nothing}
+      ${state.level !== 'assembly' ? html`<p class="exhibit-note">${state.level === 'interior' ? (this.detailedBody ? 'Отделка по модели 2020 года.' : accuracy) : 'Форма, размеры и ревизия внутренних деталей условны.'}</p>` : nothing}
     </aside>`;
   }
 
   private demoCard(index: number) {
     const step = clutchSteps[index];
-    return html`<aside class="exhibit-card" aria-label="Демонстрация">
-      <span class="exhibit-note">Шаг ${index + 1} из ${clutchSteps.length}</span>
-      <h1 class="exhibit-heading" tabindex="-1">${step.title}</h1>
+    return html`<aside id="exhibit-card" class="exhibit-card" aria-label="Демонстрация" ?hidden=${this.cardClosed}>
+      <div class="exhibit-card-head">
+        <div>
+          <span class="exhibit-note">Шаг ${index + 1} из ${clutchSteps.length}</span>
+          <h1 class="exhibit-heading" tabindex="-1">${step.title}</h1>
+        </div>
+        ${this.closeCardButton()}
+      </div>
       <p>${step.text}</p>
       <dl class="exhibit-number">
         <dt>На входе</dt>
@@ -498,7 +533,7 @@ class AtlasExhibit extends LitElement {
                         <strong>${part.name}</strong
                         ><span
                           >${part.id === 'door' || part.id === 'heater' ? 'Кузов и салон' : part.group === 'vehicle' ? 'Трансмиссия' : 'Задний привод'}
-                          ${part.number ? html`<b>${formatNumber(part.number)}</b>` : nothing}</span
+                          ${part.number ? html`<b>${part.number}</b>` : nothing}</span
                         >
                       </button>
                     </li>`,
@@ -603,10 +638,7 @@ class AtlasExhibit extends LitElement {
               <p>${step.text}</p>
             </li>`,
         )}
-      </ol>
-      <div class="exhibit-links">
-        ${sources.filter((source) => ['bmw-hoc', 'borgwarner'].includes(source.id)).map((source) => html`<a href=${source.url} target="_blank" rel="noopener noreferrer">${source.title}</a>`)}
-      </div>`;
+      </ol>`;
   }
 
   protected override render() {
@@ -638,6 +670,19 @@ class AtlasExhibit extends LitElement {
             : html`<button class="exhibit-back" @click=${this.back}>${icon('right')}${back}</button>`
         }
         <div class="exhibit-search-tools">
+          ${
+            !podium && this.cardClosed
+              ? html`<button
+                  id="exhibit-show-card"
+                  type="button"
+                  aria-controls="exhibit-card"
+                  aria-expanded="false"
+                  @click=${() => this.setCardClosed(false)}
+                >
+                  ${icon('info')} Информация
+                </button>`
+              : nothing
+          }
           <button
             class="exhibit-find"
             type="button"
@@ -701,7 +746,8 @@ class AtlasExhibit extends LitElement {
               </div>`
         }
         <div class="exhibit-travel-help">
-          <span>${podium ? 'Потяните, чтобы вращать' : 'Потяните, чтобы осмотреть'}</span><small>${accuracy}</small>
+          <span>${podium ? 'Потяните, чтобы вращать' : 'Потяните, чтобы осмотреть'}</span
+          ><small>${podium && this.detailedBody ? 'Модель кузова F48 LCI 2020' : accuracy}</small>
         </div>
         <div class="exhibit-actions" role="group" aria-label="Осмотр машины">
           ${podium ? html`<button data-enter-cabin @click=${() => this.interior('door')}>В салон</button>` : nothing}

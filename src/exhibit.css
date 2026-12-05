@@ -331,11 +331,62 @@ body:has(atlas-exhibit) {
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-color: var(--line) transparent;
-  padding: 23px 24px;
+  padding: 14px 18px 17px;
   border: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
   border-radius: 8px;
   background: color-mix(in srgb, var(--panel) 94%, transparent);
   color: var(--text);
+}
+
+.exhibit-card[hidden] {
+  display: none;
+}
+.exhibit-card-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.exhibit .exhibit-card-close {
+  display: grid;
+  place-items: center;
+  min-inline-size: 38px;
+  min-block-size: 38px;
+  margin-inline-end: -4px;
+  padding: 0;
+  color: var(--secondary);
+}
+.exhibit .exhibit-card-head h1 {
+  margin-block: 2px 9px;
+  font-size: clamp(22px, 2.1vw, 32px);
+}
+.exhibit .exhibit-part-numbers {
+  margin-block: 3px 9px;
+}
+.exhibit-part-numbers > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  padding-block: 4px;
+  border-block-start: 1px solid color-mix(in srgb, var(--line) 42%, transparent);
+}
+.exhibit-part-numbers dt {
+  color: var(--secondary);
+  font-size: 13px;
+}
+.exhibit-part-numbers a {
+  display: inline-block;
+  padding: 3px 0;
+  font:
+    400 15px/1.2 'IBM Plex Mono',
+    monospace;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+}
+.exhibit-part-numbers a:hover {
+  text-decoration-color: currentColor;
 }
 
 .exhibit-card h1,
@@ -374,10 +425,6 @@ body:has(atlas-exhibit) {
 .exhibit-links summary {
   cursor: pointer;
   color: var(--focus);
-}
-.exhibit-links a {
-  display: block;
-  margin-top: 8px;
 }
 .exhibit-card-actions,
 .exhibit-demo-steps,
@@ -622,5 +669,23 @@ body:has(atlas-exhibit) {
   .exhibit[data-level='interior'] .exhibit-card {
     width: auto;
     max-height: 150px;
+  }
+}
+
+@media (max-width: 700px) {
+  .exhibit .exhibit-card-close {
+    min-inline-size: 42px;
+    min-block-size: 42px;
+  }
+  .exhibit-top:has(#exhibit-show-card) {
+    gap: 3px;
+  }
+  .exhibit-top:has(#exhibit-show-card) .exhibit-search-tools {
+    gap: 1px;
+  }
+  #exhibit-show-card {
+    font-size: 13px;
+    padding-inline: 4px;
+    white-space: nowrap;
   }
 }

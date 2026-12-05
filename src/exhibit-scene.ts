@@ -2,6 +2,7 @@ import * as T from 'three/webgpu';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildBody } from './geometry/body';
+import { loadF48Body } from './geometry/f48-lci';
 import { buildVehicle, rearAxleX, wheelTrack } from './geometry/vehicle';
 import { materials, v, type Mechanism } from './geometry/primitives';
 import { initialFrame, type SimFrame } from './simulation';
@@ -43,6 +44,10 @@ export async function createExhibitScene(
   onMarker: (x: number, y: number, visible: boolean) => void,
   onDeviceLost: () => void,
 ) {
+  const detailedBody = await loadF48Body().catch((error) => {
+    console.warn('Atlas could not load the detailed F48 body', error);
+    return null;
+  });
   const renderer = new T.WebGPURenderer({
     alpha: true,
     antialias: true,
@@ -90,24 +95,26 @@ export async function createExhibitScene(
   world.add(light, fill, face, new T.HemisphereLight(0xf4f8ff, 0x74767b, 0.92));
 
   const stage = new T.Group();
+  const podiumHeight = detailedBody ? -0.974 : -0.9;
   const base = new T.Mesh(
     new T.CylinderGeometry(5.85, 5.91, 0.105, 96),
     new T.MeshStandardMaterial({ color: 0x282d32, roughness: 0.68, metalness: 0.32 }),
   );
-  base.position.y = -0.95;
+  base.position.y = podiumHeight - 0.05;
   base.receiveShadow = true;
   const edge = new T.Mesh(
-    new T.TorusGeometry(5.86, 0.025, 8, 96),
+    new T.TorusGeometry(5.86, 0.018, 8, 96),
     new T.MeshStandardMaterial({ color: 0x7b848b, roughness: 0.31, metalness: 0.84 }),
   );
   edge.rotation.x = Math.PI / 2;
-  edge.position.y = -0.943;
+  edge.position.y = podiumHeight - 0.042;
   stage.add(base, edge);
   world.add(stage);
 
   const palette = materials();
   const vehicle = buildVehicle(palette);
-  const body = buildBody();
+  const body = detailedBody ?? buildBody();
+  host.dataset.appearance = detailedBody ? 'detailed' : 'schematic';
   const glassGhosts = new Map<T.Material, T.MeshStandardMaterial>();
   const bodyGhost = new T.MeshBasicMaterial({
     color: 0x9ba9af,
@@ -218,13 +225,15 @@ export async function createExhibitScene(
     if (state.level === 'podium') {
       const direction =
         state.angle === 'profile' ? v([-0.04, 0.15, 1]) : wide ? v([-0.79, 0.19, 0.83]) : v([-1.04, 0.19, 0.63]);
-      return fit(
+      const framing = fit(
         carBounds,
         direction,
         wide ? 1.05 : 1.11,
         wide ? 0.81 : 0.58,
         v([wide ? 0 : -0.28, wide ? 0.69 : 0.94, 0]),
       );
+      if (detailedBody && wide && state.angle === 'three-quarter') framing.zoom = 1.1;
+      return framing;
     }
     if (state.level === 'drivetrain' && !state.part)
       return fit(carBounds, v([-0.48, 0.76, 0.85]), 0.9, 0.63, v([0, 0.21, 0]));
@@ -322,7 +331,7 @@ export async function createExhibitScene(
     body.interior.visible = state.body === 'visible' || state.level === 'interior';
     stage.visible =
       (state.level === 'podium' || state.level === 'assembly' || state.level === 'drivetrain') && !state.isolated;
-    (base.material as T.MeshStandardMaterial).color.setHex(state.dark ? 0x121416 : 0x525a60);
+    (base.material as T.MeshStandardMaterial).color.setHex(state.dark ? 0x0c0e10 : 0x525a60);
     for (const object of shellMeshes) {
       const normal = object.userData.normalMaterial as T.Material;
       object.material = normal;
@@ -341,8 +350,16 @@ export async function createExhibitScene(
   function showParts() {
     const rear = rearLevels.has(state.level);
     const closeup = state.level === 'clutch' || state.level === 'part';
+    if (detailedBody) {
+      for (const wheel of detailedBody.wheels.values()) wheel.visible = !closeup && !state.isolated;
+      detailedBody.brakes.visible = !closeup && !state.isolated;
+    }
     for (const part of vehicle.parts) {
       const drivetrain = state.body !== 'visible' || state.level === 'drivetrain';
+      if (detailedBody && part.id === 'wheels') {
+        part.group.visible = false;
+        continue;
+      }
       part.group.visible = closeup
         ? false
         : state.isolated
@@ -389,6 +406,12 @@ export async function createExhibitScene(
 
   function updateParts() {
     for (const update of vehicle.updates) update(frame, 0, false);
+    if (detailedBody) {
+      detailedBody.wheels.get('WheelFrontLeft')!.rotation.z = frame.frontLeftAngle;
+      detailedBody.wheels.get('WheelFrontRight')!.rotation.z = frame.frontRightAngle;
+      detailedBody.wheels.get('WheelRearLeft')!.rotation.z = frame.leftAngle;
+      detailedBody.wheels.get('WheelRearRight')!.rotation.z = frame.rightAngle;
+    }
     if (detail) {
       for (const part of detail.parts) part.group.position.copy(part.base).addScaledVector(part.travel, explosion);
       for (const update of detail.updates) update(frame, explosion, state.step !== null);
@@ -604,6 +627,7 @@ export async function createExhibitScene(
   return {
     capture,
     prepareDetail,
+    detailedBody: Boolean(detailedBody),
     setState(next: ExhibitState, nextPose: ExhibitCamera | null | undefined) {
       const previous = state;
       state = next;

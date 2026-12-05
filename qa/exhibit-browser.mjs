@@ -57,6 +57,7 @@ async function geometryRoutes(browser, address, directory, expectedRenderer, set
     await page.goto(address);
     await page.locator('#exhibit-scene[data-ready=true]').waitFor({ timeout: 60000 });
     assert.equal(await scene.getAttribute('data-renderer'), expectedRenderer);
+    assert.equal(await scene.getAttribute('data-appearance'), 'detailed');
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await heading.textContent(), 'BMW X1');
     await shot('01-car');
@@ -125,6 +126,24 @@ async function geometryRoutes(browser, address, directory, expectedRenderer, set
     assert.equal(await scene.getAttribute('data-body'), 'ghost');
     assert.ok(requests.length > initialRequests, 'The rear mechanism is loaded on first entry');
     await shot('04-rear-axle');
+    const card = page.getByRole('complementary', { name: 'Карточка узла' });
+    const numbers = card.getByRole('link');
+    assert.deepEqual(await numbers.allTextContents(), ['33108871238', '33108841514', '33109470035']);
+    for (const number of await numbers.all()) {
+      assert.equal(new URL(await number.getAttribute('href')).searchParams.get('q'), await number.textContent());
+      assert.equal(await number.getAttribute('target'), '_blank');
+    }
+    assert.doesNotMatch(await card.innerText(), /Источники/);
+    await button('Закрыть карточку').click();
+    await card.waitFor({ state: 'hidden' });
+    assert.equal(await scene.getAttribute('data-body'), 'ghost');
+    assert.equal(await scene.getAttribute('data-camera'), 'settled');
+    assert.equal(await button('Информация').evaluate((item) => item === document.activeElement), true);
+    await button('Информация').click();
+    await card.waitFor();
+    await page.keyboard.press('Escape');
+    await card.waitFor({ state: 'hidden' });
+    await button('Информация').click();
     await button('Открыть муфту').click();
     await settled();
     assert.equal(await scene.getAttribute('data-casing'), 'cutaway');
@@ -234,7 +253,7 @@ export async function testExhibit(browser, address, directory, expectedRenderer)
     await text.getByRole('button', { name: 'Найти деталь' }).click();
     await text.getByRole('searchbox').fill('8-871-237');
     await text.locator('dialog .exhibit-list button').click();
-    assert.match(await text.locator('.exhibit-card').innerText(), /33 10 8 871 237/);
+    assert.match(await text.locator('.exhibit-card').innerText(), /33108871237/);
   } finally {
     await text.close();
   }

@@ -134,7 +134,3 @@ export function findParts(query: string): Part[] {
     return words.every((word) => description.includes(word));
   });
 }
-
-export function formatNumber(number: string) {
-  return number.replace(/^(\d\d)(\d\d)(\d)(\d{3})(\d{3})$/, '$1 $2 $3 $4 $5');
-}
