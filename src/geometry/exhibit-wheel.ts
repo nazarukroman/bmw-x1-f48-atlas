@@ -2,8 +2,11 @@ import * as T from 'three/webgpu';
 import { cylinder, mesh, ring, turnedGeometry } from './primitives';
 
 const tyreRadius = 0.814;
-const beadDiameterMm = 19 * 25.4;
-const beadRadius = (tyreRadius * beadDiameterMm) / (beadDiameterMm + 2 * 225 * 0.45);
+const referenceBeadDiameterMm = 19 * 25.4;
+const referenceBeadRadius = (tyreRadius * referenceBeadDiameterMm) / (referenceBeadDiameterMm + 2 * 225 * 0.45);
+const beadDiameterMm = 18 * 25.4;
+const beadRadius = (tyreRadius * beadDiameterMm) / (beadDiameterMm + 2 * 225 * 0.5);
+const rimScale = beadRadius / referenceBeadRadius;
 const profile = [
   [-0.251, 0.574],
   [-0.27, 0.592],
@@ -44,12 +47,17 @@ const profile = [
   [-0.251, 0.574],
 ];
 
+function tyreProfileRadius(radius: number) {
+  return T.MathUtils.mapLinear(radius, referenceBeadRadius, tyreRadius, beadRadius, tyreRadius);
+}
+
 function tyreGeometry() {
-  const geometry = turnedGeometry('z', profile, 0, Math.PI * 2, 288);
+  const fittedProfile = profile.map(([depth, radius]) => [depth, tyreProfileRadius(radius)]);
+  const geometry = turnedGeometry('z', fittedProfile, 0, Math.PI * 2, 288);
   const position = geometry.getAttribute('position');
   const verticesPerBand = 289;
   for (let index = 0; index < position.count; index++) {
-    const band = profile[Math.floor(index / verticesPerBand)];
+    const band = fittedProfile[Math.floor(index / verticesPerBand)];
     if (band[1] < 0.728) continue;
     const u = (index % verticesPerBand) / 288;
     const shoulder = Math.abs(band[0]) / 0.27;
@@ -157,7 +165,7 @@ function sidewallInk() {
   ctx.font = '500 14px sans-serif';
   ctx.textAlign = 'center';
   for (const [text, start] of [
-    ['225/45 R19', -0.34],
+    ['225/50 R18', -0.34],
     ['OUTSIDE', 2.92],
   ] as const) {
     for (const [i, glyph] of [...text].entries()) {
@@ -181,15 +189,18 @@ export function createExhibitWheel() {
   const brake = new T.MeshStandardMaterial({ color: 0x575755, metalness: 0.8, roughness: 0.47 });
   const wheelShadows = new T.MeshStandardMaterial({ color: 0x1c1d1f, metalness: 0.43, roughness: 0.52 });
   mesh(group, tyreGeometry(), rubber);
-  ring(group, 'z', beadRadius, 0.528, 0.47, [0, 0, 0.026], cast);
-  ring(group, 'z', 0.59, 0.572, 0.041, [0, 0, 0.272], face);
-  ring(group, 'z', 0.571, 0.549, 0.026, [0, 0, 0.26], cast);
+  const rim = new T.Group();
+  rim.scale.set(rimScale, rimScale, 1);
+  group.add(rim);
+  ring(rim, 'z', referenceBeadRadius, 0.528, 0.47, [0, 0, 0.026], cast);
+  ring(rim, 'z', 0.59, 0.572, 0.041, [0, 0, 0.272], face);
+  ring(rim, 'z', 0.571, 0.549, 0.026, [0, 0, 0.26], cast);
   ring(group, 'z', 0.42, 0.229, 0.058, [0, 0, 0.096], brake);
   ring(group, 'z', 0.413, 0.407, 0.008, [0, 0, 0.121], wheelShadows);
   ring(group, 'z', 0.291, 0.281, 0.008, [0, 0, 0.128], wheelShadows);
   const spokes = new T.Mesh(spokeGeometry(), [face, cast]);
   spokes.castShadow = spokes.receiveShadow = true;
-  group.add(spokes);
+  rim.add(spokes);
   cylinder(group, 'z', 0.132, 0.11, [0, 0, 0.128], cast, 48);
   ring(group, 'z', 0.076, 0.065, 0.012, [0, 0, 0.185], face);
   const badge = mesh(
@@ -210,11 +221,11 @@ export function createExhibitWheel() {
     cylinder(group, 'z', 0.024, 0.018, [x, y, 0.182], wheelShadows, 20);
     cylinder(group, 'z', 0.011, 0.01, [x, y, 0.191], face, 6);
   }
-  ring(group, 'z', 0.741, 0.737, 0.006, [0, 0, 0.269], rubber);
-  ring(group, 'z', 0.615, 0.61, 0.006, [0, 0, 0.278], rubber);
+  ring(group, 'z', tyreProfileRadius(0.741), tyreProfileRadius(0.737), 0.006, [0, 0, 0.269], rubber);
+  ring(group, 'z', tyreProfileRadius(0.615), tyreProfileRadius(0.61), 0.006, [0, 0, 0.278], rubber);
   const lettering = mesh(
     group,
-    new T.RingGeometry(0.623, tyreRadius, 128),
+    new T.RingGeometry(tyreProfileRadius(0.623), tyreRadius, 128),
     new T.MeshBasicMaterial({
       map: sidewallInk(),
       transparent: true,
