@@ -6,7 +6,7 @@ const referenceBeadDiameterMm = 19 * 25.4;
 const referenceBeadRadius = (tyreRadius * referenceBeadDiameterMm) / (referenceBeadDiameterMm + 2 * 225 * 0.45);
 const beadDiameterMm = 18 * 25.4;
 const beadRadius = (tyreRadius * beadDiameterMm) / (beadDiameterMm + 2 * 225 * 0.5);
-const rimScale = beadRadius / referenceBeadRadius;
+const rimFaceRadius = beadRadius + 0.056;
 const profile = [
   [-0.251, 0.574],
   [-0.27, 0.592],
@@ -64,7 +64,7 @@ function tyreGeometry() {
     const groove = Math.sin((u * 72 + band[0] * (1.7 - shoulder)) * Math.PI);
     const depth = T.MathUtils.smoothstep(Math.abs(groove), 0.47, 0.98);
     const fade = T.MathUtils.smoothstep(band[1], 0.728, 0.789);
-    const inset = 1 - 0.018 * depth * fade * (0.22 + shoulder * 0.78);
+    const inset = 1 - 0.012 * depth * fade * (0.22 + shoulder * 0.78);
     position.setXY(index, position.getX(index) * inset, position.getY(index) * inset);
   }
   geometry.computeVertexNormals();
@@ -83,6 +83,7 @@ function spokeGeometry() {
     const offset = positions.length / 3;
     for (const [radius, degrees, width, depth] of stations) {
       const theta = angle + T.MathUtils.degToRad(degrees);
+      const stretchedRadius = T.MathUtils.mapLinear(radius, 0.093, 0.59, 0.093, rimFaceRadius);
       const u = new T.Vector2(Math.cos(theta), Math.sin(theta));
       const tangent = new T.Vector2(-u.y, u.x);
       const outline: [number, number][] = [
@@ -94,7 +95,7 @@ function spokeGeometry() {
         [-width * 0.52, depth - 0.017],
       ];
       for (const [shift, z] of outline)
-        positions.push(radius * u.x + shift * tangent.x, radius * u.y + shift * tangent.y, z);
+        positions.push(stretchedRadius * u.x + shift * tangent.x, stretchedRadius * u.y + shift * tangent.y, z);
     }
     for (let row = 0; row < stations.length - 1; row++) {
       for (let side = 0; side < 6; side++) {
@@ -114,9 +115,9 @@ function spokeGeometry() {
           [0.093, side * 3, 0.049, 0.166],
           [0.162, side * 4.5, 0.045, 0.18],
           [0.261, side * 4.6, 0.047, 0.201],
-          [0.332, side * 8.6, 0.052, 0.245],
-          [0.416, side * 15.8, 0.051, 0.273],
-          [0.5, side * 16.2, 0.046, 0.283],
+          [0.332, side * 8.6, 0.058, 0.245],
+          [0.416, side * 15.8, 0.061, 0.273],
+          [0.5, side * 16.2, 0.054, 0.283],
           [0.577, side * 16.9, 0.065, 0.28],
         ],
         phase,
@@ -185,22 +186,19 @@ export function createExhibitWheel() {
   const group = new T.Group();
   const cast = new T.MeshStandardMaterial({ color: 0x35373b, metalness: 0.75, roughness: 0.36, side: T.DoubleSide });
   const face = new T.MeshStandardMaterial({ color: 0xc1c2c2, metalness: 0.88, roughness: 0.31, side: T.DoubleSide });
-  const rubber = new T.MeshStandardMaterial({ color: 0x212121, metalness: 0, roughness: 0.84 });
+  const rubber = new T.MeshStandardMaterial({ color: 0x1c1d1e, metalness: 0, roughness: 0.84 });
   const brake = new T.MeshStandardMaterial({ color: 0x575755, metalness: 0.8, roughness: 0.47 });
   const wheelShadows = new T.MeshStandardMaterial({ color: 0x1c1d1f, metalness: 0.43, roughness: 0.52 });
   mesh(group, tyreGeometry(), rubber);
-  const rim = new T.Group();
-  rim.scale.set(rimScale, rimScale, 1);
-  group.add(rim);
-  ring(rim, 'z', referenceBeadRadius, 0.528, 0.47, [0, 0, 0.026], cast);
-  ring(rim, 'z', 0.59, 0.572, 0.041, [0, 0, 0.272], face);
-  ring(rim, 'z', 0.571, 0.549, 0.026, [0, 0, 0.26], cast);
+  ring(group, 'z', beadRadius, beadRadius - 0.042, 0.47, [0, 0, 0.026], cast);
+  ring(group, 'z', rimFaceRadius, rimFaceRadius - 0.019, 0.04, [0, 0, 0.286], face);
+  ring(group, 'z', rimFaceRadius - 0.02, rimFaceRadius - 0.044, 0.062, [0, 0, 0.256], cast);
   ring(group, 'z', 0.42, 0.229, 0.058, [0, 0, 0.096], brake);
   ring(group, 'z', 0.413, 0.407, 0.008, [0, 0, 0.121], wheelShadows);
   ring(group, 'z', 0.291, 0.281, 0.008, [0, 0, 0.128], wheelShadows);
   const spokes = new T.Mesh(spokeGeometry(), [face, cast]);
   spokes.castShadow = spokes.receiveShadow = true;
-  rim.add(spokes);
+  group.add(spokes);
   cylinder(group, 'z', 0.132, 0.11, [0, 0, 0.128], cast, 48);
   ring(group, 'z', 0.076, 0.065, 0.012, [0, 0, 0.185], face);
   const badge = mesh(
@@ -222,7 +220,7 @@ export function createExhibitWheel() {
     cylinder(group, 'z', 0.011, 0.01, [x, y, 0.191], face, 6);
   }
   ring(group, 'z', tyreProfileRadius(0.741), tyreProfileRadius(0.737), 0.006, [0, 0, 0.269], rubber);
-  ring(group, 'z', tyreProfileRadius(0.615), tyreProfileRadius(0.61), 0.006, [0, 0, 0.278], rubber);
+
   const lettering = mesh(
     group,
     new T.RingGeometry(tyreProfileRadius(0.623), tyreRadius, 128),

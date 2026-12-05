@@ -88,7 +88,13 @@ export async function createExhibitScene(
   fill.position.set(5, 4, -6);
   const face = new T.DirectionalLight(0xf7f4ef, 0.32);
   face.position.set(-8, 3, 0);
-  world.add(light, fill, face, new T.HemisphereLight(0xf9f6f2, 0x5d5654, 0.69));
+  const cabinFill = new T.PointLight(0xf3f4f7, 1.72, 3.6, 2);
+  cabinFill.position.set(0.41, 2.22, 1.04);
+  cabinFill.visible = false;
+  const passengerFill = new T.PointLight(0xccddf1, 0.64, 3.8, 2);
+  passengerFill.position.set(0.18, 2.05, -0.8);
+  passengerFill.visible = false;
+  world.add(light, fill, face, cabinFill, passengerFill, new T.HemisphereLight(0xf9f6f2, 0x5d5654, 0.69));
 
   const podiumHeight = detailedBody ? -0.974 : -0.9;
   const {
@@ -202,11 +208,11 @@ export async function createExhibitScene(
   function pose(): ExhibitCamera {
     const wide = width > 760;
     if (state.level === 'interior') {
-      const lookAt = state.part === 'heater' ? v([-1.57, 0.81, 0.02]) : v([-1.67, 1.05, 0.38]);
+      const lookAt = state.part === 'heater' ? v([-1.57, 0.81, 0.02]) : v([-1.67, 0.99, wide ? 0.49 : 0.4]);
       return {
         position: driver.clone(),
         target: lookAt.sub(driver).normalize().multiplyScalar(0.085).add(driver),
-        zoom: wide ? 0.7 : 0.4,
+        zoom: wide ? 0.64 : 0.4,
       };
     }
     if (state.level === 'podium') {
@@ -323,6 +329,8 @@ export async function createExhibitScene(
     host.dataset.casing = state.casing;
     body.shell.visible = state.body !== 'hidden';
     body.interior.visible = state.body === 'visible' || state.level === 'interior';
+    cabinFill.visible = state.level === 'interior';
+    passengerFill.visible = cabinFill.visible;
     stage.visible =
       (state.level === 'podium' || state.level === 'assembly' || state.level === 'drivetrain') && !state.isolated;
     contactShadows.visible = state.body === 'visible';

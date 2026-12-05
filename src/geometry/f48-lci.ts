@@ -2,6 +2,7 @@ import * as T from 'three/webgpu';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { tuneExhibitCabin } from './exhibit-cabin';
 import { createExhibitWheel } from './exhibit-wheel';
 import { frontAxleX, rearAxleX, wheelTrack } from './vehicle';
 import f48Model from '../../public/models/f48-lci.glb' with { type: 'file' };
@@ -97,6 +98,7 @@ export async function loadF48Body() {
   shell.add(door);
   addGrilleSlats(shell);
   addXLineSills(shell);
+  tuneExhibitCabin(interior, door);
 
   root.traverse((object) => {
     if (!(object instanceof T.Mesh)) return;
