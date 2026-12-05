@@ -2,6 +2,7 @@ export const vehicleProfile = {
   name: 'BMW X1',
   platform: 'F48 LCI',
   trim: 'xDrive20i',
+  year: 2022,
   catalogCode: '11DG',
   market: 'ECE',
   engine: 'B46D · бензин, 2,0 л',

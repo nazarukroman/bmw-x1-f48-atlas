@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 
 const cases = [
-  { name: 'desktop', width: 1440, height: 900, touch: false, door: [806, 535], discs: [625, 430] },
+  { name: 'desktop', width: 1440, height: 900, touch: false, door: [943, 468], discs: [625, 430] },
   { name: 'mobile', width: 390, height: 844, touch: true, door: [244, 459], discs: [240, 287] },
 ];
 
@@ -60,6 +60,7 @@ async function geometryRoutes(browser, address, directory, expectedRenderer, set
     assert.equal(await scene.getAttribute('data-appearance'), 'detailed');
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await heading.textContent(), 'BMW X1');
+    assert.match(await page.locator('.exhibit-identity p').textContent(), /F48 LCI · xDrive20i · 2022/);
     await shot('01-car');
     const initialRequests = requests.length;
     const initialBytes = await page.evaluate(() =>

@@ -472,7 +472,7 @@ class AtlasExhibit extends LitElement {
           : nothing
       }
       ${part?.number ? html`<p class="exhibit-note">Данные для 11DG. Применимость к машине уточняется по BMW ETK/AIR.</p>` : nothing}
-      ${state.level !== 'assembly' ? html`<p class="exhibit-note">${state.level === 'interior' ? (this.detailedBody ? 'Отделка по модели 2020 года.' : accuracy) : 'Форма, размеры и ревизия внутренних деталей условны.'}</p>` : nothing}
+      ${state.level !== 'assembly' ? html`<p class="exhibit-note">${state.level === 'interior' ? (this.detailedBody ? 'Отделка салона показана ориентировочно.' : accuracy) : 'Форма, размеры и ревизия внутренних деталей условны.'}</p>` : nothing}
     </aside>`;
   }
 
@@ -709,7 +709,7 @@ class AtlasExhibit extends LitElement {
         podium
           ? html`<div class="exhibit-identity">
               <h1 class="exhibit-heading" tabindex="-1">${vehicleProfile.name}</h1>
-              <p>${vehicleProfile.platform} · ${vehicleProfile.trim}</p>
+              <p>${vehicleProfile.platform} · ${vehicleProfile.trim} · ${vehicleProfile.year}</p>
             </div>`
           : nothing
       }
@@ -747,7 +747,7 @@ class AtlasExhibit extends LitElement {
         }
         <div class="exhibit-travel-help">
           <span>${podium ? 'Потяните, чтобы вращать' : 'Потяните, чтобы осмотреть'}</span
-          ><small>${podium && this.detailedBody ? 'Модель кузова F48 LCI 2020' : accuracy}</small>
+          ><small>${podium && this.detailedBody ? 'Облик по макету xLine' : accuracy}</small>
         </div>
         <div class="exhibit-actions" role="group" aria-label="Осмотр машины">
           ${podium ? html`<button data-enter-cabin @click=${() => this.interior('door')}>В салон</button>` : nothing}

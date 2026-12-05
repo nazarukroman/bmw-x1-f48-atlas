@@ -1,11 +1,11 @@
 import * as T from 'three/webgpu';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildBody } from './geometry/body';
 import { loadF48Body } from './geometry/f48-lci';
-import { buildVehicle, rearAxleX, wheelTrack } from './geometry/vehicle';
+import { buildVehicle, frontAxleX, rearAxleX, wheelTrack } from './geometry/vehicle';
 import { materials, v, type Mechanism } from './geometry/primitives';
 import { initialFrame, type SimFrame } from './simulation';
+import { createExhibitStage, studioReflections } from './exhibit-studio';
 import { clutchSteps, exhibitStart, rearLevels, type ExhibitState } from './exhibit-state';
 
 export interface ExhibitCamera {
@@ -73,42 +73,29 @@ export async function createExhibitScene(
   renderer.shadowMap.type = T.PCFShadowMap;
 
   const world = new T.Scene();
-  const env = new RoomEnvironment();
-  const generator = new T.PMREMGenerator(renderer);
-  const probe = generator.fromScene(env, 0.045);
+  const probe = studioReflections(renderer);
   world.environment = probe.texture;
-  world.environmentIntensity = 0.82;
-  env.dispose();
-  generator.dispose();
+  world.environmentIntensity = 1.05;
 
-  const light = new T.DirectionalLight(0xf2f7ff, 2.85);
+  const light = new T.DirectionalLight(0xfff5eb, 1.8);
   light.position.set(-4, 8, 5);
   light.castShadow = true;
   light.shadow.mapSize.set(1024, 1024);
   Object.assign(light.shadow.camera, { left: -8, right: 8, top: 7, bottom: -7, far: 27 });
   light.shadow.bias = -0.00025;
   light.shadow.normalBias = 0.035;
-  const fill = new T.DirectionalLight(0xe1edff, 1.25);
+  const fill = new T.DirectionalLight(0xecf2ff, 1.13);
   fill.position.set(5, 4, -6);
-  const face = new T.DirectionalLight(0xeaf4ff, 0.48);
+  const face = new T.DirectionalLight(0xf7f4ef, 0.32);
   face.position.set(-8, 3, 0);
-  world.add(light, fill, face, new T.HemisphereLight(0xf4f8ff, 0x74767b, 0.92));
+  world.add(light, fill, face, new T.HemisphereLight(0xf9f6f2, 0x5d5654, 0.69));
 
-  const stage = new T.Group();
   const podiumHeight = detailedBody ? -0.974 : -0.9;
-  const base = new T.Mesh(
-    new T.CylinderGeometry(5.85, 5.91, 0.105, 96),
-    new T.MeshStandardMaterial({ color: 0x282d32, roughness: 0.68, metalness: 0.32 }),
-  );
-  base.position.y = podiumHeight - 0.05;
-  base.receiveShadow = true;
-  const edge = new T.Mesh(
-    new T.TorusGeometry(5.86, 0.018, 8, 96),
-    new T.MeshStandardMaterial({ color: 0x7b848b, roughness: 0.31, metalness: 0.84 }),
-  );
-  edge.rotation.x = Math.PI / 2;
-  edge.position.y = podiumHeight - 0.042;
-  stage.add(base, edge);
+  const {
+    group: stage,
+    contactShadows,
+    setTheme: setStageTheme,
+  } = createExhibitStage(podiumHeight, [frontAxleX, rearAxleX], wheelTrack);
   world.add(stage);
 
   const palette = materials();
@@ -224,7 +211,7 @@ export async function createExhibitScene(
     }
     if (state.level === 'podium') {
       const direction =
-        state.angle === 'profile' ? v([-0.04, 0.15, 1]) : wide ? v([-0.79, 0.19, 0.83]) : v([-1.04, 0.19, 0.63]);
+        state.angle === 'profile' ? v([-0.04, 0.15, 1]) : wide ? v([-0.95, 0.145, 0.8]) : v([-1.04, 0.17, 0.63]);
       const framing = fit(
         carBounds,
         direction,
@@ -232,7 +219,14 @@ export async function createExhibitScene(
         wide ? 0.81 : 0.58,
         v([wide ? 0 : -0.28, wide ? 0.69 : 0.94, 0]),
       );
-      if (detailedBody && wide && state.angle === 'three-quarter') framing.zoom = 1.1;
+      if (detailedBody && wide && state.angle === 'three-quarter') {
+        framing.zoom = 1.15;
+        const right = new T.Vector3().crossVectors(T.Object3D.DEFAULT_UP, direction).normalize();
+        framing.position.addScaledVector(right, -0.55);
+        framing.target.addScaledVector(right, -0.55);
+        framing.position.y -= 0.23;
+        framing.target.y -= 0.23;
+      }
       return framing;
     }
     if (state.level === 'drivetrain' && !state.part)
@@ -331,7 +325,8 @@ export async function createExhibitScene(
     body.interior.visible = state.body === 'visible' || state.level === 'interior';
     stage.visible =
       (state.level === 'podium' || state.level === 'assembly' || state.level === 'drivetrain') && !state.isolated;
-    (base.material as T.MeshStandardMaterial).color.setHex(state.dark ? 0x0c0e10 : 0x525a60);
+    contactShadows.visible = state.body === 'visible';
+    setStageTheme(state.dark);
     for (const object of shellMeshes) {
       const normal = object.userData.normalMaterial as T.Material;
       object.material = normal;

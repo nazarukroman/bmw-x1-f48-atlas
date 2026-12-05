@@ -43,8 +43,8 @@ body:has(atlas-exhibit) {
   --line: #68767c;
   --panel: #222628;
   --button: #2c3539;
-  --studio-edge: #151719;
-  --studio-center: #404447;
+  --studio-edge: #141414;
+  --studio-center: #3a393a;
   --pad: clamp(22px, 3.85vw, 68px);
   isolation: isolate;
   position: relative;
@@ -56,7 +56,7 @@ body:has(atlas-exhibit) {
   max-width: none;
   margin: 0;
   padding: 0;
-  background: radial-gradient(ellipse at 50% 50%, var(--studio-center) 0%, var(--studio-edge) 82%);
+  background: radial-gradient(ellipse at 46% 37%, var(--studio-center) 0%, var(--studio-edge) 82%);
   color: var(--text);
   color-scheme: dark;
   font:
