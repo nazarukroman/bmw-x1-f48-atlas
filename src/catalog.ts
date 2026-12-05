@@ -287,9 +287,20 @@ export const parts: Part[] = [
     purpose: 'Соединяет угловой редуктор с входным фланцем задней муфты.',
     operation:
       'Две трубчатые секции опираются в средней части. Учебник F48 показывает переднее шариковое соединение, центральный трипод и заднюю эластичную муфту.',
-    related: ['pto', 'support', 'input-shaft'],
-    supplies: [{ name: 'Задняя эластичная муфта · Flexible disk', number: '26118836663' }],
+    related: ['pto', 'support', 'flex-disc', 'input-shaft'],
     sources: ['bmw-drive', 'etk-prop'],
+  },
+  {
+    id: 'flex-disc',
+    name: 'Задняя эластичная муфта',
+    original: 'Rear flexible disk',
+    group: 'vehicle',
+    number: '26118836663',
+    purpose: 'Расположена у заднего конца карданного вала перед входным фланцем муфты полного привода.',
+    operation:
+      'Передаёт вращение через упругое соединение фланцев. В каталоге 11DG показана отдельной деталью карданного вала.',
+    related: ['propshaft', 'input-shaft'],
+    sources: ['etk-prop'],
   },
   {
     id: 'support',

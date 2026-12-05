@@ -1,0 +1,661 @@
+import * as T from 'three/webgpu';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { buildBody } from './geometry/body';
+import { buildVehicle, rearAxleX, wheelTrack } from './geometry/vehicle';
+import { materials, v, type Mechanism } from './geometry/primitives';
+import { initialFrame, type SimFrame } from './simulation';
+import { clutchSteps, exhibitStart, rearLevels, type ExhibitState } from './exhibit-state';
+
+export interface ExhibitCamera {
+  position: T.Vector3;
+  target: T.Vector3;
+  zoom: number;
+}
+
+const scale = 0.345;
+const axle = new T.Vector3(rearAxleX, -0.16, 0);
+const driver = new T.Vector3(0.36, 1.86, 0.99);
+const rearMarker = new T.Vector3(rearAxleX, -0.1, wheelTrack + 0.28);
+const assemblyOrigin = axle.clone().add(new T.Vector3(-1.31 * scale, 0, 0));
+const simplifiedRear = new Set(['housing', 'differential', 'clutch']);
+const activeShafts = new Set(['wheels', 'halfshafts', 'propshaft', 'flex-disc']);
+const clutchPieces = new Set([
+  'clutch',
+  'input-shaft',
+  'piston',
+  'pump',
+  'valve',
+  'ecu',
+  'seal',
+  'thrust-bearing',
+  'clutch-pack',
+  'friction-disc',
+  'steel-disc',
+]);
+const discs = new Set(['clutch-pack', 'friction-disc', 'steel-disc']);
+const carBounds = new T.Box3(v([-5.22, -0.9, -2.26]), v([5.12, 2.94, 2.26]));
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+export async function createExhibitScene(
+  host: HTMLElement,
+  onSelect: (id: string) => void,
+  onMarker: (x: number, y: number, visible: boolean) => void,
+  onDeviceLost: () => void,
+) {
+  const renderer = new T.WebGPURenderer({
+    alpha: true,
+    antialias: true,
+    forceWebGL: !navigator.gpu,
+    powerPreference: 'high-performance',
+  });
+  try {
+    await renderer.init();
+  } catch (error) {
+    renderer.dispose();
+    throw error;
+  }
+  const canvas = renderer.domElement;
+  canvas.tabIndex = 0;
+  canvas.setAttribute('aria-label', 'Модель BMW X1. Стрелки вращают камеру, плюс и минус меняют масштаб.');
+  host.append(canvas);
+  host.dataset.renderer = renderer.coordinateSystem === T.WebGPUCoordinateSystem ? 'webgpu' : 'webgl2';
+  renderer.setClearAlpha(0);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.89;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFShadowMap;
+
+  const world = new T.Scene();
+  const env = new RoomEnvironment();
+  const generator = new T.PMREMGenerator(renderer);
+  const probe = generator.fromScene(env, 0.045);
+  world.environment = probe.texture;
+  world.environmentIntensity = 0.82;
+  env.dispose();
+  generator.dispose();
+
+  const light = new T.DirectionalLight(0xf2f7ff, 2.85);
+  light.position.set(-4, 8, 5);
+  light.castShadow = true;
+  light.shadow.mapSize.set(1024, 1024);
+  Object.assign(light.shadow.camera, { left: -8, right: 8, top: 7, bottom: -7, far: 27 });
+  light.shadow.bias = -0.00025;
+  light.shadow.normalBias = 0.035;
+  const fill = new T.DirectionalLight(0xe1edff, 1.25);
+  fill.position.set(5, 4, -6);
+  const face = new T.DirectionalLight(0xeaf4ff, 0.48);
+  face.position.set(-8, 3, 0);
+  world.add(light, fill, face, new T.HemisphereLight(0xf4f8ff, 0x74767b, 0.92));
+
+  const stage = new T.Group();
+  const base = new T.Mesh(
+    new T.CylinderGeometry(5.85, 5.91, 0.105, 96),
+    new T.MeshStandardMaterial({ color: 0x282d32, roughness: 0.68, metalness: 0.32 }),
+  );
+  base.position.y = -0.95;
+  base.receiveShadow = true;
+  const edge = new T.Mesh(
+    new T.TorusGeometry(5.86, 0.025, 8, 96),
+    new T.MeshStandardMaterial({ color: 0x7b848b, roughness: 0.31, metalness: 0.84 }),
+  );
+  edge.rotation.x = Math.PI / 2;
+  edge.position.y = -0.943;
+  stage.add(base, edge);
+  world.add(stage);
+
+  const palette = materials();
+  const vehicle = buildVehicle(palette);
+  const body = buildBody();
+  const glassGhosts = new Map<T.Material, T.MeshStandardMaterial>();
+  const bodyGhost = new T.MeshBasicMaterial({
+    color: 0x9ba9af,
+    side: T.DoubleSide,
+    transparent: true,
+    opacity: 0.095,
+    depthWrite: false,
+  });
+  const selectedMaterials = new Map<T.Material, T.MeshStandardMaterial>();
+  const shellMeshes: T.Mesh[] = [];
+  body.shell.traverse((item) => {
+    if (!(item instanceof T.Mesh)) return;
+    item.userData.normalMaterial = item.material;
+    item.userData.normalShadow = item.castShadow;
+    shellMeshes.push(item);
+  });
+  world.add(vehicle.root, body.root);
+  const camera = new T.PerspectiveCamera(37, 1, 0.025, 100);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = !reducedMotion.matches;
+  controls.dampingFactor = 0.16;
+  controls.rotateSpeed = 0.68;
+  controls.minDistance = 1;
+  controls.maxDistance = 48;
+  controls.maxPolarAngle = 1.57;
+
+  let state: ExhibitState = { ...exhibitStart };
+  let frame = initialFrame();
+  let detail: Mechanism | undefined;
+  let detailLoading: Promise<void> | undefined;
+  let width = 1;
+  let height = 1;
+  let invalid = true;
+  let disposed = false;
+  let onscreen = true;
+  let ready = false;
+  let frameId = 0;
+  let explosion = 0;
+  let lastTime = performance.now();
+  let transit: { from: ExhibitCamera; to: ExhibitCamera; elapsed: number; entering: boolean; exiting: boolean } | null =
+    null;
+
+  function capture(): ExhibitCamera {
+    return { position: camera.position.clone(), target: controls.target.clone(), zoom: camera.zoom };
+  }
+
+  function restore(pose: ExhibitCamera) {
+    camera.position.copy(pose.position);
+    controls.target.copy(pose.target);
+    camera.zoom = pose.zoom;
+    camera.updateProjectionMatrix();
+    camera.lookAt(controls.target);
+    invalid = true;
+  }
+
+  function fit(
+    box: T.Box3,
+    direction: T.Vector3,
+    horizontal: number,
+    vertical: number,
+    target = box.getCenter(new T.Vector3()),
+  ) {
+    const basis = new T.Matrix4().lookAt(target.clone().add(direction), target, T.Object3D.DEFAULT_UP);
+    const inverse = new T.Quaternion().setFromRotationMatrix(basis).invert();
+    const tangent = Math.tan(T.MathUtils.degToRad(camera.fov / 2));
+    let distance = 0;
+    for (const x of [box.min.x, box.max.x])
+      for (const y of [box.min.y, box.max.y])
+        for (const z of [box.min.z, box.max.z]) {
+          const local = new T.Vector3(x, y, z).sub(target).applyQuaternion(inverse);
+          distance = Math.max(
+            distance,
+            local.z +
+              Math.max(
+                Math.abs(local.x) / (tangent * camera.aspect * horizontal),
+                Math.abs(local.y) / (tangent * vertical),
+              ),
+          );
+        }
+    return { position: target.clone().addScaledVector(direction.normalize(), distance), target, zoom: 1 };
+  }
+
+  function focusBox(id: string | null) {
+    const result = new T.Box3();
+    const focus = id === 'assembly' ? null : id;
+    const parts = rearLevels.has(state.level) ? (detail?.parts ?? []) : vehicle.parts;
+    for (const item of parts) {
+      const included =
+        focus === null ||
+        item.id === focus ||
+        (focus === 'clutch' && clutchPieces.has(item.id)) ||
+        (focus === 'clutch-pack' && discs.has(item.id));
+      if (included) result.expandByObject(item.group);
+    }
+    return result.isEmpty() ? new T.Box3().setFromCenterAndSize(axle, v([2.3, 1.1, 1.0])) : result;
+  }
+
+  function pose(): ExhibitCamera {
+    const wide = width > 760;
+    if (state.level === 'interior') {
+      const lookAt = state.part === 'heater' ? v([-1.57, 0.81, 0.02]) : v([-1.67, 1.05, 0.38]);
+      return {
+        position: driver.clone(),
+        target: lookAt.sub(driver).normalize().multiplyScalar(0.085).add(driver),
+        zoom: wide ? 0.7 : 0.4,
+      };
+    }
+    if (state.level === 'podium') {
+      const direction =
+        state.angle === 'profile' ? v([-0.04, 0.15, 1]) : wide ? v([-0.79, 0.19, 0.83]) : v([-1.04, 0.19, 0.63]);
+      return fit(
+        carBounds,
+        direction,
+        wide ? 1.05 : 1.11,
+        wide ? 0.81 : 0.58,
+        v([wide ? 0 : -0.28, wide ? 0.69 : 0.94, 0]),
+      );
+    }
+    if (state.level === 'drivetrain' && !state.part)
+      return fit(carBounds, v([-0.48, 0.76, 0.85]), 0.9, 0.63, v([0, 0.21, 0]));
+    const previous = camera.position.clone().sub(controls.target);
+    const side = previous.z < 0 ? -1 : 1;
+    const fromRear = previous.x > 0.3;
+    const direction = v([fromRear ? 0.51 : -0.51, 0.49, 0.87 * side]);
+    const part = state.step === null ? state.part : clutchSteps[state.step].part;
+    const box = focusBox(part);
+    const aim = box.getCenter(new T.Vector3());
+    if (state.level === 'assembly') {
+      aim.z = side * 0.28;
+      box.union(new T.Box3(v([rearAxleX - 1.6, -0.62, -0.85]), v([rearAxleX + 0.88, 0.4, 1.08])));
+    }
+    const target = fit(box, direction, wide ? 0.6 : 0.76, wide ? 0.48 : 0.43, aim);
+    if (wide) {
+      const right = new T.Vector3().crossVectors(T.Object3D.DEFAULT_UP, direction).normalize();
+      const shift = target.position.distanceTo(aim) * 0.12;
+      target.position.addScaledVector(right, shift);
+      target.target.addScaledVector(right, shift);
+    } else {
+      const vertical = new T.Vector3()
+        .crossVectors(direction, new T.Vector3().crossVectors(T.Object3D.DEFAULT_UP, direction))
+        .normalize();
+      const shift = -target.position.distanceTo(aim) * 0.105;
+      target.position.addScaledVector(vertical, shift);
+      target.target.addScaledVector(vertical, shift);
+    }
+    return target;
+  }
+
+  function configureOrbit() {
+    const inside = state.level === 'interior';
+    controls.enablePan = !inside;
+    controls.enableZoom = !inside;
+    controls.minDistance = inside ? 0.03 : 0.42;
+    controls.maxPolarAngle = inside || state.body !== 'visible' ? Math.PI - 0.1 : 1.56;
+  }
+
+  function startPose(target: ExhibitCamera, entering = false, exiting = false) {
+    const from = capture();
+    controls.enableDamping = false;
+    controls.update();
+    controls.enableDamping = !reducedMotion.matches;
+    configureOrbit();
+    if (reducedMotion.matches || !ready) {
+      transit = null;
+      restore(target);
+      controls.enabled = true;
+      host.dataset.camera = 'settled';
+      return;
+    }
+    restore(from);
+    transit = { from, to: target, entering, exiting, elapsed: 0 };
+    controls.enabled = false;
+    host.dataset.camera = 'moving';
+  }
+
+  function updateTransit(delta: number) {
+    if (!transit) return;
+    const moving = transit;
+    const throughDoor = moving.entering || moving.exiting;
+    if (moving.entering && body.door.rotation.y > -0.89) return;
+    moving.elapsed += delta;
+    const duration = throughDoor ? 1.02 : 0.55;
+    const t = Math.min(moving.elapsed / duration, 1);
+    const ease = T.MathUtils.smoothstep(t, 0, 1);
+    const outside = v([0.1, 1.88, 3.08]);
+    let position = moving.from.position.clone().lerp(moving.to.position, ease);
+    if (throughDoor) {
+      const first = moving.entering ? moving.from.position : moving.to.position;
+      const second = moving.entering ? moving.to.position : moving.from.position;
+      const route = moving.entering ? t : 1 - t;
+      position =
+        route < 0.64
+          ? first.clone().lerp(outside, T.MathUtils.smoothstep(route, 0, 0.64))
+          : outside.clone().lerp(second, T.MathUtils.smoothstep(route, 0.64, 1));
+    }
+    restore({
+      position,
+      target: moving.from.target.clone().lerp(moving.to.target, ease),
+      zoom: T.MathUtils.lerp(moving.from.zoom, moving.to.zoom, ease),
+    });
+    if (t === 1) {
+      transit = null;
+      controls.enabled = true;
+      host.dataset.camera = 'settled';
+    }
+  }
+
+  function updateBody() {
+    host.dataset.body = state.body;
+    host.dataset.casing = state.casing;
+    body.shell.visible = state.body !== 'hidden';
+    body.interior.visible = state.body === 'visible' || state.level === 'interior';
+    stage.visible =
+      (state.level === 'podium' || state.level === 'assembly' || state.level === 'drivetrain') && !state.isolated;
+    (base.material as T.MeshStandardMaterial).color.setHex(state.dark ? 0x121416 : 0x525a60);
+    for (const object of shellMeshes) {
+      const normal = object.userData.normalMaterial as T.Material;
+      object.material = normal;
+      object.castShadow = Boolean(object.userData.normalShadow);
+      if (state.body !== 'ghost') continue;
+      object.material = bodyGhost;
+      object.castShadow = false;
+    }
+  }
+
+  function plateOrPart(id: string) {
+    const selected = state.step === null ? state.part : clutchSteps[state.step].part;
+    return selected === id || (selected === 'clutch-pack' && discs.has(id));
+  }
+
+  function showParts() {
+    const rear = rearLevels.has(state.level);
+    const closeup = state.level === 'clutch' || state.level === 'part';
+    for (const part of vehicle.parts) {
+      const drivetrain = state.body !== 'visible' || state.level === 'drivetrain';
+      part.group.visible = closeup
+        ? false
+        : state.isolated
+          ? !rear && plateOrPart(part.id)
+          : part.id === 'wheels' ||
+            (drivetrain && !(detail && rear && simplifiedRear.has(part.id))) ||
+            (rear && activeShafts.has(part.id));
+    }
+    if (!detail) return;
+    detail.root.visible = rear;
+    for (const component of detail.parts) {
+      component.group.visible =
+        !state.isolated ||
+        state.part === 'assembly' ||
+        plateOrPart(component.id) ||
+        (state.part === 'clutch' && clutchPieces.has(component.id));
+      component.group.traverse((object) => {
+        if (!(object instanceof T.Mesh)) return;
+        const surface = object.userData.shell;
+        object.visible = surface !== 'lid' || state.casing !== 'cutaway';
+        const original = object.userData.normalMaterial as T.MeshStandardMaterial;
+        object.material = original;
+        const cut = state.casing === 'transparent' && surface;
+        const selected = (state.level === 'part' || state.step !== null) && plateOrPart(component.id);
+        if (!cut && !selected) return;
+        const cache = cut ? glassGhosts : selectedMaterials;
+        if (!cache.has(original)) {
+          const alternative = original.clone();
+          if (cut) {
+            alternative.color.setHex(0x8aa6bc);
+            alternative.transparent = true;
+            alternative.opacity = 0.2;
+            alternative.depthWrite = false;
+          } else {
+            alternative.color.lerp(new T.Color(0xf9b571), 0.48);
+            alternative.emissive.setHex(0x43321f);
+          }
+          cache.set(original, alternative);
+        }
+        object.material = cache.get(original)!;
+      });
+    }
+  }
+
+  function updateParts() {
+    for (const update of vehicle.updates) update(frame, 0, false);
+    if (detail) {
+      for (const part of detail.parts) part.group.position.copy(part.base).addScaledVector(part.travel, explosion);
+      for (const update of detail.updates) update(frame, explosion, state.step !== null);
+    }
+    world.updateMatrixWorld(true);
+  }
+
+  async function prepareDetail() {
+    if (detail) return;
+    detailLoading ??= import('./geometry/assembly')
+      .then(({ buildAssembly }) => {
+        if (disposed) return;
+        detail = buildAssembly(palette);
+        detail.root.position.copy(assemblyOrigin);
+        detail.root.scale.setScalar(scale);
+        detail.root.traverse((object) => {
+          if (object instanceof T.Mesh) object.userData.normalMaterial = object.material;
+        });
+        world.add(detail.root);
+        updateParts();
+        showParts();
+        invalid = true;
+      })
+      .finally(() => {
+        detailLoading = undefined;
+      });
+    await detailLoading;
+  }
+
+  function pick(e: PointerEvent) {
+    const rect = canvas.getBoundingClientRect();
+    const ray = new T.Raycaster();
+    ray.setFromCamera(
+      new T.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, 1 - ((e.clientY - rect.top) / rect.height) * 2),
+      camera,
+    );
+    const hits = ray.intersectObjects([body.root, vehicle.root, ...(detail?.root.visible ? [detail.root] : [])], true);
+    hit: for (const { object } of hits) {
+      if ((state.casing === 'transparent' && object.userData.shell) || object instanceof T.Line) continue;
+      let pick: string | undefined;
+      for (let node: T.Object3D | null = object; node && node !== world; node = node.parent) {
+        if (!node.visible || (state.body === 'ghost' && node === body.shell)) continue hit;
+        pick ??= (node.userData.exhibitPick ?? node.userData.id) as string | undefined;
+      }
+      if (pick && pick !== 'body' && pick !== 'interior') return pick;
+      if (pick === 'body' || pick === 'interior') return null;
+    }
+    return null;
+  }
+
+  let pointer: { id: number; x: number; y: number; dragged: boolean } | null = null;
+  const events = new AbortController();
+  const listener = { signal: events.signal };
+  canvas.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (pointer) {
+        pointer.dragged = true;
+        return;
+      }
+      if (!controls.enabled || e.button !== 0) return;
+      pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, dragged: false };
+      canvas.style.cursor = 'grabbing';
+    },
+    listener,
+  );
+  let hoverTime = 0;
+  canvas.addEventListener(
+    'pointermove',
+    (e) => {
+      if (pointer) {
+        if (Math.hypot(pointer.x - e.clientX, pointer.y - e.clientY) > 5) pointer.dragged = true;
+      } else if (e.pointerType === 'mouse' && performance.now() - hoverTime > 80) {
+        hoverTime = performance.now();
+        canvas.style.cursor = pick(e) ? 'pointer' : 'grab';
+      }
+    },
+    listener,
+  );
+  canvas.addEventListener(
+    'pointerup',
+    (e) => {
+      if (pointer?.id !== e.pointerId) return;
+      const gesture = pointer;
+      pointer = null;
+      canvas.style.cursor = 'grab';
+      if (gesture.dragged || Math.hypot(gesture.x - e.clientX, gesture.y - e.clientY) > 5) return;
+      const id = pick(e);
+      if (id) onSelect(id);
+    },
+    listener,
+  );
+  canvas.addEventListener(
+    'pointercancel',
+    () => {
+      pointer = null;
+    },
+    listener,
+  );
+  canvas.addEventListener(
+    'lostpointercapture',
+    () => {
+      pointer = null;
+    },
+    listener,
+  );
+  canvas.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.ctrlKey || event.altKey || event.metaKey || !controls.enabled) return;
+      const step = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, -0.15], ArrowDown: [0, 0.15] }[
+        event.key
+      ];
+      if (step) {
+        const offset = new T.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+        offset.theta += step[0];
+        offset.phi = T.MathUtils.clamp(offset.phi + step[1], 0.05, controls.maxPolarAngle);
+        camera.position.copy(controls.target).add(new T.Vector3().setFromSpherical(offset));
+        controls.update();
+        invalid = true;
+      } else if (event.key === 'Home') startPose(pose());
+      else if (['+', '=', '-'].includes(event.key)) {
+        camera.zoom = T.MathUtils.clamp(camera.zoom * (event.key === '-' ? 0.85 : 1.18), 0.65, 3);
+        camera.updateProjectionMatrix();
+        invalid = true;
+      } else return;
+      event.preventDefault();
+    },
+    listener,
+  );
+  controls.addEventListener('change', () => {
+    invalid = true;
+  });
+
+  let resized = false;
+  const resize = new ResizeObserver(() => {
+    width = Math.max(1, host.clientWidth);
+    height = Math.max(1, host.clientHeight);
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    if (!resized) {
+      restore(pose());
+      resized = true;
+    }
+    invalid = true;
+  });
+  resize.observe(host);
+  const intersection = new IntersectionObserver(([entry]) => {
+    onscreen = entry.isIntersecting;
+    invalid = true;
+  });
+  intersection.observe(host);
+
+  function draw(now: number) {
+    if (disposed) return;
+    frameId = requestAnimationFrame(draw);
+    const dt = Math.min(0.09, (now - lastTime) / 1000);
+    lastTime = now;
+    if (!onscreen || document.hidden || !resized) return;
+    const rate = reducedMotion.matches ? 1 : 1 - Math.exp(-dt * 10);
+    const turn = state.level === 'interior' || transit?.exiting ? -1.12 : 0;
+    if (Math.abs(turn - body.door.rotation.y) > 0.0005) {
+      body.door.rotation.y = T.MathUtils.lerp(body.door.rotation.y, turn, rate);
+      host.dataset.door = body.door.rotation.y < -0.89 ? 'open' : 'closed';
+      invalid = true;
+    }
+    if (Math.abs(state.exploded - explosion) > 0.001) {
+      explosion = T.MathUtils.lerp(explosion, state.exploded, rate);
+      updateParts();
+      invalid = true;
+    }
+    if (state.level === 'interior') {
+      const underCar = Boolean(transit?.entering && transit.elapsed < 0.72);
+      if (stage.visible !== underCar) {
+        stage.visible = underCar;
+        invalid = true;
+      }
+    }
+    updateTransit(dt);
+    if (controls.enabled) controls.update();
+    if (!invalid) return;
+    try {
+      renderer.render(world, camera);
+    } catch {
+      cancelAnimationFrame(frameId);
+      onDeviceLost();
+      return;
+    }
+    if (state.labels && state.level === 'podium') {
+      const point = rearMarker.clone();
+      point.z = Math.sign(camera.position.z || 1) * rearMarker.z;
+      point.project(camera);
+      onMarker(
+        ((point.x + 1) * width) / 2,
+        ((1 - point.y) * height) / 2,
+        Math.abs(point.x) < 0.96 && Math.abs(point.y) < 0.9 && Math.abs(point.z) < 1,
+      );
+    } else onMarker(0, 0, false);
+    if (!ready) host.dataset.ready = 'true';
+    ready = true;
+    invalid = false;
+  }
+  host.dataset.camera = 'settled';
+  renderer.onDeviceLost = () => {
+    if (!disposed) onDeviceLost();
+  };
+  host.dataset.door = 'closed';
+  updateBody();
+  showParts();
+  updateParts();
+  frameId = requestAnimationFrame(draw);
+  return {
+    capture,
+    prepareDetail,
+    setState(next: ExhibitState, nextPose: ExhibitCamera | null | undefined) {
+      const previous = state;
+      state = next;
+      updateBody();
+      showParts();
+      configureOrbit();
+      const entering = previous.level !== 'interior' && state.level === 'interior';
+      const exiting = previous.level === 'interior' && state.level !== 'interior';
+      if (nextPose !== undefined) startPose(nextPose ?? pose(), entering, exiting);
+      invalid = true;
+    },
+    animate(next: SimFrame) {
+      frame = next;
+      updateParts();
+      invalid = true;
+    },
+    focus() {
+      canvas.focus({ preventScroll: true });
+    },
+    dispose() {
+      disposed = true;
+      cancelAnimationFrame(frameId);
+      controls.dispose();
+      resize.disconnect();
+      intersection.disconnect();
+      events.abort();
+      canvas.remove();
+      const geometries = new Set<T.BufferGeometry>();
+      const materials = new Set<T.Material>([
+        bodyGhost,
+        ...Object.values(palette),
+        ...glassGhosts.values(),
+        ...selectedMaterials.values(),
+      ]);
+      world.traverse((object) => {
+        if (object instanceof T.InstancedMesh) object.dispose();
+        if (!(object instanceof T.Mesh || object instanceof T.Line)) return;
+        geometries.add(object.geometry);
+        for (const value of [object.userData.normalMaterial, ...[object.material].flat()])
+          if (value instanceof T.Material) materials.add(value);
+      });
+      const textures = new Set<T.Texture>();
+      for (const material of materials) {
+        for (const value of Object.values(material)) if (value instanceof T.Texture) textures.add(value);
+        material.dispose();
+      }
+      for (const geometry of geometries) geometry.dispose();
+      for (const texture of textures) texture.dispose();
+      probe.dispose();
+      renderer.dispose();
+    },
+  };
+}
+
+export type ExhibitScene = Awaited<ReturnType<typeof createExhibitScene>>;

@@ -1,0 +1,626 @@
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-400-normal.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400;
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-2199;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-600-normal.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 600;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 600;
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-2199;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+body:has(atlas-exhibit) {
+  margin: 0;
+}
+
+.exhibit {
+  --text: #f2f3f3;
+  --secondary: #c8ced0;
+  --focus: #c0e4ef;
+  --line: #68767c;
+  --panel: #222628;
+  --button: #2c3539;
+  --studio-edge: #151719;
+  --studio-center: #404447;
+  --pad: clamp(22px, 3.85vw, 68px);
+  isolation: isolate;
+  position: relative;
+  box-sizing: border-box;
+  overflow: clip;
+  width: 100%;
+  height: 100svh;
+  min-height: 520px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(ellipse at 50% 50%, var(--studio-center) 0%, var(--studio-edge) 82%);
+  color: var(--text);
+  color-scheme: dark;
+  font:
+    400 15px/1.42 'IBM Plex Sans',
+    sans-serif;
+}
+
+.exhibit-light {
+  --text: #1e262b;
+  --secondary: #394953;
+  --focus: #123c50;
+  --line: #84949b;
+  --panel: #f5f7f7;
+  --button: #d7e2e7;
+  --studio-edge: #d9dfe2;
+  --studio-center: #f6f7f8;
+  color-scheme: light;
+}
+
+.exhibit * {
+  box-sizing: border-box;
+}
+.exhibit h1,
+.exhibit h2,
+.exhibit p,
+.exhibit dl,
+.exhibit dd {
+  margin: 0;
+}
+.exhibit strong {
+  font-weight: 600;
+}
+.exhibit button,
+.exhibit input {
+  font: inherit;
+  color: inherit;
+}
+.exhibit button {
+  border: 1px solid transparent;
+  background: none;
+  min-block-size: 38px;
+  padding: 6px 9px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.exhibit button:hover,
+.exhibit button[aria-pressed='true'] {
+  color: var(--focus);
+  background: color-mix(in srgb, var(--focus) 10%, transparent);
+}
+.exhibit :is(button, a, input, canvas, summary):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.exhibit a {
+  color: var(--focus);
+}
+.exhibit svg {
+  vertical-align: middle;
+  flex: none;
+}
+
+.exhibit-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.exhibit-scene canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.exhibit-scene canvas:focus-visible {
+  outline-offset: -4px;
+}
+.exhibit-top,
+.exhibit-bottom {
+  position: absolute;
+  inset-inline: var(--pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+.exhibit-top > *,
+.exhibit-bottom > * {
+  pointer-events: auto;
+}
+.exhibit-top {
+  top: clamp(20px, 4vh, 48px);
+}
+.exhibit-brand,
+.exhibit-search-tools,
+.exhibit-actions,
+.exhibit-angles {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.exhibit-brand {
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 11px;
+}
+.exhibit-brand svg,
+.exhibit-angles svg,
+.exhibit-actions svg,
+.exhibit-theme svg {
+  color: var(--focus);
+}
+.exhibit .exhibit-find {
+  display: flex;
+  min-inline-size: 176px;
+  align-items: center;
+  gap: 9px;
+  padding-inline: 4px 8px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.exhibit-find kbd {
+  margin-inline-start: auto;
+}
+.exhibit-theme {
+  min-inline-size: 40px;
+}
+.exhibit-back svg {
+  rotate: 180deg;
+  margin-inline-end: 5px;
+}
+
+.exhibit-identity {
+  position: absolute;
+  inset-inline-start: var(--pad);
+  top: clamp(81px, 11vh, 132px);
+  pointer-events: none;
+}
+.exhibit-identity h1 {
+  font:
+    400 clamp(55px, 6.1vw, 98px)/0.98 'IBM Plex Mono',
+    monospace;
+  letter-spacing: -0.085em;
+}
+.exhibit-identity p {
+  margin-top: 10px;
+  color: var(--secondary);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+
+.exhibit-bottom {
+  bottom: clamp(13px, 3vh, 31px);
+  font-size: 14px;
+  color: var(--secondary);
+}
+.exhibit-bottom span {
+  display: inline;
+}
+.exhibit-angles span {
+  font-size: 13px;
+}
+.exhibit-angles button,
+.exhibit-actions button {
+  white-space: nowrap;
+}
+.exhibit-angles svg {
+  margin-inline-end: 3px;
+}
+.exhibit-actions button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.exhibit-actions button[data-enter-cabin] {
+  color: var(--text);
+}
+.exhibit-actions .exhibit-systems {
+  color: var(--text);
+  font-weight: 600;
+  gap: 9px;
+}
+.exhibit-systems svg {
+  border: 1px solid var(--line);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  padding: 6px;
+}
+.exhibit-travel-help {
+  text-align: center;
+  pointer-events: none;
+}
+.exhibit-travel-help small {
+  color: var(--secondary);
+  display: block;
+  font-size: 11px;
+}
+
+.exhibit .exhibit-marker {
+  position: absolute;
+  left: var(--marker-x, 50%);
+  top: var(--marker-y, 50%);
+  display: flex;
+  align-items: center;
+  padding: 7px;
+  transform: translate(-50%, -50%);
+  color: var(--text);
+  border-radius: 24px;
+  background: transparent;
+  z-index: 1;
+}
+.exhibit .exhibit-marker[hidden] {
+  display: none;
+}
+.marker-point {
+  display: block;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+  border: 1px solid #c0e4ef;
+  background: #223943;
+  box-shadow: 0 0 0 4px #22394361;
+}
+.marker-point::after {
+  content: '';
+  display: block;
+  border-radius: 50%;
+  background: #c0e4ef;
+  width: 6px;
+  height: 6px;
+  margin: 6px;
+}
+.marker-label {
+  position: absolute;
+  inset-inline-end: 25px;
+  top: 53px;
+  padding: 6px 9px;
+  white-space: nowrap;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.marker-label::before {
+  content: '';
+  position: absolute;
+  inline-size: 27px;
+  block-size: 43px;
+  right: -13px;
+  bottom: 100%;
+  border-right: 1px solid var(--focus);
+  border-bottom: 1px solid var(--focus);
+  transform: skewY(-32deg);
+}
+.marker-label svg {
+  width: 14px;
+  height: 14px;
+  color: var(--focus);
+}
+
+.exhibit-card {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: var(--pad);
+  top: max(88px, 16%);
+  width: min(32vw, 372px);
+  max-height: calc(81% - 70px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--line) transparent;
+  padding: 23px 24px;
+  border: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  color: var(--text);
+}
+
+.exhibit-card h1,
+.exhibit-dialog h2 {
+  font:
+    600 clamp(22px, 2.4vw, 36px)/1.05 'IBM Plex Sans',
+    sans-serif;
+  letter-spacing: -0.024em;
+  margin-block: 0 13px;
+}
+.exhibit-card p {
+  margin-block: 9px;
+}
+.exhibit-note {
+  color: var(--secondary);
+  font-size: 12px;
+}
+.exhibit-number {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+.exhibit-number dt {
+  color: var(--secondary);
+  font-size: 12px;
+}
+.exhibit-number dd {
+  font:
+    400 16px/1.3 'IBM Plex Mono',
+    'IBM Plex Sans',
+    monospace;
+  margin-block: 2px 8px;
+}
+.exhibit-links {
+  margin-block: 12px;
+}
+.exhibit-links summary {
+  cursor: pointer;
+  color: var(--focus);
+}
+.exhibit-links a {
+  display: block;
+  margin-top: 8px;
+}
+.exhibit-card-actions,
+.exhibit-demo-steps,
+.exhibit-layer-group,
+.exhibit-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 9px;
+}
+.exhibit
+  :is(.exhibit-card-actions, .exhibit-demo-steps, .exhibit-layer-group, .exhibit-examples, .exhibit-error)
+  button {
+  border-color: var(--line);
+}
+.exhibit button.exhibit-primary {
+  background: var(--focus);
+  color: var(--studio-edge);
+  font-weight: 600;
+}
+.exhibit-light button.exhibit-primary {
+  color: #f3f7f9;
+}
+
+.exhibit .exhibit-dialog {
+  width: min(452px, calc(100% - 26px));
+  max-height: 82svh;
+  margin: clamp(70px, 10vh, 110px) var(--pad) auto auto;
+  padding: 21px;
+  overflow-y: auto;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 16px 65px #0005;
+}
+.exhibit .exhibit-dialog::backdrop {
+  background: #0e141858;
+}
+.exhibit-dialog-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.exhibit-dialog label {
+  display: block;
+}
+.exhibit-dialog input[type='search'] {
+  margin-block: 6px 11px;
+  width: 100%;
+  min-height: 45px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--studio-edge);
+}
+.exhibit-dialog fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.exhibit-range input {
+  width: 100%;
+  accent-color: var(--focus);
+}
+.exhibit-range output {
+  margin-inline-start: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.exhibit-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+.exhibit-list li {
+  border-block-start: 1px solid var(--line);
+}
+.exhibit-list button,
+.exhibit-list li > span {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: 9px 7px;
+}
+.exhibit-list button span,
+.exhibit-list small {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--secondary);
+  font-size: 13px;
+}
+.exhibit-list b {
+  font:
+    400 13px 'IBM Plex Mono',
+    monospace;
+}
+.exhibit-text-steps {
+  padding-inline-start: 24px;
+}
+.exhibit-text-steps li {
+  margin-block: 12px;
+}
+
+.exhibit-graphics {
+  position: absolute;
+  inset-inline-start: 50%;
+  top: 43%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(450px, 87vw);
+  padding: 12px;
+  text-align: center;
+  border-radius: 5px;
+  background: var(--panel);
+  z-index: 3;
+}
+.exhibit-graphics button {
+  margin: 6px 2px 0;
+}
+.exhibit-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 930px) {
+  .exhibit-travel-help {
+    display: none;
+  }
+  .exhibit-card {
+    width: min(42vw, 350px);
+  }
+}
+@media (max-width: 700px) {
+  .exhibit {
+    min-height: 568px;
+    --pad: 19px;
+  }
+  .exhibit-top {
+    top: 16px;
+  }
+  .exhibit-identity {
+    top: 86px;
+  }
+  .exhibit-identity h1 {
+    font-size: clamp(48px, 14vw, 70px);
+  }
+  .exhibit .exhibit-find {
+    min-inline-size: 40px;
+    justify-content: center;
+    border-bottom: 0;
+  }
+  .exhibit-find span,
+  .exhibit-find kbd {
+    display: none;
+  }
+  .exhibit-bottom {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+  }
+  .exhibit-angles {
+    order: -1;
+    gap: 6px;
+  }
+  .exhibit-angles span {
+    display: none;
+  }
+  .exhibit-travel-help {
+    display: block;
+    order: -2;
+    width: 100%;
+    font-size: 12px;
+  }
+  .exhibit:not([data-level='podium']) .exhibit-travel-help {
+    display: none;
+  }
+  .exhibit-bottom .exhibit-angles span {
+    display: none;
+  }
+  .exhibit-actions {
+    justify-content: center;
+    width: 100%;
+    gap: 1px;
+  }
+  .exhibit-actions button {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .exhibit button {
+    min-block-size: 42px;
+  }
+  .exhibit-card {
+    inset: auto var(--pad) 105px;
+    width: auto;
+    max-height: clamp(148px, 28svh, 250px);
+    padding: 13px 15px;
+  }
+  .exhibit-card h1 {
+    font-size: 24px;
+  }
+  .exhibit-card p {
+    font-size: 13px;
+  }
+  .marker-label {
+    top: auto;
+    right: 25px;
+    bottom: 60px;
+  }
+  .marker-label::before {
+    top: 100%;
+    bottom: auto;
+    border-bottom: 0;
+    border-top: 1px solid var(--focus);
+    transform: skewY(32deg);
+  }
+  .exhibit .exhibit-dialog {
+    margin: auto auto 12px;
+    max-height: 80svh;
+  }
+}
+@media (max-width: 365px) {
+  .exhibit {
+    --pad: 12px;
+  }
+  .exhibit-actions button svg {
+    display: none;
+  }
+}
+
+.exhibit[data-level='interior'] .exhibit-card {
+  width: min(28vw, 290px);
+}
+@media (max-width: 700px) {
+  .exhibit[data-level='interior'] .exhibit-card {
+    width: auto;
+    max-height: 150px;
+  }
+}

@@ -287,12 +287,16 @@ export function packStatic(root: T.Object3D) {
   }
   for (const items of groups.values()) {
     if (items.length < 3) continue;
+    const preserveUv =
+      items[0].material instanceof T.MeshStandardMaterial &&
+      Boolean(items[0].material.bumpMap) &&
+      items.every((object) => object.geometry.hasAttribute('uv'));
     const geometries = items.map((object) => {
       object.updateMatrix();
       const copy = object.geometry.index ? object.geometry.toNonIndexed() : object.geometry.clone();
       copy.applyMatrix4(object.matrix);
       for (const name of Object.keys(copy.attributes))
-        if (name !== 'position' && name !== 'normal') copy.deleteAttribute(name);
+        if (name !== 'position' && name !== 'normal' && !(preserveUv && name === 'uv')) copy.deleteAttribute(name);
       return copy;
     });
     const merged = mergeGeometries(geometries);

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'bun:test';
 
 import { parts } from '../src/catalog.ts';
+import { findParts } from '../src/exhibit-state.ts';
 import { differentialGearRatio, finalDriveRatio, initialFrame, scenarios, stepSimulation } from '../src/simulation.ts';
 import { sources } from '../src/sources.ts';
 
@@ -159,4 +160,25 @@ test('rendered gears have matching contact directions and the inside wheels turn
     pinionTravel.normalize().dot(crownTravel.normalize()) > 0.999,
     'gear flanks sweep past the contact in the same direction',
   );
+});
+
+test('the podium search resolves alternate numbers, ambiguous names and climate aliases', () => {
+  assert.deepEqual(
+    findParts('8-871-237').map((part) => part.id),
+    ['clutch'],
+  );
+  assert.deepEqual(
+    findParts('33 10 8 841 535').map((part) => part.id),
+    ['clutch'],
+  );
+  assert.deepEqual(
+    findParts('33-10-8-871-238').map((part) => part.id),
+    ['assembly'],
+  );
+  assert.ok(findParts('муфта').some((part) => part.id === 'clutch'));
+  assert.ok(findParts('муфта').some((part) => part.id === 'flex-disc'));
+  assert.deepEqual(findParts('колеса'), findParts('колёса'));
+  assert.deepEqual(findParts('печка'), findParts('отопитель'));
+  assert.equal(findParts('печка')[0]?.number, undefined);
+  assert.deepEqual(findParts('000-000-0'), []);
 });

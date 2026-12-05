@@ -1,0 +1,242 @@
+import assert from 'node:assert/strict';
+import { join } from 'node:path';
+
+const cases = [
+  { name: 'desktop', width: 1440, height: 900, touch: false, door: [806, 535], discs: [625, 430] },
+  { name: 'mobile', width: 390, height: 844, touch: true, door: [244, 459], discs: [240, 287] },
+];
+
+async function frameSample(page, action) {
+  const sampling = page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const samples = [];
+        const start = performance.now();
+        let previous = start;
+        function sample(now) {
+          samples.push(now - previous);
+          previous = now;
+          if (now - start < 1450) {
+            requestAnimationFrame(sample);
+            return;
+          }
+          samples.sort((a, b) => a - b);
+          resolve({
+            median: Math.round(samples[Math.floor(samples.length / 2)]),
+            p95: Math.round(samples[Math.floor(samples.length * 0.95)]),
+          });
+        }
+        requestAnimationFrame(sample);
+      }),
+  );
+  await action();
+  return await sampling;
+}
+
+async function geometryRoutes(browser, address, directory, expectedRenderer, setup) {
+  const { width, height, touch, name, door, discs } = setup;
+  const page = await browser.newPage({
+    viewport: { width, height },
+    deviceScaleFactor: touch ? 2 : 1,
+    isMobile: touch,
+    hasTouch: touch,
+    colorScheme: 'dark',
+    reducedMotion: 'no-preference',
+  });
+  const errors = [];
+  const requests = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('request', (request) => requests.push(request.url()));
+  const scene = page.locator('#exhibit-scene');
+  const heading = page.locator('main h1');
+  const button = (label) => page.getByRole('button', { name: label, exact: true });
+  const click = (x, y) => (touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+  const settled = () => page.locator('#exhibit-scene[data-camera=settled]').waitFor();
+  const shot = (stage) => page.screenshot({ path: join(directory, `podium-${name}-${stage}.png`), scale: 'css' });
+  try {
+    await page.goto(address);
+    await page.locator('#exhibit-scene[data-ready=true]').waitFor({ timeout: 60000 });
+    assert.equal(await scene.getAttribute('data-renderer'), expectedRenderer);
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await heading.textContent(), 'BMW X1');
+    await shot('01-car');
+    const initialRequests = requests.length;
+    const initialBytes = await page.evaluate(() =>
+      performance
+        .getEntriesByType('resource')
+        .filter((entry) => entry.name.startsWith(location.origin) && entry.transferSize)
+        .reduce(
+          (total, entry) => total + entry.encodedBodySize,
+          performance.getEntriesByType('navigation')[0].encodedBodySize,
+        ),
+    );
+    const originalWheel = await page.locator('#rear-marker').boundingBox();
+    assert.ok(originalWheel);
+    const measurements = await frameSample(page, async () => {
+      await click(...door);
+      await page.locator('main[data-level=interior]').waitFor();
+      await page.locator('#exhibit-scene[data-door=open]').waitFor();
+      await shot('02-open-door');
+      await settled();
+    });
+    await shot('03-driver');
+    assert.equal(await heading.textContent(), 'Салон');
+    if (touch) {
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 170, y: 303 }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 298, y: 315 }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await cdp.detach();
+    } else {
+      await page.locator('#exhibit-scene canvas').focus();
+      await page.keyboard.press('ArrowLeft');
+    }
+    assert.equal(await heading.textContent(), 'Салон');
+    await button('Из салона').click();
+    await settled();
+    await page.locator('#exhibit-scene[data-door=closed]').waitFor();
+    const marker = page.locator('#rear-marker');
+    const wheel = await marker.boundingBox();
+    assert.ok(wheel);
+    assert.ok(
+      Math.hypot(wheel.x - originalWheel.x, wheel.y - originalWheel.y) < 0.7,
+      'Leaving the cabin restores the previous exterior camera',
+    );
+    await button('Слои').click();
+    await button('Прозрачный кузов').click();
+    assert.equal(await scene.getAttribute('data-body'), 'ghost');
+    await button('Кузов скрыт').click();
+    assert.equal(await scene.getAttribute('data-body'), 'hidden');
+    await button('Кузов виден').click();
+    await button('Закрыть').click();
+    const afterLayers = await marker.boundingBox();
+    assert.ok(afterLayers);
+    assert.ok(
+      Math.hypot(afterLayers.x - wheel.x, afterLayers.y - wheel.y) < 0.7,
+      'Changing body layers leaves the camera in place',
+    );
+
+    await button('Метки').click();
+    await marker.waitFor({ state: 'hidden' });
+    await click(wheel.x + wheel.width / 2, wheel.y + wheel.height / 2);
+    await page.locator('main[data-level=assembly]').waitFor();
+    await page.locator('#exhibit-scene[data-camera=moving]').waitFor();
+    await settled();
+    assert.equal(await scene.getAttribute('data-body'), 'ghost');
+    assert.ok(requests.length > initialRequests, 'The rear mechanism is loaded on first entry');
+    await shot('04-rear-axle');
+    await button('Открыть муфту').click();
+    await settled();
+    assert.equal(await scene.getAttribute('data-casing'), 'cutaway');
+    await shot('05-cutaway');
+    const bodyBefore = await scene.getAttribute('data-body');
+    await click(...discs);
+    await page.locator('main[data-level=part]').waitFor();
+    await settled();
+    assert.equal(await heading.textContent(), 'Пакет фрикционных дисков');
+    assert.equal(await scene.getAttribute('data-body'), bodyBefore);
+    await button('Изолировать').click();
+    assert.equal(await button('Изолировать').getAttribute('aria-pressed'), 'true');
+    await shot('06-discs');
+    await button('Слои').click();
+    await page.getByRole('slider').fill('75');
+    assert.match(await page.locator('dialog output').textContent(), /75%/);
+    await button('Закрыть').click();
+    await button('К муфте').click();
+    await settled();
+    assert.equal(await button('Изолировать').getAttribute('aria-pressed'), 'false');
+    await button('Как работает муфта').click();
+    await button('Пуск').click();
+    await button('Пауза').click();
+    await button('Шаг вперёд').click();
+    assert.equal(await heading.textContent(), 'Поршень сжимает диски');
+    await button('Шаг вперёд').click();
+    assert.equal(await heading.textContent(), 'Момент идёт к колёсам');
+    await button('Слои').click();
+    await button('Собрать обратно').click();
+    await settled();
+    assert.equal(await scene.getAttribute('data-body'), 'visible');
+    assert.equal(await heading.textContent(), 'BMW X1');
+    await button('В салон').focus();
+    await page.keyboard.press('Enter');
+    await settled();
+    await button('Из салона').click();
+    await settled();
+
+    await button('Найти деталь').click();
+    const search = page.getByRole('searchbox');
+    await search.fill('муфта');
+    assert.match(await page.locator('dialog').innerText(), /Муфта полного привода[\s\S]+Задняя эластичная муфта/);
+    await search.fill('8-871-237');
+    assert.equal(await page.locator('dialog .exhibit-list li').count(), 1);
+    await shot('07-search');
+    await page.locator('dialog .exhibit-list button').click();
+    assert.equal(await heading.textContent(), 'Муфта полного привода');
+    await button('Найти деталь').click();
+    await search.fill('печка');
+    const alias = await page.locator('dialog .exhibit-list').innerText();
+    await search.fill('отопитель');
+    assert.equal(await page.locator('dialog .exhibit-list').innerText(), alias);
+    await search.fill('0000000');
+    assert.match(await page.locator('dialog [role=status]').textContent(), /Совпадений нет/);
+    await button('Закрыть').click();
+
+    await button('Системы').click();
+    await page.getByRole('link', { name: 'Симуляция xDrive' }).click();
+    await page.locator('atlas-app #scene[data-ready=true]').waitFor();
+    await page.getByRole('link', { name: 'Подиум' }).click();
+    await page.locator('main[data-level=podium]').waitFor();
+    assert.deepEqual(errors, []);
+    assert.ok(requests.every((url) => new URL(url).origin === new URL(address).origin));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    console.log(
+      `Подиум ${name}, ${width}×${height}, ${expectedRenderer}: интервалы кадров перехода ${measurements.median} мс (медиана), ${measurements.p95} мс (95-й процентиль). Начальная загрузка ${Math.round(initialBytes / 1024)} КиБ.`,
+    );
+  } finally {
+    await page.close();
+  }
+}
+
+export async function testExhibit(browser, address, directory, expectedRenderer) {
+  for (const setup of cases) await geometryRoutes(browser, address, directory, expectedRenderer, setup);
+  const fallback = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  try {
+    await fallback.addInitScript(() => {
+      Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined });
+    });
+    await fallback.goto(address);
+    await fallback.locator('#exhibit-scene[data-renderer=webgl2][data-ready=true]').waitFor();
+    await fallback.getByRole('button', { name: 'В салон', exact: true }).click();
+    await fallback.locator('#exhibit-scene[data-door=open][data-camera=settled]').waitFor();
+    await fallback.getByRole('button', { name: 'Из салона', exact: true }).click();
+    await fallback.locator('#rear-marker').click();
+    await fallback.getByRole('button', { name: 'Открыть муфту', exact: true }).click();
+    await fallback.getByRole('button', { name: 'Пакет дисков', exact: true }).click();
+    assert.match(await fallback.locator('main h1').textContent(), /Пакет/);
+  } finally {
+    await fallback.close();
+  }
+  const text = await browser.newPage();
+  try {
+    await text.addInitScript(() => {
+      Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined });
+      const context = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+        return type === 'webgl2' || type === 'webgl' ? null : context.call(this, type, ...args);
+      };
+    });
+    await text.goto(address);
+    await text.locator('#exhibit-scene[data-ready=unavailable]').waitFor();
+    await text.getByRole('button', { name: 'Повторить загрузку' }).click();
+    await text.getByRole('button', { name: 'Читать без 3D' }).click();
+    assert.equal(await text.locator('dialog ol li').count(), 3);
+    await text.getByRole('button', { name: 'Закрыть' }).click();
+    await text.getByRole('button', { name: 'Найти деталь' }).click();
+    await text.getByRole('searchbox').fill('8-871-237');
+    await text.locator('dialog .exhibit-list button').click();
+    assert.match(await text.locator('.exhibit-card').innerText(), /33 10 8 871 237/);
+  } finally {
+    await text.close();
+  }
+  console.log('Подиум: подтверждены мышь, клавиатура, эмуляция касаний, WebGPU, резервный WebGL 2 и режим без 3D.');
+}

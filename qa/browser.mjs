@@ -3,10 +3,12 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { testExhibit } from './exhibit-browser.mjs';
 
 const directory = join(dirname(fileURLToPath(import.meta.url)), 'screenshots');
 await mkdir(directory, { recursive: true });
 const address = process.env.ATLAS_URL || 'http://127.0.0.1:4178';
+const legacyAddress = new URL('#mode=assembly', address).href;
 const expectedRenderer = process.env.ATLAS_RENDERER || 'webgpu';
 const browser = await chromium.launch({
   channel: process.env.ATLAS_BROWSER || 'chrome',
@@ -39,7 +41,7 @@ async function setRange(name, value) {
   await page.locator(`[data-range="${name}"]`).fill(String(value));
 }
 try {
-  await page.goto(address);
+  await page.goto(legacyAddress);
   await page.locator('#scene[data-ready=true] canvas').waitFor({ timeout: 60000 });
   assert.equal(await page.locator('#scene').getAttribute('data-renderer'), expectedRenderer);
   assert.deepEqual(
@@ -168,7 +170,7 @@ try {
   await fallback.addInitScript(() => {
     Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined });
   });
-  await fallback.goto(address);
+  await fallback.goto(legacyAddress);
   await fallback.locator('#scene[data-renderer=webgl2][data-ready=true]').waitFor();
   await fallback.locator('[data-mode=vehicle]').click();
   assert.match(await fallback.locator('#inspector').innerText(), /двигател/i);
@@ -181,11 +183,12 @@ try {
       return type === 'webgl2' || type === 'webgl' ? null : oldContext.call(this, type, ...args);
     };
   });
-  await textOnly.goto(address);
+  await textOnly.goto(legacyAddress);
   await textOnly.locator('#scene[data-ready=unavailable]').waitFor();
   await textOnly.locator('[data-mode=vehicle]').click();
   assert.match(await textOnly.locator('#inspector').innerText(), /двигател/i);
   await textOnly.close();
+  await testExhibit(browser, address, directory, expectedRenderer);
   console.log(`Проверены три раздела атласа (${expectedRenderer}), резервный WebGL 2 и режим без 3D.`);
 } finally {
   await browser.close();

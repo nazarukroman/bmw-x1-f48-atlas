@@ -59,6 +59,7 @@ export function pageHeading(activeMode: Mode) {
         <h1 id="page-title">${title}</h1>
       </div>
       <div class="global-tools">
+        <a class="btn" href="#">${icon('car')}Подиум</a>
         ${action('sources', 'book', 'Источники')}${action('fullscreen', 'fullscreen', 'На весь экран', true)}
       </div>
     </div>

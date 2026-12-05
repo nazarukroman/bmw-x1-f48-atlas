@@ -19,9 +19,12 @@ import {
 } from './primitives.ts';
 import type { Mechanism, Palette, XYZ } from './primitives.ts';
 
-const forward = -3.32,
-  rear = 3.05,
-  track = 1.93;
+export const frontAxleX = -3.32;
+export const rearAxleX = 3.05;
+export const wheelTrack = 1.93;
+const forward = frontAxleX;
+const rear = rearAxleX;
+const track = wheelTrack;
 function powertrain(m: Mechanism, p: Palette) {
   const engine = part(m, 'engine', [forward - 0.14, 0.43, -0.25], [0, 0, 0], [-0.18, 0.65, 0]);
   rounded(engine, [1.13, 0.93, 1.58], [0, 0, 0], p.cast, 0.15);
@@ -85,6 +88,7 @@ function powertrain(m: Mechanism, p: Palette) {
 function wheelset(m: Mechanism, p: Palette, x: number, front: boolean) {
   for (const sign of [-1, 1]) {
     const center = part(m, 'wheels', [x, -0.16, sign * track], [0, 0, 0], [0.2, 0.57, 0]);
+    if (!front) center.userData.exhibitPick = 'rear-axle';
     const steering = child(center),
       rim = child(steering);
     const profile = [
@@ -160,6 +164,10 @@ function rearAxle(m: Mechanism, p: Palette) {
     for (const x of [a + 0.07, b - 0.07]) ring(spin, 'x', 0.117, 0.091, 0.09, [x, 0, 0], p.silver);
     rounded(spin, [0.22, 0.011, 0.04], [(a + b) / 2, 0.094, 0.022], p.edge, 0.007);
   }
+  const flex = part(m, 'flex-disc', [rear - 1.04, -0.16, 0.04]);
+  const joint = child(flex);
+  ring(joint, 'x', 0.213, 0.092, 0.12, [0, 0, 0], p.rubber);
+  annularBolts(joint, 'x', 6, 0.077, 0.154, 0.035, p);
   const sup = part(m, 'support', [-0.14, -0.16, 0.04], [0, 0, 0], [0, 0.2, 0]);
   ring(sup, 'x', 0.208, 0.114, 0.15, [0, 0, 0], p.rubber);
   ring(sup, 'x', 0.238, 0.194, 0.14, [0, 0, 0], p.silver);
@@ -168,7 +176,7 @@ function rearAxle(m: Mechanism, p: Palette) {
   const side = child(diff);
   cylinder(side, 'z', 0.197, 1.03, [0, 0, 0], p.shaft);
   m.updates.push((f) => {
-    spin.rotation.x = -f.inputAngle;
+    joint.rotation.x = spin.rotation.x = -f.inputAngle;
     side.rotation.z = f.carrierAngle;
   });
 }
