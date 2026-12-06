@@ -137,3 +137,6 @@ if len(sys.argv)>2:
             rows.append((caption,matte(image.crop(tuple(round(v*scale) for v in rect))) if file.suffix=='.png'
                          else image.crop(rect)))
     board(PUBLIC/'rear-revision.jpg',rows,3,(460,190))
+
+from proportion_sheets import make_sheets
+make_sheets(ARCHIVE,OUT,PUBLIC)

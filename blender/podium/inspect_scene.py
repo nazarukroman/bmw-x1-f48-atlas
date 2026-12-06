@@ -20,7 +20,7 @@ corner_names={'Front fender L','Front arch L','Headlamp L','TyreFrontLeft','Allo
 meshes=[obj for obj in scene.objects if obj.type=='MESH']
 
 cabin_names={'Cabin trim','Steering wheel','Electronic selector','Door inner panel','Cabin air vents','Seat upholstery','Door window controls'}
-cabin_names.update(o.name for o in meshes if o.name.startswith('Door decorative trim'))
+cabin_names.update(o.name for o in meshes if o.name.startswith(('Door decorative trim','PassengerDoor')))
 def parts(name):
     root=bpy.data.objects[name]
     return [root,*root.children_recursive]
@@ -76,6 +76,9 @@ def underfloor_parts():
     library_meshes(floor,lambda n:n.startswith(('Floor pan','Longitudinal rail','Pressed floor rib','Engine splash panel','Heat shield')))
     return parts(floor.name)
 
+if 'proportions' in args:
+    from inspection_views import render_views
+    render_views(scene,bpy.data.objects['Inspection camera'],OUT,cabin_names)
 if 'envelope' in args:
     import numpy as np
     path=Path(args[args.index('envelope')+1])
@@ -175,6 +178,7 @@ if 'rear-sweep' in args:
         o.matrix_world=matrix
 
 if 'save' in args:
+    from inspection_views import add_front_bumper_scene
     photos=Path(args[args.index('save')+1])
     for name,c in cameras.items():
         camera=camera_for(name,c)
@@ -193,6 +197,7 @@ if 'save' in args:
     scene.render.resolution_x,scene.render.resolution_y=1280,720
     bpy.ops.object.select_all(action='DESELECT')
     scene.name='BMW X1 | exterior and cabin'
+    add_front_bumper_scene(scene)
     profile_name='Side profile | xDrive20i 2022'
     profile=bpy.data.scenes.get(profile_name) or scene.copy()
     profile.name=profile_name

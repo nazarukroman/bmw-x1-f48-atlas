@@ -1,0 +1,60 @@
+{
+  "profileSource": "Auto.ru Solnechnogorsk, another xDrive20i. Distances on the model only. Front and rear rims compared to Encar frames 05 and 31.",
+  "wheels": {
+    "Front": {
+      "tyreRadiusMm": 340.0,
+      "tyreWidthMm": 230.0,
+      "rimLipRadiusMm": 255.9,
+      "archCrownAboveHubMm": 421.3,
+      "archGapMm": 81.3,
+      "rimFaceInsetAtCrownMm": 8.5,
+      "photoColumnPx": 213,
+      "tyreTopPx": 370.5,
+      "tyreBottomPx": 466.7,
+      "archEdgePx": 360.2
+    },
+    "Rear": {
+      "tyreRadiusMm": 340.0,
+      "tyreWidthMm": 230.0,
+      "rimLipRadiusMm": 255.9,
+      "archCrownAboveHubMm": 410.1,
+      "archGapMm": 70.1,
+      "rimFaceInsetAtCrownMm": 7.7,
+      "photoColumnPx": 595,
+      "tyreTopPx": 378.5,
+      "tyreBottomPx": 475.9,
+      "archEdgePx": 370.3
+    }
+  },
+  "apertureLowerOuter": {
+    "world": [
+      -2.024526596069336,
+      -0.809821605682373,
+      0.30855417251586914
+    ],
+    "front": {
+      "observed": [
+        414,
+        286
+      ],
+      "projected": [
+        412.71,
+        287.41
+      ],
+      "beforeErrorPx": 0.69,
+      "afterErrorPx": 1.91
+    },
+    "front-quarter": {
+      "observed": [
+        257,
+        288
+      ],
+      "projected": [
+        259.29,
+        286.73
+      ],
+      "beforeErrorPx": 8.39,
+      "afterErrorPx": 2.62
+    }
+  }
+}

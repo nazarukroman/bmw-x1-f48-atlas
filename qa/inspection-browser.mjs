@@ -9,6 +9,9 @@ const routes = [
   ['corner', '/?study=corner&backend=webgl2', '.study-view[data-ready=corner]', '.study-view .study-poster'],
   ['podium', '/', '#exhibit-scene[data-ready=true]', '.exhibit-poster'],
   ['drivetrain', '/#mode=assembly', '#scene[data-ready=true]', '.atlas-poster'],
+  ['front', '/?study=exterior&view=front', '.study-view[data-ready=exterior]', '.study-view .study-poster'],
+  ['front-seat', '/?study=cabin&view=front-seat', '.study-view[data-ready=cabin]', '.study-view .study-poster'],
+  ['rear-seat', '/?study=cabin&view=rear-seat', '.study-view[data-ready=cabin]', '.study-view .study-poster'],
   ['rear', '/?study=exterior&view=rear', '.study-view[data-ready=exterior]', '.study-view .study-poster'],
 ];
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -75,6 +78,8 @@ try {
       }
       await usableImage(page.locator(poster));
       assert.equal(await page.locator('.study-view canvas, #exhibit-scene canvas, #scene canvas').count(), 0);
+      if (name === 'front') assert.match(await page.locator(poster).getAttribute('src'), /front-bumper-.*jpg/);
+      if (name.endsWith('-seat')) assert.ok((await page.locator(poster).getAttribute('src')).includes(name));
       if (name === 'rear') assert.match(await page.locator(poster).getAttribute('src'), /bumper.*jpg/);
       if (name === 'corner' && scenario === 'missing') {
         await page.screenshot({ path: out + '/webgpu-poster.jpg', quality: 90 });
@@ -232,6 +237,40 @@ try {
       await rearView.click();
     }
   }
+  await page.goto(root + '/?study=exterior&view=front');
+  await page.locator('.study-view[data-ready=exterior]').waitFor();
+  assert.equal(
+    await page.getByRole('button', { name: 'Передний бампер', exact: true }).getAttribute('aria-pressed'),
+    'true',
+  );
+  const noseFrames = [];
+  for (const pose of ['soft', 'raking', 'turned']) {
+    if (pose === 'raking') await page.getByLabel('Свет', { exact: true }).selectOption('raking');
+    if (pose === 'turned') {
+      await canvas.focus();
+      await page.keyboard.press('ArrowRight');
+      await page.keyboard.press('ArrowRight');
+      await canvas.blur();
+    }
+    const frame = await view.screenshot({ path: out + '/front-bumper-webgpu-' + pose + '.jpg', quality: 95 });
+    noseFrames.push(createHash('sha256').update(frame).digest('hex'));
+  }
+  assert.equal(new Set(noseFrames).size, 3);
+  await page.getByRole('button', { name: 'Проверить блики' }).click();
+  await page.getByRole('button', { name: 'Остановить свет' }).waitFor();
+  await page.getByRole('button', { name: 'Проверить блики' }).waitFor();
+  await audit(page, 'front-bumper', 'available');
+  await page.goto(root + '/?study=cabin&view=front-seat');
+  await page.locator('.study-view[data-ready=cabin]').waitFor();
+  const seats = ['Переднее сиденье', 'Задний ряд'];
+  for (const [index, label] of seats.entries()) {
+    const control = page.getByRole('button', { name: label, exact: true });
+    if (index) await control.click();
+    assert.equal(await control.getAttribute('aria-pressed'), 'true');
+    const file = index ? 'rear-seat-webgpu.jpg' : 'front-seat-webgpu.jpg';
+    await view.screenshot({ path: out + '/' + file, quality: 92 });
+    await audit(page, file, 'available');
+  }
   await page.goto(root + '/?study=exterior&view=rear');
   await page.locator('.study-view[data-ready=exterior]').waitFor();
   const bumper = page.getByRole('button', { name: 'Задний бампер' });
@@ -287,12 +326,18 @@ try {
   assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await mobile.screenshot({ path: out + '/comparison-mobile.jpg', fullPage: true, quality: 92 });
   await audit(mobile, 'mobile-emulation', 'available');
-  await mobile.goto(root + '/?study=exterior&view=rear');
-  await mobile.locator('.study-view[data-ready=exterior]').waitFor();
-  assert.equal(await mobile.getByRole('button', { name: 'Задний бампер' }).getAttribute('aria-pressed'), 'true');
-  assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await mobile.locator('.study-view').screenshot({ path: out + '/bumper-mobile.jpg', quality: 91 });
-  await audit(mobile, 'rear-mobile-emulation', 'available');
+  for (const [detail, label, file] of [
+    ['front', 'Передний бампер', 'front-bumper-mobile.jpg'],
+    ['rear', 'Задний бампер', 'bumper-mobile.jpg'],
+  ]) {
+    await mobile.goto(root + '/?study=exterior&view=' + detail);
+    const viewport = mobile.locator('.study-view[data-ready=exterior][data-backend=webgpu]');
+    await viewport.waitFor();
+    assert.equal(await mobile.getByRole('button', { name: label }).getAttribute('aria-pressed'), 'true');
+    assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await viewport.screenshot({ path: out + '/' + file, quality: 91 });
+    await audit(mobile, detail + '-mobile-emulation', 'available');
+  }
   assert.deepEqual(errors, []);
   const info = await (await browser.newBrowserCDPSession()).send('SystemInfo.getInfo');
   await writeFile(
@@ -304,6 +349,7 @@ try {
         observations,
         orbit,
         bodyFrames,
+        noseFrames,
         bumperFrames,
         sweeps,
       },

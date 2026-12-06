@@ -277,3 +277,23 @@ def shift_selector(cabin, console, finish):
     mark.matrix_world=Matrix.Translation(p)@Matrix((RIGHT,vertical,norm)).transposed().to_4x4()
     font.materials.append(ivory)
     return join_parts('Electronic selector',cabin,original,'Electronic shift lever')
+
+
+def size_display(dashboard, islands):
+    mesh = dashboard.data
+    housings = []
+    for faces in islands(mesh):
+        if mesh.materials[faces[0].material_index].name != 'Torpeda':
+            continue
+        verts = [mesh.vertices[i] for i in {i for face in faces for i in face.vertices}]
+        if min(v.co.z for v in verts) > 1 and max(abs(v.co.y) for v in verts) < .31:
+            housings.append(verts)
+    if len(housings) != 1:
+        raise ValueError('Expected one centre display housing')
+    verts = housings[0]
+    foot = min(v.co.z for v in verts)
+    center = (min(v.co.y for v in verts) + max(v.co.y for v in verts)) / 2
+    for v in verts:
+        v.co.y = .009 + (v.co.y-center)*.715
+        v.co.z = foot + (v.co.z-foot)*.715
+    mesh.update()

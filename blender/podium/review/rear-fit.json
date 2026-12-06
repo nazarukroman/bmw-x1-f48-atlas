@@ -28,7 +28,7 @@
       }
     },
     "exterior": {
-      "sha256": "cbf487f528849ec2c5e9285370c36a5283520dc1a6480ba51edacb2bd9a6fa55",
+      "sha256": "dabdd357e7703ad19ad6e3aebfa69e10d9b5c7750c5ddf9b067db14d20e1653c",
       "outlets": {
         "L": {
           "maxXmm": 2188.632,
@@ -88,9 +88,9 @@
     }
   },
   "dimensionsMm": {
-    "length": 4446.953,
-    "widthWithoutMirrors": 1821.324,
-    "height": 1597.961,
+    "length": 4445.031,
+    "widthWithoutMirrors": 1821.395,
+    "height": 1598.137,
     "wheelbase": 2670,
     "frontTrack": 1561,
     "rearTrack": 1562

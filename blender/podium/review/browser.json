@@ -26,6 +26,24 @@
       "webglRequests": 0
     },
     {
+      "route": "front",
+      "scenario": "missing",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "front-seat",
+      "scenario": "missing",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "rear-seat",
+      "scenario": "missing",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
       "route": "rear",
       "scenario": "missing",
       "contexts": [],
@@ -50,6 +68,24 @@
       "webglRequests": 0
     },
     {
+      "route": "front",
+      "scenario": "adapter-null",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "front-seat",
+      "scenario": "adapter-null",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "rear-seat",
+      "scenario": "adapter-null",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
       "route": "rear",
       "scenario": "adapter-null",
       "contexts": [],
@@ -74,6 +110,24 @@
       "webglRequests": 0
     },
     {
+      "route": "front",
+      "scenario": "device-rejected",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "front-seat",
+      "scenario": "device-rejected",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "rear-seat",
+      "scenario": "device-rejected",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
       "route": "rear",
       "scenario": "device-rejected",
       "contexts": [],
@@ -106,6 +160,30 @@
       "webglRequests": 0
     },
     {
+      "route": "front",
+      "scenario": "context-null",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "front-seat",
+      "scenario": "context-null",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "rear-seat",
+      "scenario": "context-null",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
       "route": "rear",
       "scenario": "context-null",
       "contexts": [
@@ -132,6 +210,24 @@
       "webglRequests": 0
     },
     {
+      "route": "front",
+      "scenario": "lost-at-init",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "front-seat",
+      "scenario": "lost-at-init",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "rear-seat",
+      "scenario": "lost-at-init",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
       "route": "rear",
       "scenario": "lost-at-init",
       "contexts": [],
@@ -164,8 +260,56 @@
       "webglRequests": 0
     },
     {
+      "route": "front",
+      "scenario": "lost",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "front-seat",
+      "scenario": "lost",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "rear-seat",
+      "scenario": "lost",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
       "route": "rear",
       "scenario": "lost",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "front-bumper",
+      "scenario": "available",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "front-seat-webgpu.jpg",
+      "scenario": "available",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "rear-seat-webgpu.jpg",
+      "scenario": "available",
       "contexts": [
         "webgpu"
       ],
@@ -197,6 +341,14 @@
       "webglRequests": 0
     },
     {
+      "route": "front-mobile-emulation",
+      "scenario": "available",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
       "route": "rear-mobile-emulation",
       "scenario": "available",
       "contexts": [
@@ -214,20 +366,25 @@
     "d03bba2f691179c3aa48524ca867c787ea5ffd94729b75e80d7f9c339e163a93"
   ],
   "bodyFrames": [
-    "429d34916616c3f244f1bac8922f12ebe3f3d8da9833b11cc41dc115107cd861",
-    "d052f3f6d447c425b092e50ea29f2da4c121c4b721bae1f013c7fede64beaf95",
-    "bed5e89b353264154bb47028b23cdabad882eb0b1af0de3e952816a51fdb5c87"
+    "eac44f0b9bba0189f991d275d77ced06ac9853739c0243ce12d44df1b12dc071",
+    "1ef9862d4853e95122947f5fc0dda76a5ac29e2abfb70f7325b3bade70b2c037",
+    "7d70a34d63ede66eb898f8e44aafb383c434c1a9c1b0986f7817e891eeffbb6a"
+  ],
+  "noseFrames": [
+    "d2f7eec4a5c982b3d7639b76cd5c40220dcd9d2bc9418dedbb3358cfa77d9313",
+    "58ba19825adfb0163a2c729ee55dc16c0afa2fe7c5157a4e2e9e269204314c95",
+    "6993781a3c7f1ea20b66e68824f6296b30c051a0b601a071a4417397638be550"
   ],
   "bumperFrames": [
-    "9ce53755d076f080448a8925774068cb963c2ef07308e1072459b256dd3141a3",
-    "66318cf8511f34cb6f827c15b17aabeedad0b52c6cb23205c309d31fee94e574",
-    "04ec3e93b420289bdd0c0206b51ef81e10c5b06866fff9f76ccce1ab63d4a6eb"
+    "f97c0d33f1abcbcb3a391ba728c8a758c4f7b369fb91522f53687ddce31d2ce6",
+    "ac36cca0beddb3dc40e10d5f2741d7b06de2dfd754fab90b89e84d33840b9300",
+    "632f5e2ed997434a044c55987b8aeea0c7d2bf4fc798beb4d70a0bdead363100"
   ],
   "sweeps": [
-    "3651606e48ccb0ae68825bff7a77e2f1333e24f279ee06e7d4101ca73a232a83",
-    "efcb88c5429c5aad8334c62a3f1d6ed02f6a3fc8deecfc10ecfd96588a2c907b",
-    "549a07c0b3d88b8e3f40beaf83beae0c0687bce461f0b98fafa28c900e094f81",
-    "11fb762430400967d2e8464209cd38582a9fb25ffe688edc8f0ff20b382060da",
-    "c5c4c5b07644264de380619e7ad3a3c6735d8e706da2979b9720723f719c7843"
+    "fd38da452b372ff1f3f4acf9378f2c6aab2f13d1c986e5be82be8a55ebf594f9",
+    "207a7dc10536d241640791a1a54903e8f02374bff738455103c2a851ff7230e0",
+    "1e293bb637353a53fe8b02e3d86631f9cd30163e147d89ccbfbcebb775f35e65",
+    "7df8a25e54b6d70104f22b43c91207c343d00d87208163ee4d8a9fd741d36075",
+    "60b561f6ea131fae2e3eae40ab773024e48b6602664535f8403c5c7dd2e192d0"
   ]
 }

@@ -18,6 +18,14 @@ import underfloor from '../public/models/inspection/underfloor.glb' with { type:
 import exhaust from '../public/models/inspection/exhaust.glb' with { type: 'file' };
 
 import rearRevision from '../public/inspection/rear-revision.jpg' with { type: 'file' };
+import frontPoster from '../public/inspection/front-bumper.jpg' with { type: 'file' };
+import frontReview from '../public/inspection/front-bumper-review.jpg' with { type: 'file' };
+import frontReflections from '../blender/podium/review/front-reflections.jpg' with { type: 'file' };
+import stance from '../public/inspection/wheel-stance.jpg' with { type: 'file' };
+import panelReview from '../public/inspection/body-lines.jpg' with { type: 'file' };
+import seatReview from '../public/inspection/seat-views.jpg' with { type: 'file' };
+import frontSeatPoster from '../public/inspection/front-seat.jpg' with { type: 'file' };
+import rearSeatPoster from '../public/inspection/rear-seat.jpg' with { type: 'file' };
 import rearPoster from '../public/inspection/bumper.jpg' with { type: 'file' };
 import switchPoster from '../public/inspection/window-switches.jpg' with { type: 'file' };
 import cabinDetails from '../public/inspection/door-seat-comparison.jpg' with { type: 'file' };
@@ -149,6 +157,10 @@ const reviewSheets: Record<Mode, [string, string][]> = {
   wheel: [['Фото 05 и оба диска', wheelComparison]],
   forma: [['Фото 05 и оба диска', wheelComparison]],
   exterior: [
+    ['Передний бампер · фото и исправленная поверхность', frontReview],
+    ['Блик под фарой до и после правки', frontReflections],
+    ['Посадка колёс и зазоры в арках', stance],
+    ['Капот, двери, задние крылья и крышка багажника', panelReview],
     ['Задний бампер и посадка насадок · кадры 02 и 04', rearRevision],
     ['Передний бампер и боковой профиль', bodyRevision],
   ],
@@ -159,6 +171,7 @@ const reviewSheets: Record<Mode, [string, string][]> = {
   ],
   cabin: [
     ['Панель, руль и консоль', cabinSheet],
+    ['Сиденья через открытые двери', seatReview],
     ['Задние дефлекторы и разъёмы USB-C', rearConsole],
     ['Дверные карты и задний ряд', cabinDetails],
   ],
@@ -170,12 +183,19 @@ const reviewSheets: Record<Mode, [string, string][]> = {
 let hardLight = false;
 let valveOpen = false;
 let focusValve = false;
-type DetailView = 'rear' | 'door' | 'console';
+const detailViews = {
+  front: { mode: 'exterior', poster: frontPoster },
+  rear: { mode: 'exterior', poster: rearPoster },
+  door: { mode: 'cabin', poster: switchPoster },
+  console: { mode: 'cabin', poster: cabinPoster },
+  'front-seat': { mode: 'cabin', poster: frontSeatPoster },
+  'rear-seat': { mode: 'cabin', poster: rearSeatPoster },
+} as const;
+type DetailView = keyof typeof detailViews;
 const requestedView = query.get('view');
 let detailView: DetailView | null =
-  (mode === 'exterior' && requestedView === 'rear') ||
-  (mode === 'cabin' && (requestedView === 'door' || requestedView === 'console'))
-    ? requestedView
+  requestedView && Object.hasOwn(detailViews, requestedView) && detailViews[requestedView as DetailView].mode === mode
+    ? (requestedView as DetailView)
     : null;
 let generation = 0;
 let active: T.Object3D | undefined;
@@ -239,7 +259,7 @@ function showPoster(message: string) {
   pendingFrame = 0;
   const poster = new Image();
   poster.className = 'study-poster';
-  poster.src = detailView === 'rear' ? rearPoster : detailView === 'door' ? switchPoster : posters[mode];
+  poster.src = detailView ? detailViews[detailView].poster : posters[mode];
   poster.alt = 'Статичный вид · ' + modes[mode].name;
   viewport.replaceChildren(poster);
   delete viewport.dataset.ready;
@@ -356,6 +376,10 @@ function frameModel() {
   if (mode === 'wheel' || mode === 'forma') {
     center.set(-1.355, 0.34, 0.89);
     camera.position.copy(center).addScaledVector(direction, Math.max(1.3, 1.3 / camera.aspect));
+  } else if (mode === 'exterior' && detailView === 'front') {
+    center.set(-1.97, 0.57, 0);
+    direction.set(-2.43, 0.61, -2.13).normalize();
+    camera.position.copy(center).addScaledVector(direction, Math.max(2.06, 3.9 / camera.aspect));
   } else if (mode === 'exterior' && detailView === 'rear') {
     center.set(2.05, 0.45, 0.09);
     direction.set(1, 0.2, 0.73).normalize();
@@ -365,7 +389,17 @@ function frameModel() {
     direction.set(1, 0.13, -0.1).normalize();
     camera.position.copy(center).addScaledVector(direction, 0.43);
   } else if (mode === 'cabin') {
-    if (detailView === 'door') {
+    const frontDoor = active.getObjectByName('PassengerDoorFront');
+    const rearDoor = active.getObjectByName('PassengerDoorRear');
+    if (frontDoor) frontDoor.rotation.y = detailView === 'front-seat' ? 1.15 : 0;
+    if (rearDoor) rearDoor.rotation.y = detailView === 'rear-seat' ? 1.15 : 0;
+    if (detailView === 'front-seat' || detailView === 'rear-seat') {
+      const front = detailView === 'front-seat';
+      center.set(front ? -0.055 : 0.83, front ? 0.84 : 0.8, front ? -0.27 : -0.14);
+      camera.position.set(front ? -0.065 : 0.77, front ? 1.16 : 1.19, front ? -1.62 : -1.6);
+      camera.fov = T.MathUtils.radToDeg(2 * Math.atan(18 / ((front ? 34 : 32) * Math.min(1.6, camera.aspect))));
+      camera.updateProjectionMatrix();
+    } else if (detailView === 'door') {
       center.set(-0.333, 0.809, 0.698);
       camera.position
         .copy(center)
@@ -496,10 +530,10 @@ function toolsView() {
         ${reviewSheets[mode].length ? html`<button @click=${showReview}>Сравнить с фото</button>` : ''}
         ${
           mode === 'cabin' && !gpuFailed && !error
-            ? html`${detailButton('door', 'Стеклоподъёмники')}${detailButton('console', 'Задние дефлекторы')}`
+            ? html`${detailButton('front-seat', 'Переднее сиденье')}${detailButton('rear-seat', 'Задний ряд')}${detailButton('door', 'Стеклоподъёмники')}${detailButton('console', 'Задние дефлекторы')}`
             : ''
         }
-        ${mode === 'exterior' && !gpuFailed && !error ? detailButton('rear', 'Задний бампер') : ''}
+        ${mode === 'exterior' && !gpuFailed && !error ? html`${detailButton('front', 'Передний бампер')}${detailButton('rear', 'Задний бампер')}` : ''}
         ${
           mode === 'exhaust' && !gpuFailed && !error
             ? html`<button

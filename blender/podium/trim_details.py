@@ -100,7 +100,7 @@ def window_switches(door, panel, finish):
 def seat_details(cabin, body, finish):
     leather=finish('Seat | charcoal grain',(.045,.046,.048),.01,.48,.10)
     seam=finish('Seat | inset welt',(.023,.024,.026),.005,.65)
-    satin=finish('Seat | pull tab',(.084,.086,.088),.17,.40)
+    satin=finish('Seat | pull tab',(.035,.036,.037),.045,.52)
     black=finish('Seat | armrest insert',(.017,.019,.020),.035,.46)
     before=set(g.GROUP.objects)
     def cushion(x,y):
@@ -204,3 +204,50 @@ def cargo_area(cabin, finish, empty):
     g.grid('Parcel shelf binding',[[p,(p[0],p[1],p[2]-.013)] for p in edge+[edge[0]]],black).parent=shelf
 
     return cargo
+
+
+def passenger_doors(body, islands):
+    from mathutils import Matrix
+    import bmesh
+
+    source = body.data
+    cards = {'Front': set(), 'Rear': set()}
+    for faces in islands(source):
+        material = source.materials[faces[0].material_index].name
+        if material not in ('doors', 'Salon_black'):
+            continue
+        points = [source.vertices[i].co for i in {i for face in faces for i in face.vertices}]
+        if min(v.y for v in points) <= .46:
+            continue
+        a, b = min(v.x for v in points), max(v.x for v in points)
+        if -.72 < a and b < .252:
+            cards['Front'].update(f.index for f in faces)
+        elif .248 < a and b < 1.108:
+            cards['Rear'].update(f.index for f in faces)
+    def discard(mesh, skip):
+        editable = bmesh.new()
+        editable.from_mesh(mesh)
+        bmesh.ops.delete(editable, geom=[face for face in editable.faces if skip(face.index)], context='FACES')
+        editable.to_mesh(mesh)
+        editable.free()
+        mesh.update()
+    for name, selected in cards.items():
+        if not selected:
+            raise ValueError('Missing passenger door card: '+name)
+        mesh = source.copy()
+        discard(mesh, lambda i: i not in selected)
+        hinge = Vector((-.70 if name == 'Front' else .252, .766, .68))
+        mesh.transform(Matrix.Translation(-hinge))
+        door = bpy.data.objects.new('PassengerDoor'+name, mesh)
+        for collection in body.users_collection:
+            collection.objects.link(door)
+        door.parent = body.parent
+        door.location = hinge
+        bpy.context.view_layer.update()
+        for trim in list(body.parent.children):
+            if trim.name.startswith('Door decorative trim '+name.lower()+' R'):
+                world = trim.matrix_world.copy()
+                trim.parent = door
+                trim.matrix_world = world
+    selected = cards['Front'] | cards['Rear']
+    discard(source, selected.__contains__)

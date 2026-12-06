@@ -12,11 +12,12 @@ ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import geometry as g
 from surfaces import optics, refine_fender, tyre_mesh, wheel_face
-from cockpit import shift_selector, steering
+from cockpit import shift_selector, size_display, steering
+from nose import form_bumper, seat_guard
 from panels import cabin_vents, fit_surface, intake_trim
 from rear import curve, make_rear
 from exhaust import build_exhaust
-from trim_details import cargo_area, door_brightwork, seat_details, window_switches
+from trim_details import cargo_area, door_brightwork, passenger_doors, seat_details, window_switches
 
 SCALE = 2.67 / 6.37
 OFFSET = Vector((-1.355 + 3.32 * SCALE, 0, .340 + .16 * SCALE))
@@ -373,6 +374,7 @@ def xline(shell, trim):
                 for dx,z in [(.043,-.009),(.002,0),(0,.006),(.004,.018),(.016,.032),(.058,.033)]]
                 for t in g.seq(-1,1,48)],trim,True)
     skid.parent=shell
+    seat_guard(bpy.data.objects['Front bumper cover'],skid)
     make_rear(shell,bpy.data.objects['Rear bumper shoulder'],trim,arch_trim,finish)
     build_exhaust(shell,finish,empty)
 
@@ -419,6 +421,8 @@ def studio():
 bpy.ops.wm.read_factory_settings(use_empty=True)
 g.SCENE=bpy.context.scene
 shell, door, cabin, brakes, trim=source_body()
+form_bumper(bpy.data.objects['Body trim'], islands)
+size_display(bpy.data.objects['Cabin trim'], islands)
 make_wheel(brakes)
 steering(cabin,finish)
 shift_selector(cabin,bpy.data.objects['Cabin trim'],finish)
@@ -430,6 +434,7 @@ for panel in list(bpy.context.scene.objects):
 window_switches(door,bpy.data.objects['Door inner panel'],finish)
 seat_details(cabin,bpy.data.objects['Cabin trim'],finish)
 cargo_area(cabin,finish,empty)
+passenger_doors(bpy.data.objects['Cabin trim'], islands)
 studio()
 bpy.context.scene['source']=ORIGIN
 bpy.context.scene['target']='BMW X1 F48 LCI xDrive20i 2022, xLine photo reference'

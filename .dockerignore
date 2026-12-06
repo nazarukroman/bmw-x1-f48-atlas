@@ -7,6 +7,9 @@
 !blender/
 !blender/review/
 !blender/review/*.jpg
+!blender/podium/
+!blender/podium/review/
+!blender/podium/review/front-reflections.jpg
 !forma/
 !forma/wheel-comparison.jpg
 !public/
