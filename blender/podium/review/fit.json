@@ -1,0 +1,27 @@
+{
+  "front-quarter": {
+    "silhouetteIoU": 0.9455,
+    "controlRmsPx": 3.86,
+    "holdoutMaxPx": 7.21
+  },
+  "front": {
+    "silhouetteIoU": 0.9266,
+    "controlRmsPx": 6.21,
+    "holdoutMaxPx": 4.71
+  },
+  "rear-quarter": {
+    "silhouetteIoU": 0.9521,
+    "controlRmsPx": 5.75,
+    "holdoutMaxPx": 5.37
+  },
+  "rear": {
+    "silhouetteIoU": 0.9394,
+    "controlRmsPx": 5.55,
+    "holdoutMaxPx": 7.35
+  },
+  "profile": {
+    "silhouetteIoU": 0.9206,
+    "controlRmsPx": 3.41,
+    "holdoutMaxPx": 12.82
+  }
+}

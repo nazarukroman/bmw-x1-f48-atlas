@@ -1,0 +1,123 @@
+{
+  "method": "Coordinates in Blender axes, in mm. Along each pipe centreline in the rear view, step upwards by 1 mm. At the first intersection with the apron section, take the rearmost skin X. Subtract it from the rearmost X of the rolled lip.",
+  "vehicleMeasurement": false,
+  "models": {
+    "previousExterior": {
+      "sha256": "75f4d487ad4118c73982b7e8de2c7e8043404eec944b05866945663b42635022",
+      "outlets": {
+        "L": {
+          "maxXmm": 2206.737,
+          "centerYmm": -555,
+          "centerZmm": 306,
+          "diameterMm": 93.998,
+          "crownXmm": 2191.967,
+          "crownZmm": 396,
+          "advanceMm": 14.77,
+          "topClearanceMm": 43.001
+        },
+        "R": {
+          "maxXmm": 2206.737,
+          "centerYmm": 555,
+          "centerZmm": 306,
+          "diameterMm": 93.998,
+          "crownXmm": 2160.47,
+          "crownZmm": 361,
+          "advanceMm": 46.267,
+          "topClearanceMm": 8.001
+        }
+      }
+    },
+    "exterior": {
+      "sha256": "cbf487f528849ec2c5e9285370c36a5283520dc1a6480ba51edacb2bd9a6fa55",
+      "outlets": {
+        "L": {
+          "maxXmm": 2188.632,
+          "centerYmm": -555,
+          "centerZmm": 316,
+          "diameterMm": 93.997,
+          "crownXmm": 2180.114,
+          "crownZmm": 372,
+          "advanceMm": 8.518,
+          "topClearanceMm": 9.001
+        },
+        "R": {
+          "maxXmm": 2188.632,
+          "centerYmm": 555,
+          "centerZmm": 316,
+          "diameterMm": 93.997,
+          "crownXmm": 2180.111,
+          "crownZmm": 372,
+          "advanceMm": 8.521,
+          "topClearanceMm": 9.001
+        }
+      }
+    },
+    "exhaust": {
+      "sha256": "484c4ba65229315a69b7fb51ce725cc5cd7f392c132e059afc8e90aebb022340",
+      "outlets": {
+        "L": {
+          "maxXmm": 2188.632,
+          "centerYmm": -555,
+          "centerZmm": 316,
+          "diameterMm": 93.997
+        },
+        "R": {
+          "maxXmm": 2188.632,
+          "centerYmm": 555,
+          "centerZmm": 316,
+          "diameterMm": 93.997
+        }
+      }
+    },
+    "underfloor": {
+      "sha256": "be6ed1c4f5ad75c50d9cb9cabc2e43c94f594f3a0db0a559dff5dd9aa81f50c6",
+      "outlets": {
+        "L": {
+          "maxXmm": 2188.632,
+          "centerYmm": -555,
+          "centerZmm": 316,
+          "diameterMm": 93.997
+        },
+        "R": {
+          "maxXmm": 2188.632,
+          "centerYmm": 555,
+          "centerZmm": 316,
+          "diameterMm": 93.997
+        }
+      }
+    }
+  },
+  "dimensionsMm": {
+    "length": 4446.953,
+    "widthWithoutMirrors": 1821.324,
+    "height": 1597.961,
+    "wheelbase": 2670,
+    "frontTrack": 1561,
+    "rearTrack": 1562
+  },
+  "wheelArchReturns": {
+    "method": "Blender rays along each lateral axis. A 2 mm XZ grid covers X = 1620 to 1820 and Z = 414 to 618 mm. Count wheel trim samples hidden by the original shoulder by at least 2 mm with an outward normal component above 0.5. A sample is exposed if the new bumper lies inside the trim by more than 0.1 mm.",
+    "beforeMasterSha256": "57a6493e945dfc92f084825ccd9a81c672ae1745dc44656ce87bb2500e60775c",
+    "afterMasterSha256": "f965390c05ee5e5110f90a2fdf2e01471c8fb5dc74bfe434680ed107533898e8",
+    "before": {
+      "L": {
+        "sampled": 2962,
+        "exposed": 1214
+      },
+      "R": {
+        "sampled": 2962,
+        "exposed": 1312
+      }
+    },
+    "after": {
+      "L": {
+        "sampled": 2962,
+        "exposed": 0
+      },
+      "R": {
+        "sampled": 2962,
+        "exposed": 0
+      }
+    }
+  }
+}

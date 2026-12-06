@@ -1,6 +1,10 @@
 const root = document.querySelector('#app')!;
 
 async function mount() {
+  if (new URLSearchParams(location.search).has('study')) {
+    await import('./study');
+    return;
+  }
   const legacy = new URLSearchParams(location.hash.slice(1)).has('mode');
   const tag = legacy ? 'atlas-app' : 'atlas-exhibit';
   if (root.firstElementChild?.localName === tag) return;

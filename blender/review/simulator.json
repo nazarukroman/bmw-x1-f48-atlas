@@ -1,0 +1,30 @@
+{
+  "device": "iPhone 17 Simulator",
+  "Safari": "26.5",
+  "rows": [
+    {
+      "calls": 21,
+      "backend": "webgl2",
+      "viewport": [
+        402,
+        714
+      ],
+      "mode": "corner",
+      "ratio": 3,
+      "requested": "webgpu",
+      "flapRadians": -1.4311699866353502
+    },
+    {
+      "calls": 21,
+      "backend": "webgl2",
+      "viewport": [
+        402,
+        714
+      ],
+      "mode": "corner",
+      "ratio": 3,
+      "requested": "webgl2",
+      "flapRadians": -1.4311699866353502
+    }
+  ]
+}

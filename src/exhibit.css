@@ -689,3 +689,27 @@ body:has(atlas-exhibit) {
     white-space: nowrap;
   }
 }
+.exhibit-brand .study-entry {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: inherit;
+  text-underline-offset: 0.24em;
+}
+@media (max-width: 700px) {
+  .exhibit-brand:has(.study-entry) > span {
+    display: none;
+  }
+}
+
+.exhibit-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: -1;
+}
+.exhibit-error {
+  top: auto;
+  bottom: 14%;
+}

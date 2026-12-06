@@ -1,3 +1,4 @@
+import { createWebGPURenderer } from './webgpu';
 import * as T from 'three/webgpu';
 import { color, float, fwidth, mix, positionWorld, smoothstep } from 'three/tsl';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -141,35 +142,18 @@ function looksVisible(obj: T.Object3D, root: T.Object3D) {
 function localTilt() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
-export async function createAtlasScene(container: HTMLElement, onSelect: (id: string) => void): Promise<AtlasScene> {
+export async function createAtlasScene(
+  container: HTMLElement,
+  onSelect: (id: string) => void,
+  onUnavailable: () => void,
+): Promise<AtlasScene> {
   const status = document.createElement('p');
   status.className = 'graphics-status';
   status.setAttribute('role', 'status');
   status.textContent = 'Загружается 3D-модель…';
   container.append(status);
-  const renderer = new T.WebGPURenderer({
-    antialias: true,
-    alpha: false,
-    powerPreference: 'high-performance',
-    forceWebGL: !navigator.gpu,
-  });
-  try {
-    await renderer.init();
-  } catch {
-    status.textContent = 'Для 3D-модели нужен WebGPU или WebGL 2. Описания деталей и сценарии доступны в панелях.';
-    container.dataset.ready = 'unavailable';
-    return {
-      setState() {},
-      animate() {},
-      zoom() {},
-      resetView() {},
-      focus() {},
-      dispose() {
-        status.remove();
-      },
-    };
-  }
-  container.dataset.renderer = renderer.coordinateSystem === T.WebGPUCoordinateSystem ? 'webgpu' : 'webgl2';
+  const renderer = await createWebGPURenderer(false);
+  container.dataset.renderer = 'webgpu';
   const world = new T.Scene();
   world.background = new T.Color(0x101a29);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
@@ -624,20 +608,22 @@ export async function createAtlasScene(container: HTMLElement, onSelect: (id: st
     }
     orbit.update();
     if (!invalid) return;
-    renderer.render(world, cam);
+    try {
+      renderer.render(world, cam);
+    } catch {
+      cancelAnimationFrame(frameId);
+      onUnavailable();
+      return;
+    }
     syncLabels();
     invalid = false;
     status.remove();
     container.dataset.ready = 'true';
   }
-  const reportDeviceLost = renderer.onDeviceLost.bind(renderer);
-  renderer.onDeviceLost = (info) => {
+  renderer.onDeviceLost = () => {
     if (disposed) return;
-    reportDeviceLost(info);
     cancelAnimationFrame(frameId);
-    container.dataset.ready = 'lost';
-    status.textContent = '3D-графика остановилась. Перезагрузите страницу, чтобы вернуть модель.';
-    container.append(status);
+    onUnavailable();
   };
   resize();
   pose(undefined, true);

@@ -4,6 +4,11 @@
 !index.html
 !tsconfig.json
 !RESEARCH.md
+!blender/
+!blender/review/
+!blender/review/*.jpg
+!forma/
+!forma/wheel-comparison.jpg
 !public/
 !public/**
 !src/

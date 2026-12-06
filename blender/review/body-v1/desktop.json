@@ -1,0 +1,181 @@
+{
+  "browser": "158.0.8127.108",
+  "graphics": {
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Version 27.2.1 (Build 26B131))",
+    "webgpu": "enabled"
+  },
+  "viewport": [
+    1280,
+    800
+  ],
+  "rows": [
+    {
+      "backend": "webgpu",
+      "mode": "corner",
+      "coldMs": 230.7,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "drawCalls": 21,
+      "triangles": 65018,
+      "requests": 9,
+      "transferBytes": 3105311,
+      "modelBytes": 1666980
+    },
+    {
+      "backend": "webgpu",
+      "mode": "exterior",
+      "coldMs": 343.5,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.7,
+      "drawCalls": 101,
+      "triangles": 358847,
+      "requests": 9,
+      "transferBytes": 9448391,
+      "modelBytes": 8010060
+    },
+    {
+      "backend": "webgpu",
+      "mode": "exhaust",
+      "coldMs": 418.1,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "drawCalls": 7,
+      "triangles": 10105,
+      "requests": 9,
+      "transferBytes": 1697403,
+      "modelBytes": 259072
+    },
+    {
+      "backend": "webgpu",
+      "mode": "cabin",
+      "coldMs": 317.9,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "drawCalls": 21,
+      "triangles": 70920,
+      "requests": 9,
+      "transferBytes": 3931815,
+      "modelBytes": 2493484
+    },
+    {
+      "backend": "webgpu",
+      "mode": "cargo",
+      "coldMs": 212.6,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "drawCalls": 6,
+      "triangles": 5125,
+      "requests": 9,
+      "transferBytes": 1729951,
+      "modelBytes": 291620
+    },
+    {
+      "backend": "webgpu",
+      "mode": "engine",
+      "coldMs": 174.9,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.7,
+      "drawCalls": 10,
+      "triangles": 14985,
+      "requests": 9,
+      "transferBytes": 2091543,
+      "modelBytes": 653212
+    },
+    {
+      "backend": "webgpu",
+      "mode": "underfloor",
+      "coldMs": 378.7,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "drawCalls": 12,
+      "triangles": 14005,
+      "requests": 9,
+      "transferBytes": 1881379,
+      "modelBytes": 443048
+    },
+    {
+      "backend": "webgl2",
+      "mode": "corner",
+      "coldMs": 264,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.7,
+      "drawCalls": 21,
+      "triangles": 65018,
+      "requests": 9,
+      "transferBytes": 3105311,
+      "modelBytes": 1666980
+    },
+    {
+      "backend": "webgl2",
+      "mode": "exterior",
+      "coldMs": 261.7,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "drawCalls": 101,
+      "triangles": 358847,
+      "requests": 9,
+      "transferBytes": 9448391,
+      "modelBytes": 8010060
+    },
+    {
+      "backend": "webgl2",
+      "mode": "exhaust",
+      "coldMs": 319.3,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "drawCalls": 7,
+      "triangles": 10105,
+      "requests": 9,
+      "transferBytes": 1697403,
+      "modelBytes": 259072
+    },
+    {
+      "backend": "webgl2",
+      "mode": "cabin",
+      "coldMs": 439.4,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "drawCalls": 21,
+      "triangles": 70920,
+      "requests": 9,
+      "transferBytes": 3931815,
+      "modelBytes": 2493484
+    },
+    {
+      "backend": "webgl2",
+      "mode": "cargo",
+      "coldMs": 248.2,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.7,
+      "drawCalls": 6,
+      "triangles": 5125,
+      "requests": 9,
+      "transferBytes": 1729951,
+      "modelBytes": 291620
+    },
+    {
+      "backend": "webgl2",
+      "mode": "engine",
+      "coldMs": 247.5,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.7,
+      "drawCalls": 10,
+      "triangles": 14985,
+      "requests": 9,
+      "transferBytes": 2091543,
+      "modelBytes": 653212
+    },
+    {
+      "backend": "webgl2",
+      "mode": "underfloor",
+      "coldMs": 491,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "drawCalls": 12,
+      "triangles": 14005,
+      "requests": 9,
+      "transferBytes": 1881379,
+      "modelBytes": 443048
+    }
+  ]
+}

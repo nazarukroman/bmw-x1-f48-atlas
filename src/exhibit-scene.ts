@@ -1,3 +1,4 @@
+import { createWebGPURenderer } from './webgpu';
 import * as T from 'three/webgpu';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { buildBody } from './geometry/body';
@@ -44,27 +45,26 @@ export async function createExhibitScene(
   onMarker: (x: number, y: number, visible: boolean) => void,
   onDeviceLost: () => void,
 ) {
+  const renderer = await createWebGPURenderer(true);
+  let disposed = false;
+  let deviceLost = false;
+  renderer.onDeviceLost = () => {
+    deviceLost = true;
+    if (!disposed) onDeviceLost();
+  };
   const detailedBody = await loadF48Body().catch((error) => {
     console.warn('Atlas could not load the detailed F48 body', error);
     return null;
   });
-  const renderer = new T.WebGPURenderer({
-    alpha: true,
-    antialias: true,
-    forceWebGL: !navigator.gpu,
-    powerPreference: 'high-performance',
-  });
-  try {
-    await renderer.init();
-  } catch (error) {
+  if (deviceLost) {
     renderer.dispose();
-    throw error;
+    throw new Error('WebGPU device lost while loading the vehicle');
   }
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
   canvas.setAttribute('aria-label', 'Модель BMW X1. Стрелки вращают камеру, плюс и минус меняют масштаб.');
   host.append(canvas);
-  host.dataset.renderer = renderer.coordinateSystem === T.WebGPUCoordinateSystem ? 'webgpu' : 'webgl2';
+  host.dataset.renderer = 'webgpu';
   renderer.setClearAlpha(0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -141,7 +141,6 @@ export async function createExhibitScene(
   let width = 1;
   let height = 1;
   let invalid = true;
-  let disposed = false;
   let onscreen = true;
   let ready = false;
   let frameId = 0;
@@ -619,9 +618,6 @@ export async function createExhibitScene(
     invalid = false;
   }
   host.dataset.camera = 'settled';
-  renderer.onDeviceLost = () => {
-    if (!disposed) onDeviceLost();
-  };
   host.dataset.door = 'closed';
   updateBody();
   showParts();

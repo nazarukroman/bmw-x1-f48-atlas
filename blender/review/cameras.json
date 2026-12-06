@@ -1,0 +1,722 @@
+{
+  "front-quarter": {
+    "file": "01-blizhayshiy-43098042/01-front-three-quarter.webp",
+    "reference_size": [
+      548,
+      308
+    ],
+    "eye": [
+      -5.886848974917445,
+      -4.619929741338568,
+      0.5646443389901243
+    ],
+    "right": [
+      0.6176278131807804,
+      -0.78354929871249,
+      -0.06772282386826378
+    ],
+    "up": [
+      0.017158155609581227,
+      -0.07266478713925467,
+      0.9972088178541565
+    ],
+    "back": [
+      -0.7862833344803922,
+      -0.617065900206106,
+      -0.03143553278097763
+    ],
+    "lens_mm": 45.42669097548313,
+    "shift": [
+      -0.0382220231875008,
+      0.050562985379600606
+    ],
+    "fit": [
+      {
+        "point": "front_hub_L",
+        "observed": [
+          278,
+          235
+        ],
+        "projected": [
+          282.52,
+          230.95
+        ],
+        "error_px": 6.06
+      },
+      {
+        "point": "rear_hub_L",
+        "observed": [
+          431,
+          215
+        ],
+        "projected": [
+          429.15,
+          213.98
+        ],
+        "error_px": 2.12
+      },
+      {
+        "point": "bonnet_badge",
+        "observed": [
+          143,
+          174
+        ],
+        "projected": [
+          143.07,
+          177.32
+        ],
+        "error_px": 3.32
+      },
+      {
+        "point": "mirror_L",
+        "observed": [
+          335,
+          140
+        ],
+        "projected": [
+          330.43,
+          143.6
+        ],
+        "error_px": 5.81
+      },
+      {
+        "point": "tail_outer_L",
+        "observed": [
+          444,
+          155
+        ],
+        "projected": [
+          447.41,
+          166.04
+        ],
+        "error_px": 11.55
+      },
+      {
+        "point": "cowl_L",
+        "observed": [
+          307,
+          153
+        ],
+        "projected": [
+          311.98,
+          154.88
+        ],
+        "error_px": 5.32
+      }
+    ],
+    "checks": [
+      {
+        "point": "front_contact_L",
+        "observed": [
+          278,
+          278
+        ],
+        "projected": [
+          275.06,
+          270.95
+        ],
+        "error_px": 7.64
+      },
+      {
+        "point": "rear_contact_L",
+        "observed": [
+          429,
+          248
+        ],
+        "projected": [
+          422.5,
+          243.62
+        ],
+        "error_px": 7.84
+      },
+      {
+        "point": "roof_L",
+        "observed": [
+          343,
+          101
+        ],
+        "projected": [
+          358.2,
+          104.0
+        ],
+        "error_px": 15.49
+      }
+    ]
+  },
+  "rear-quarter": {
+    "file": "01-blizhayshiy-43098042/02-rear-three-quarter.webp",
+    "reference_size": [
+      548,
+      308
+    ],
+    "eye": [
+      5.124672491971213,
+      4.195897647139294,
+      0.5594007898551101
+    ],
+    "right": [
+      -0.6335034396201182,
+      0.7737398594423296,
+      0.0001479852804581819
+    ],
+    "up": [
+      0.028182266223323656,
+      0.02288323993912562,
+      0.9993408413551434
+    ],
+    "back": [
+      0.7732264557424279,
+      0.6330900309119174,
+      -0.0363023539174893
+    ],
+    "lens_mm": 38.62343486530596,
+    "shift": [
+      -0.058655544841633,
+      0.04995550884357756
+    ],
+    "fit": [
+      {
+        "point": "rear_hub_R",
+        "observed": [
+          289,
+          236
+        ],
+        "projected": [
+          289.61,
+          228.4
+        ],
+        "error_px": 7.62
+      },
+      {
+        "point": "front_hub_R",
+        "observed": [
+          436,
+          214
+        ],
+        "projected": [
+          434.63,
+          220.95
+        ],
+        "error_px": 7.08
+      },
+      {
+        "point": "tail_badge",
+        "observed": [
+          142,
+          149
+        ],
+        "projected": [
+          144.04,
+          157.0
+        ],
+        "error_px": 8.25
+      },
+      {
+        "point": "outlet_R",
+        "observed": [
+          188,
+          241
+        ],
+        "projected": [
+          190.91,
+          238.67
+        ],
+        "error_px": 3.73
+      },
+      {
+        "point": "mirror_R",
+        "observed": [
+          401,
+          147
+        ],
+        "projected": [
+          409.69,
+          154.53
+        ],
+        "error_px": 11.5
+      },
+      {
+        "point": "tail_inner_R",
+        "observed": [
+          180,
+          157
+        ],
+        "projected": [
+          174.83,
+          165.14
+        ],
+        "error_px": 9.65
+      }
+    ],
+    "checks": [
+      {
+        "point": "rear_contact_R",
+        "observed": [
+          286,
+          278
+        ],
+        "projected": [
+          279.69,
+          267.3
+        ],
+        "error_px": 12.42
+      },
+      {
+        "point": "front_contact_R",
+        "observed": [
+          435,
+          249
+        ],
+        "projected": [
+          426.45,
+          248.69
+        ],
+        "error_px": 8.56
+      },
+      {
+        "point": "roof_R",
+        "observed": [
+          312,
+          96
+        ],
+        "projected": [
+          333.0,
+          102.13
+        ],
+        "error_px": 21.88
+      }
+    ]
+  },
+  "front": {
+    "file": "01-blizhayshiy-43098042/03-front.webp",
+    "reference_size": [
+      548,
+      308
+    ],
+    "eye": [
+      -7.888723632584477,
+      -1.620753786795183,
+      1.0070080635860439
+    ],
+    "right": [
+      0.1999020999578519,
+      -0.9787694017246487,
+      -0.04527260407812045
+    ],
+    "up": [
+      0.03425813623744188,
+      -0.03919508260808199,
+      0.9986441436271893
+    ],
+    "back": [
+      -0.9792167944505332,
+      -0.20118201646001785,
+      0.025695636187945424
+    ],
+    "lens_mm": 49.058160182111585,
+    "shift": [
+      -0.05326423123111911,
+      0.04307832010584925
+    ],
+    "fit": [
+      {
+        "point": "bonnet_badge",
+        "observed": [
+          251,
+          174
+        ],
+        "projected": [
+          251.34,
+          177.38
+        ],
+        "error_px": 3.4
+      },
+      {
+        "point": "kidney_L",
+        "observed": [
+          300,
+          193
+        ],
+        "projected": [
+          303.57,
+          189.64
+        ],
+        "error_px": 4.9
+      },
+      {
+        "point": "kidney_R",
+        "observed": [
+          201,
+          191
+        ],
+        "projected": [
+          196.78,
+          193.56
+        ],
+        "error_px": 4.94
+      },
+      {
+        "point": "mirror_L",
+        "observed": [
+          386,
+          142
+        ],
+        "projected": [
+          385.16,
+          145.56
+        ],
+        "error_px": 3.66
+      },
+      {
+        "point": "mirror_R",
+        "observed": [
+          202,
+          146
+        ],
+        "projected": [
+          197.26,
+          154.54
+        ],
+        "error_px": 9.77
+      },
+      {
+        "point": "cowl_L",
+        "observed": [
+          366,
+          154
+        ],
+        "projected": [
+          371.66,
+          156.02
+        ],
+        "error_px": 6.01
+      }
+    ],
+    "checks": [
+      {
+        "point": "front_contact_L",
+        "observed": [
+          351,
+          277
+        ],
+        "projected": [
+          363.3,
+          269.78
+        ],
+        "error_px": 14.27
+      },
+      {
+        "point": "screen_top_R",
+        "observed": [
+          253,
+          108
+        ],
+        "projected": [
+          228.02,
+          116.55
+        ],
+        "error_px": 26.4
+      },
+      {
+        "point": "screen_top_L",
+        "observed": [
+          357,
+          104
+        ],
+        "projected": [
+          365.71,
+          108.56
+        ],
+        "error_px": 9.83
+      }
+    ]
+  },
+  "rear": {
+    "file": "01-blizhayshiy-43098042/04-rear-two-tailpipes.webp",
+    "reference_size": [
+      548,
+      308
+    ],
+    "eye": [
+      12.94229063364407,
+      2.0291347623225566,
+      0.4210443005919212
+    ],
+    "right": [
+      -0.15490629165856032,
+      0.9879290253557265,
+      -0.0005307205266709288
+    ],
+    "up": [
+      0.0284837536882849,
+      0.005003204758674055,
+      0.9995817343859219
+    ],
+    "back": [
+      0.987518463918735,
+      0.15482638277059618,
+      -0.028914954915314536
+    ],
+    "lens_mm": 83.39917582532695,
+    "shift": [
+      -0.028632471360104664,
+      0.05408576654694378
+    ],
+    "fit": [
+      {
+        "point": "tail_badge",
+        "observed": [
+          248,
+          148
+        ],
+        "projected": [
+          250.98,
+          159.76
+        ],
+        "error_px": 12.13
+      },
+      {
+        "point": "outlet_L",
+        "observed": [
+          181,
+          240
+        ],
+        "projected": [
+          176.95,
+          236.2
+        ],
+        "error_px": 5.55
+      },
+      {
+        "point": "outlet_R",
+        "observed": [
+          316,
+          242
+        ],
+        "projected": [
+          325.17,
+          236.41
+        ],
+        "error_px": 10.73
+      },
+      {
+        "point": "mirror_R",
+        "observed": [
+          385,
+          148
+        ],
+        "projected": [
+          387.17,
+          157.41
+        ],
+        "error_px": 9.65
+      },
+      {
+        "point": "tail_inner_R",
+        "observed": [
+          298,
+          157
+        ],
+        "projected": [
+          296.19,
+          169.23
+        ],
+        "error_px": 12.36
+      },
+      {
+        "point": "tail_inner_L",
+        "observed": [
+          203,
+          157
+        ],
+        "projected": [
+          206.91,
+          169.84
+        ],
+        "error_px": 13.42
+      }
+    ],
+    "checks": [
+      {
+        "point": "rear_contact_L",
+        "observed": [
+          185,
+          274
+        ],
+        "projected": [
+          185.74,
+          265.23
+        ],
+        "error_px": 8.8
+      },
+      {
+        "point": "rear_contact_R",
+        "observed": [
+          349,
+          277
+        ],
+        "projected": [
+          351.55,
+          266.07
+        ],
+        "error_px": 11.22
+      },
+      {
+        "point": "roof_R",
+        "observed": [
+          327,
+          92
+        ],
+        "projected": [
+          348.09,
+          104.18
+        ],
+        "error_px": 24.36
+      }
+    ]
+  },
+  "profile": {
+    "file": "03-xDrive20i-2022-serye-drugie-diski/AutoRu-Solnechnogorsk/03.jpg",
+    "reference_size": [
+      547,
+      410
+    ],
+    "eye": [
+      -0.13578812813073057,
+      -4.335539747227979,
+      0.650361634091667
+    ],
+    "right": [
+      0.9994617196337019,
+      -0.03160638243126055,
+      0.008792472715471497
+    ],
+    "up": [
+      -0.00987262998246113,
+      -0.03418329436075899,
+      0.999366816321152
+    ],
+    "back": [
+      -0.03128581410276574,
+      -0.9989156816149471,
+      -0.0344769322833772
+    ],
+    "lens_mm": 20.880000000000006,
+    "shift": [
+      0.013239398712157442,
+      0.04470176385267647
+    ],
+    "fit": [
+      {
+        "point": "front_hub_L",
+        "observed": [
+          139,
+          275
+        ],
+        "projected": [
+          141.74,
+          268.37
+        ],
+        "error_px": 7.17
+      },
+      {
+        "point": "rear_hub_L",
+        "observed": [
+          388,
+          280
+        ],
+        "projected": [
+          388.55,
+          269.85
+        ],
+        "error_px": 10.17
+      },
+      {
+        "point": "mirror_L",
+        "observed": [
+          226,
+          198
+        ],
+        "projected": [
+          208.37,
+          198.07
+        ],
+        "error_px": 17.63
+      },
+      {
+        "point": "tail_outer_L",
+        "observed": [
+          446,
+          212
+        ],
+        "projected": [
+          440.69,
+          219.89
+        ],
+        "error_px": 9.52
+      },
+      {
+        "point": "cowl_L",
+        "observed": [
+          196,
+          198
+        ],
+        "projected": [
+          197.45,
+          207.96
+        ],
+        "error_px": 10.07
+      },
+      {
+        "point": "B_lower_L",
+        "observed": [
+          278,
+          200
+        ],
+        "projected": [
+          295.12,
+          205.27
+        ],
+        "error_px": 17.92
+      }
+    ],
+    "checks": [
+      {
+        "point": "front_contact_L",
+        "observed": [
+          139,
+          301
+        ],
+        "projected": [
+          144.73,
+          298.41
+        ],
+        "error_px": 6.28
+      },
+      {
+        "point": "rear_contact_L",
+        "observed": [
+          389,
+          307
+        ],
+        "projected": [
+          384.5,
+          299.12
+        ],
+        "error_px": 9.07
+      },
+      {
+        "point": "roof_L",
+        "observed": [
+          279,
+          159
+        ],
+        "projected": [
+          299.17,
+          161.61
+        ],
+        "error_px": 20.33
+      }
+    ]
+  }
+}

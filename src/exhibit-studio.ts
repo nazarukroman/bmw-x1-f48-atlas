@@ -36,7 +36,7 @@ function softboxMap() {
   return texture;
 }
 
-export function studioReflections(renderer: T.WebGPURenderer) {
+export function studioReflections(renderer: T.Renderer) {
   const room = new T.Scene();
   room.background = new T.Color(0.085, 0.083, 0.084);
   const diffuse = new T.Mesh(

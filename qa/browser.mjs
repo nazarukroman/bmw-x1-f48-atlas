@@ -9,11 +9,11 @@ const directory = join(dirname(fileURLToPath(import.meta.url)), 'screenshots');
 await mkdir(directory, { recursive: true });
 const address = process.env.ATLAS_URL || 'http://127.0.0.1:4178';
 const legacyAddress = new URL('#mode=assembly', address).href;
-const expectedRenderer = process.env.ATLAS_RENDERER || 'webgpu';
+const expectedRenderer = 'webgpu';
 const browser = await chromium.launch({
   channel: process.env.ATLAS_BROWSER || 'chrome',
   headless: true,
-  args: ['--enable-unsafe-webgpu', '--enable-webgl', '--enable-unsafe-swiftshader'],
+  args: ['--enable-unsafe-webgpu'],
 });
 const errors = [];
 const externalRequests = [];
@@ -166,15 +166,6 @@ try {
   await press('reset-view');
   assert.deepEqual(errors, []);
   assert.deepEqual(externalRequests, []);
-  const fallback = await browser.newPage({ reducedMotion: 'reduce' });
-  await fallback.addInitScript(() => {
-    Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined });
-  });
-  await fallback.goto(legacyAddress);
-  await fallback.locator('#scene[data-renderer=webgl2][data-ready=true]').waitFor();
-  await fallback.locator('[data-mode=vehicle]').click();
-  assert.match(await fallback.locator('#inspector').innerText(), /двигател/i);
-  await fallback.close();
   const textOnly = await browser.newPage({ reducedMotion: 'reduce' });
   await textOnly.addInitScript(() => {
     Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined });
@@ -189,7 +180,7 @@ try {
   assert.match(await textOnly.locator('#inspector').innerText(), /двигател/i);
   await textOnly.close();
   await testExhibit(browser, address, directory, expectedRenderer);
-  console.log(`Проверены три раздела атласа (${expectedRenderer}), резервный WebGL 2 и режим без 3D.`);
+  console.log(`Проверены три раздела атласа (${expectedRenderer}), постер и режим без 3D.`);
 } finally {
   await browser.close();
 }

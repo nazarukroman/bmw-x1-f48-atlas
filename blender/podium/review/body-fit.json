@@ -1,0 +1,408 @@
+{
+  "reference": "BMW X1 xDrive20i F48 LCI, BMW technical data July 2019, page 5",
+  "source": "https://newsroom.bmwgroup.com/global/download/d7bde13a-f0e6-46c3-828e-8f5a3deea193/20260722124109371-410.pdf#page=5",
+  "nativeImageSize": {
+    "front": [
+      640,
+      360
+    ],
+    "front-quarter": [
+      640,
+      360
+    ],
+    "profile": [
+      840,
+      630
+    ]
+  },
+  "photos": {
+    "front": "Encar 43098042 frame 03",
+    "front-quarter": "Encar 43098042 frame 01",
+    "profile": "Auto.ru Solnechnogorsk, another xDrive20i 2022, frame 03"
+  },
+  "referenceMm": {
+    "length": 4447,
+    "widthWithoutMirrors": 1821,
+    "height": 1598,
+    "wheelbase": 2670,
+    "frontTrack": 1561,
+    "rearTrack": 1562
+  },
+  "before": {
+    "dimensionsMm": {
+      "length": 4461.45,
+      "widthWithoutMirrors": 1821.33,
+      "widthOverMirrors": 2069.95,
+      "height": 1608.39,
+      "wheelbase": 2670.0,
+      "frontTrack": 1561.0,
+      "rearTrack": 1561.0,
+      "frontOverhang": 857.0,
+      "rearOverhang": 934.45
+    },
+    "landmarks": {
+      "bladeInner": {
+        "world": [
+          -2.108,
+          -0.503,
+          0.464
+        ],
+        "front": {
+          "observed": [
+            355,
+            269
+          ],
+          "projected": [
+            365.35,
+            265.23
+          ],
+          "errorPx": 11.01
+        },
+        "front-quarter": {
+          "observed": [
+            202,
+            269
+          ],
+          "projected": [
+            217.66,
+            263.63
+          ],
+          "errorPx": 16.55
+        }
+      },
+      "bladeOuterTop": {
+        "world": [
+          -1.941,
+          -0.802,
+          0.515
+        ],
+        "front": {
+          "observed": [
+            417,
+            251
+          ],
+          "projected": [
+            412.96,
+            255.83
+          ],
+          "errorPx": 6.29
+        },
+        "front-quarter": {
+          "observed": [
+            261,
+            252
+          ],
+          "projected": [
+            266.01,
+            255.54
+          ],
+          "errorPx": 6.14
+        }
+      },
+      "bladeOuterBottom": {
+        "world": [
+          -1.941,
+          -0.802,
+          0.501
+        ],
+        "front": {
+          "observed": [
+            418,
+            266
+          ],
+          "projected": [
+            412.98,
+            257.87
+          ],
+          "errorPx": 9.55
+        },
+        "front-quarter": {
+          "observed": [
+            262,
+            267
+          ],
+          "projected": [
+            266.06,
+            257.59
+          ],
+          "errorPx": 10.25
+        }
+      },
+      "apertureUpperOuter": {
+        "world": [
+          -1.96055,
+          -0.82376,
+          0.59993
+        ],
+        "front": {
+          "observed": [
+            418,
+            244
+          ],
+          "projected": [
+            415.6,
+            243.58
+          ],
+          "errorPx": 2.43
+        },
+        "front-quarter": {
+          "observed": [
+            261,
+            245
+          ],
+          "projected": [
+            266.16,
+            243.31
+          ],
+          "errorPx": 5.43
+        }
+      },
+      "apertureLowerOuter": {
+        "world": [
+          -1.90514,
+          -0.8303,
+          0.30756
+        ],
+        "front": {
+          "observed": [
+            414,
+            286
+          ],
+          "projected": [
+            418.11,
+            285.62
+          ],
+          "errorPx": 4.13
+        },
+        "front-quarter": {
+          "observed": [
+            257,
+            288
+          ],
+          "projected": [
+            273.31,
+            285.52
+          ],
+          "errorPx": 16.5
+        }
+      }
+    },
+    "cornerVertices": {
+      "Front fender L": "6457f20c3f5ad5b56be4b71027c9376fdf8354acad831e8dbae41b90a0ce3856",
+      "Front arch L": "50807c350d67d737440e2e17b9bbb08abd2f8292dd922b45c0d89e6cb61bf052",
+      "Headlamp L": "d959115400bdad360c9e3a1de3d19ef1de836d3967ce63b0cad6eadf6dbd8daf",
+      "AlloyFrontLeft": "262f33795cf6745d33dce5821e95f1e1b38572bd5673b90c122061650c85f4ff",
+      "TyreFrontLeft": "aa4b51e8486aef5a88f3ad7b0819420a108ad24d3ea59f6ee8c0230ab721c3a0",
+      "BrakeFrontLeft": "986d1aa4d324ef08a6b81a2564af0c04f2deaef74694aa6b954bb229f9c4a38d"
+    }
+  },
+  "after": {
+    "dimensionsMm": {
+      "length": 4447.0,
+      "widthWithoutMirrors": 1821.33,
+      "widthOverMirrors": 2069.95,
+      "height": 1598.0,
+      "wheelbase": 2670.0,
+      "frontTrack": 1561.0,
+      "rearTrack": 1562.0,
+      "frontOverhang": 849.0,
+      "rearOverhang": 928.0
+    },
+    "landmarks": {
+      "bladeInner": {
+        "world": [
+          -2.17444,
+          -0.463,
+          0.441
+        ],
+        "front": {
+          "observed": [
+            355,
+            269
+          ],
+          "projected": [
+            357.59,
+            269.54
+          ],
+          "errorPx": 2.64
+        },
+        "front-quarter": {
+          "observed": [
+            202,
+            269
+          ],
+          "projected": [
+            206.69,
+            267.49
+          ],
+          "errorPx": 4.93
+        }
+      },
+      "bladeOuterTop": {
+        "world": [
+          -1.99182,
+          -0.82104,
+          0.547
+        ],
+        "front": {
+          "observed": [
+            417,
+            251
+          ],
+          "projected": [
+            414.65,
+            251.71
+          ],
+          "errorPx": 2.45
+        },
+        "front-quarter": {
+          "observed": [
+            261,
+            252
+          ],
+          "projected": [
+            262.95,
+            251.32
+          ],
+          "errorPx": 2.06
+        }
+      },
+      "bladeOuterBottom": {
+        "world": [
+          -1.99382,
+          -0.82104,
+          0.452
+        ],
+        "front": {
+          "observed": [
+            418,
+            266
+          ],
+          "projected": [
+            414.76,
+            265.76
+          ],
+          "errorPx": 3.25
+        },
+        "front-quarter": {
+          "observed": [
+            262,
+            267
+          ],
+          "projected": [
+            263.08,
+            265.31
+          ],
+          "errorPx": 2.0
+        }
+      },
+      "apertureUpperOuter": {
+        "world": [
+          -1.99738,
+          -0.81965,
+          0.60183
+        ],
+        "front": {
+          "observed": [
+            418,
+            244
+          ],
+          "projected": [
+            414.25,
+            243.66
+          ],
+          "errorPx": 3.77
+        },
+        "front-quarter": {
+          "observed": [
+            261,
+            245
+          ],
+          "projected": [
+            262.05,
+            243.29
+          ],
+          "errorPx": 2.01
+        }
+      },
+      "apertureLowerOuter": {
+        "world": [
+          -1.96977,
+          -0.81381,
+          0.30828
+        ],
+        "front": {
+          "observed": [
+            414,
+            286
+          ],
+          "projected": [
+            414.42,
+            286.55
+          ],
+          "errorPx": 0.69
+        },
+        "front-quarter": {
+          "observed": [
+            257,
+            288
+          ],
+          "projected": [
+            265.17,
+            286.11
+          ],
+          "errorPx": 8.39
+        }
+      }
+    },
+    "cornerVertices": {
+      "Front fender L": "6457f20c3f5ad5b56be4b71027c9376fdf8354acad831e8dbae41b90a0ce3856",
+      "Front arch L": "50807c350d67d737440e2e17b9bbb08abd2f8292dd922b45c0d89e6cb61bf052",
+      "Headlamp L": "d959115400bdad360c9e3a1de3d19ef1de836d3967ce63b0cad6eadf6dbd8daf",
+      "AlloyFrontLeft": "262f33795cf6745d33dce5821e95f1e1b38572bd5673b90c122061650c85f4ff",
+      "TyreFrontLeft": "aa4b51e8486aef5a88f3ad7b0819420a108ad24d3ea59f6ee8c0230ab721c3a0",
+      "BrakeFrontLeft": "986d1aa4d324ef08a6b81a2564af0c04f2deaef74694aa6b954bb229f9c4a38d"
+    }
+  },
+  "decodedExteriorMm": {
+    "length": 4446.998,
+    "widthWithoutMirrors": 1821.315,
+    "height": 1597.92,
+    "wheelbase": 2670.0,
+    "frontTrack": 1561.0,
+    "rearTrack": 1562.0
+  },
+  "packedExteriorSha256": "75f4d487ad4118c73982b7e8de2c7e8043404eec944b05866945663b42635022",
+  "meanEuclideanResidualPx": {
+    "before": {
+      "front": 6.68,
+      "front-quarter": 10.97
+    },
+    "after": {
+      "front": 2.56,
+      "front-quarter": 3.88
+    }
+  },
+  "silhouetteIoU": {
+    "front": {
+      "before": 0.9319,
+      "after": 0.9266
+    },
+    "front-quarter": {
+      "before": 0.9513,
+      "after": 0.9456
+    },
+    "rear": {
+      "before": 0.9375,
+      "after": 0.9339
+    },
+    "rear-quarter": {
+      "before": 0.9575,
+      "after": 0.9523
+    },
+    "profile": {
+      "before": 0.9257,
+      "after": 0.9233
+    }
+  }
+}

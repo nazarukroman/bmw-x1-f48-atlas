@@ -1,0 +1,233 @@
+{
+  "browser": "158.0.8127.108",
+  "gpu": [
+    {
+      "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Version 27.2.1 (Build 26B131))",
+      "vendorString": "Google Inc. (Apple)"
+    }
+  ],
+  "observations": [
+    {
+      "route": "corner",
+      "scenario": "missing",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "podium",
+      "scenario": "missing",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "drivetrain",
+      "scenario": "missing",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "rear",
+      "scenario": "missing",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "corner",
+      "scenario": "adapter-null",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "podium",
+      "scenario": "adapter-null",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "drivetrain",
+      "scenario": "adapter-null",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "rear",
+      "scenario": "adapter-null",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "corner",
+      "scenario": "device-rejected",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "podium",
+      "scenario": "device-rejected",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "drivetrain",
+      "scenario": "device-rejected",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "rear",
+      "scenario": "device-rejected",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "corner",
+      "scenario": "context-null",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "podium",
+      "scenario": "context-null",
+      "contexts": [
+        "2d",
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "drivetrain",
+      "scenario": "context-null",
+      "contexts": [
+        "2d",
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "rear",
+      "scenario": "context-null",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "corner",
+      "scenario": "lost-at-init",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "podium",
+      "scenario": "lost-at-init",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "drivetrain",
+      "scenario": "lost-at-init",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "rear",
+      "scenario": "lost-at-init",
+      "contexts": [],
+      "webglRequests": 0
+    },
+    {
+      "route": "corner",
+      "scenario": "lost",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "podium",
+      "scenario": "lost",
+      "contexts": [
+        "2d",
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "drivetrain",
+      "scenario": "lost",
+      "contexts": [
+        "2d",
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "rear",
+      "scenario": "lost",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "inspection",
+      "scenario": "available",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "podium",
+      "scenario": "available",
+      "contexts": [
+        "2d",
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "mobile-emulation",
+      "scenario": "available",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    },
+    {
+      "route": "rear-mobile-emulation",
+      "scenario": "available",
+      "contexts": [
+        "webgpu"
+      ],
+      "webglRequests": 0
+    }
+  ],
+  "orbit": [
+    "2a36f598edbd2eb0f95580703f82a743328af08b236828fd8a62976705d91e5e",
+    "c6f48b3201b4062ff4b7f3510e30890acdb3757d4462c2e30e61b1f6886896e2",
+    "81243718142ebc1eb849d10f9f9a829d99f6b144c5990791166034824b78475a",
+    "2800c8aea5e7d900d3ae9bee53230d87f228310a52b14cfa1bd6d37227f97816",
+    "479279d6785797689fae9781f6bf2d58ea61ca31a6a39bede3a365933965fcee",
+    "d03bba2f691179c3aa48524ca867c787ea5ffd94729b75e80d7f9c339e163a93"
+  ],
+  "bodyFrames": [
+    "429d34916616c3f244f1bac8922f12ebe3f3d8da9833b11cc41dc115107cd861",
+    "d052f3f6d447c425b092e50ea29f2da4c121c4b721bae1f013c7fede64beaf95",
+    "bed5e89b353264154bb47028b23cdabad882eb0b1af0de3e952816a51fdb5c87"
+  ],
+  "bumperFrames": [
+    "9ce53755d076f080448a8925774068cb963c2ef07308e1072459b256dd3141a3",
+    "66318cf8511f34cb6f827c15b17aabeedad0b52c6cb23205c309d31fee94e574",
+    "04ec3e93b420289bdd0c0206b51ef81e10c5b06866fff9f76ccce1ab63d4a6eb"
+  ],
+  "sweeps": [
+    "3651606e48ccb0ae68825bff7a77e2f1333e24f279ee06e7d4101ca73a232a83",
+    "efcb88c5429c5aad8334c62a3f1d6ed02f6a3fc8deecfc10ecfd96588a2c907b",
+    "549a07c0b3d88b8e3f40beaf83beae0c0687bce461f0b98fafa28c900e094f81",
+    "11fb762430400967d2e8464209cd38582a9fb25ffe688edc8f0ff20b382060da",
+    "c5c4c5b07644264de380619e7ad3a3c6735d8e706da2979b9720723f719c7843"
+  ]
+}

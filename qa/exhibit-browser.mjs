@@ -219,23 +219,6 @@ async function geometryRoutes(browser, address, directory, expectedRenderer, set
 
 export async function testExhibit(browser, address, directory, expectedRenderer) {
   for (const setup of cases) await geometryRoutes(browser, address, directory, expectedRenderer, setup);
-  const fallback = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
-  try {
-    await fallback.addInitScript(() => {
-      Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined });
-    });
-    await fallback.goto(address);
-    await fallback.locator('#exhibit-scene[data-renderer=webgl2][data-ready=true]').waitFor();
-    await fallback.getByRole('button', { name: 'В салон', exact: true }).click();
-    await fallback.locator('#exhibit-scene[data-door=open][data-camera=settled]').waitFor();
-    await fallback.getByRole('button', { name: 'Из салона', exact: true }).click();
-    await fallback.locator('#rear-marker').click();
-    await fallback.getByRole('button', { name: 'Открыть муфту', exact: true }).click();
-    await fallback.getByRole('button', { name: 'Пакет дисков', exact: true }).click();
-    assert.match(await fallback.locator('main h1').textContent(), /Пакет/);
-  } finally {
-    await fallback.close();
-  }
   const text = await browser.newPage();
   try {
     await text.addInitScript(() => {
@@ -247,7 +230,9 @@ export async function testExhibit(browser, address, directory, expectedRenderer)
     });
     await text.goto(address);
     await text.locator('#exhibit-scene[data-ready=unavailable]').waitFor();
+    assert.ok(await text.locator('.exhibit-poster').isVisible());
     await text.getByRole('button', { name: 'Повторить загрузку' }).click();
+    await text.locator('#exhibit-scene[data-ready=unavailable]').waitFor();
     await text.getByRole('button', { name: 'Читать без 3D' }).click();
     assert.equal(await text.locator('dialog ol li').count(), 3);
     await text.getByRole('button', { name: 'Закрыть' }).click();
@@ -258,5 +243,5 @@ export async function testExhibit(browser, address, directory, expectedRenderer)
   } finally {
     await text.close();
   }
-  console.log('Подиум: подтверждены мышь, клавиатура, эмуляция касаний, WebGPU, резервный WebGL 2 и режим без 3D.');
+  console.log('Подиум: подтверждены мышь, клавиатура, эмуляция касаний, WebGPU, статичный постер и режим без 3D.');
 }

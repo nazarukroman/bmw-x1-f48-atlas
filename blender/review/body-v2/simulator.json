@@ -1,0 +1,70 @@
+{
+  "device": "iPhone 17 Simulator",
+  "browser": "26.5",
+  "requested": "webgpu",
+  "exterior": {
+    "calls": 142,
+    "p95Ms": 20,
+    "mode": "exterior",
+    "dpr": 3,
+    "triangles": 727075,
+    "medianMs": 18,
+    "backend": "webgl2",
+    "viewport": [
+      402,
+      714
+    ],
+    "observedFirstFrameMs": 1936,
+    "resources": [
+      {
+        "transferBytes": 270185,
+        "encodedBytes": 269885,
+        "file": "chunk-3nxef62k.css"
+      },
+      {
+        "transferBytes": 2239,
+        "encodedBytes": 1939,
+        "file": "chunk-jn1m11pg.js"
+      },
+      {
+        "transferBytes": 1075491,
+        "encodedBytes": 1075191,
+        "file": "chunk-331e56pg.js"
+      },
+      {
+        "transferBytes": 49403,
+        "encodedBytes": 49103,
+        "file": "chunk-61rpy3da.js"
+      },
+      {
+        "transferBytes": 28882,
+        "encodedBytes": 28582,
+        "file": "chunk-v2cjdxw7.js"
+      },
+      {
+        "transferBytes": 10310,
+        "encodedBytes": 10010,
+        "file": "chunk-1krb3dr4.js"
+      },
+      {
+        "transferBytes": 18599756,
+        "encodedBytes": 18599456,
+        "file": "exterior-gwvck7v4.glb"
+      }
+    ]
+  },
+  "corner": {
+    "calls": 27,
+    "p95Ms": 17,
+    "mode": "corner",
+    "dpr": 3,
+    "triangles": 145798,
+    "medianMs": 17,
+    "backend": "webgl2",
+    "viewport": [
+      402,
+      714
+    ]
+  },
+  "flapRadians": -1.4311699866353502
+}

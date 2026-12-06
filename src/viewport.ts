@@ -1,3 +1,4 @@
+import exteriorPoster from '../public/inspection/exterior.jpg' with { type: 'file' };
 import { LitElement, html, nothing, type PropertyValues } from 'lit';
 import { catalog } from './catalog';
 import { controls } from './controls';
@@ -91,10 +92,19 @@ export class AtlasViewport extends LitElement {
     delete surface.dataset.ready;
     delete surface.dataset.renderer;
     try {
-      const scene = await createAtlasScene(surface, (id) => {
-        this.dispatchEvent(new CustomEvent('atlas-part', { detail: id, bubbles: true, composed: true }));
-      });
-      if (!this.isConnected) {
+      const scene = await createAtlasScene(
+        surface,
+        (id) => {
+          this.dispatchEvent(new CustomEvent('atlas-part', { detail: id, bubbles: true, composed: true }));
+        },
+        () => {
+          this.release();
+          surface.replaceChildren();
+          surface.dataset.ready = 'unavailable';
+          this.initializationFailed = true;
+        },
+      );
+      if (!this.isConnected || this.initializationFailed) {
         scene.dispose();
         return;
       }
@@ -158,7 +168,14 @@ export class AtlasViewport extends LitElement {
     if (!state) return nothing;
     return html` <div class="viewport" id="viewport">
         <div class="scene-surface" id="scene"></div>
-        ${this.initializationFailed ? html`<p class="graphics-status" role="status">Модель недоступна. Описания деталей и сценарии доступны в панелях.</p>` : nothing}
+        ${
+          this.initializationFailed
+            ? html`<img class="atlas-poster" src=${exteriorPoster} alt="BMW X1 F48 xDrive20i" />
+                <p class="graphics-status" role="status">
+                  WebGPU недоступен. Описания деталей и сценарии доступны в панелях.
+                </p>`
+            : nothing
+        }
         <div class="view-head">
           <span class="view-indicator"><i></i><span id="view-caption">${caption(state)}</span></span
           ><span class="model-ref" id="model-ref"

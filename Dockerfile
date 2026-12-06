@@ -7,6 +7,8 @@ RUN bun --bun add --global --trust "$(bun -p 'require("./package.json").packageM
 
 COPY index.html tsconfig.json RESEARCH.md ./
 COPY public/ ./public/
+COPY blender/review/*.jpg ./blender/review/
+COPY forma/wheel-comparison.jpg ./forma/
 COPY src/ ./src/
 COPY scripts/ ./scripts/
 COPY qa/model.test.ts ./qa/model.test.ts

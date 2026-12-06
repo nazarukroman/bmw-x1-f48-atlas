@@ -1,3 +1,4 @@
+import exteriorPoster from '../public/inspection/exterior.jpg' with { type: 'file' };
 import './exhibit.css';
 import { LitElement, html, nothing, type PropertyValues } from 'lit';
 import { live } from 'lit/directives/live.js';
@@ -144,7 +145,9 @@ class AtlasExhibit extends LitElement {
           marker.hidden = !visible;
           if (this.graphics === 'loading' && host.dataset.ready === 'true') this.graphics = 'ready';
         },
-        () => this.failGraphics(),
+        () => {
+          if (revision === this.buildRevision && this.isConnected) this.failGraphics();
+        },
       );
       if (!this.isConnected || revision !== this.buildRevision) {
         scene.dispose();
@@ -161,6 +164,8 @@ class AtlasExhibit extends LitElement {
   }
 
   private failGraphics() {
+    this.buildRevision++;
+    this.navigationRevision++;
     this.stopDemo();
     this.scene?.dispose();
     this.scene = undefined;
@@ -660,13 +665,17 @@ class AtlasExhibit extends LitElement {
     const dialogTitles = { search: 'Поиск деталей', layers: 'Слои', systems: 'Системы', text: 'Как работает муфта' };
     return html`<main class="exhibit ${s.dark ? 'exhibit-dark' : 'exhibit-light'}" data-level=${s.level}>
       <div id="exhibit-scene" class="exhibit-scene"></div>
+      ${textOnly ? html`<img class="exhibit-poster" src=${exteriorPoster} alt="BMW X1 F48 xDrive20i, вид спереди в три четверти" />` : nothing}
       <button id="rear-marker" class="exhibit-marker" hidden @click=${this.rear}>
         <span class="marker-point"></span><span class="marker-label">Задний привод ${icon('right')}</span>
       </button>
       <header class="exhibit-top">
         ${
           podium
-            ? html`<div class="exhibit-brand">${icon('disc')}<span>Атлас автомобиля</span></div>`
+            ? html`<div class="exhibit-brand">
+                ${icon('disc')}<span>Атлас автомобиля</span
+                ><a class="study-entry" href="?study=corner">Переднее крыло</a>
+              </div>`
             : html`<button class="exhibit-back" @click=${this.back}>${icon('right')}${back}</button>`
         }
         <div class="exhibit-search-tools">
@@ -718,7 +727,7 @@ class AtlasExhibit extends LitElement {
       ${
         textOnly
           ? html`<div class="exhibit-graphics exhibit-error" role="status">
-              <p>3D-модель недоступна. Для сцены нужен WebGPU или WebGL 2.</p>
+              <p>WebGPU недоступен. Показан статичный вид автомобиля.</p>
               <button @click=${this.mountScene}>Повторить загрузку</button>
               <button
                 @click=${() => {

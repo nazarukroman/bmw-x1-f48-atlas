@@ -1,0 +1,67 @@
+{
+  "front-quarter": {
+    "reference_size": [
+      548,
+      308
+    ],
+    "silhouette_iou": 0.8873,
+    "mean_fit_px": 5.7,
+    "extra_landmarks_px": {
+      "front_contact_L": 7.64,
+      "rear_contact_L": 7.84,
+      "roof_L": 15.49
+    }
+  },
+  "rear-quarter": {
+    "reference_size": [
+      548,
+      308
+    ],
+    "silhouette_iou": 0.9059,
+    "mean_fit_px": 7.97,
+    "extra_landmarks_px": {
+      "rear_contact_R": 12.42,
+      "front_contact_R": 8.56,
+      "roof_R": 21.88
+    }
+  },
+  "front": {
+    "reference_size": [
+      548,
+      308
+    ],
+    "silhouette_iou": 0.8998,
+    "mean_fit_px": 5.45,
+    "extra_landmarks_px": {
+      "front_contact_L": 14.27,
+      "screen_top_R": 26.4,
+      "screen_top_L": 9.83
+    }
+  },
+  "rear": {
+    "reference_size": [
+      548,
+      308
+    ],
+    "silhouette_iou": 0.9002,
+    "mean_fit_px": 10.64,
+    "extra_landmarks_px": {
+      "rear_contact_L": 8.8,
+      "rear_contact_R": 11.22,
+      "roof_R": 24.36
+    }
+  },
+  "profile": {
+    "reference_size": [
+      547,
+      410
+    ],
+    "silhouette_iou": 0.9146,
+    "mean_fit_px": 12.08,
+    "extra_landmarks_px": {
+      "front_contact_L": 6.28,
+      "rear_contact_L": 9.07,
+      "roof_L": 20.33
+    }
+  }
+}

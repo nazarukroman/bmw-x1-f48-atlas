@@ -1,0 +1,97 @@
+{
+  "browser": "158.0.8127.108",
+  "graphics": {
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Version 27.2.1 (Build 26B131))",
+    "webgpu": "enabled"
+  },
+  "viewport": [
+    1280,
+    800
+  ],
+  "rows": [
+    {
+      "backend": "webgpu",
+      "mode": "corner",
+      "coldMs": 127.2,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.7,
+      "drawCalls": 25,
+      "triangles": 107415,
+      "requests": 11,
+      "transferBytes": 2234828,
+      "modelBytes": 766524
+    },
+    {
+      "backend": "webgpu",
+      "mode": "exterior",
+      "coldMs": 196.2,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "drawCalls": 175,
+      "triangles": 490216,
+      "requests": 9,
+      "transferBytes": 5284112,
+      "modelBytes": 3906340
+    },
+    {
+      "backend": "webgpu",
+      "mode": "exhaust",
+      "coldMs": 94.9,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "drawCalls": 7,
+      "triangles": 10105,
+      "requests": 9,
+      "transferBytes": 1636872,
+      "modelBytes": 259100
+    },
+    {
+      "backend": "webgpu",
+      "mode": "cabin",
+      "coldMs": 122.4,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.7,
+      "drawCalls": 16,
+      "triangles": 36986,
+      "requests": 9,
+      "transferBytes": 3392052,
+      "modelBytes": 2014280
+    },
+    {
+      "backend": "webgpu",
+      "mode": "cargo",
+      "coldMs": 102.8,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.7,
+      "drawCalls": 6,
+      "triangles": 5125,
+      "requests": 9,
+      "transferBytes": 1669332,
+      "modelBytes": 291560
+    },
+    {
+      "backend": "webgpu",
+      "mode": "engine",
+      "coldMs": 100.1,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "drawCalls": 10,
+      "triangles": 14985,
+      "requests": 9,
+      "transferBytes": 2031000,
+      "modelBytes": 653228
+    },
+    {
+      "backend": "webgpu",
+      "mode": "underfloor",
+      "coldMs": 103.6,
+      "medianFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "drawCalls": 12,
+      "triangles": 14005,
+      "requests": 9,
+      "transferBytes": 1820836,
+      "modelBytes": 443064
+    }
+  ]
+}
