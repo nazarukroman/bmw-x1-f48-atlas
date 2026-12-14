@@ -1,0 +1,95 @@
+{
+  "master": {
+    "previous": 159,
+    "current": 159,
+    "missing": [],
+    "added": [],
+    "modified": {}
+  },
+  "cameras": [
+    "Corner | photo 01",
+    "Front bumper inspection camera",
+    "Inspection camera",
+    "Photo | front",
+    "Photo | front-quarter",
+    "Photo | profile",
+    "Photo | rear",
+    "Photo | rear-quarter",
+    "Rear bumper inspection camera"
+  ],
+  "scenes": {
+    "BMW X1 | exterior and cabin": {
+      "previous": 155,
+      "current": 155,
+      "removed": [],
+      "camera": "Inspection camera",
+      "cameraChanged": false
+    },
+    "Front bumper | xDrive20i": {
+      "previous": 156,
+      "current": 156,
+      "removed": [],
+      "camera": "Front bumper inspection camera",
+      "cameraChanged": false
+    },
+    "Front corner | photo and reflections": {
+      "previous": 13,
+      "current": 13,
+      "removed": [],
+      "camera": "Corner | photo 01",
+      "cameraChanged": false
+    },
+    "Rear bumper | xDrive20i": {
+      "previous": 156,
+      "current": 156,
+      "removed": [],
+      "camera": "Rear bumper inspection camera",
+      "cameraChanged": false
+    },
+    "Side profile | xDrive20i 2022": {
+      "previous": 155,
+      "current": 155,
+      "removed": [],
+      "camera": "Photo | profile",
+      "cameraChanged": false
+    }
+  },
+  "exterior": {
+    "before": {
+      "bytes": 8229116,
+      "sha256": "c0dda7ec0218f679e0cca7379c220ba5e2a53a11fe11638999f818f1f6755f17",
+      "nodes": 146
+    },
+    "after": {
+      "bytes": 8373784,
+      "sha256": "5e6d119d87a13445d36e2d7b81f5c559ef750842873f6320e4f06f56c23e2699",
+      "nodes": 146
+    },
+    "namedNodes": {
+      "previous": 144,
+      "current": 144,
+      "missing": [],
+      "added": [],
+      "modified": {}
+    }
+  },
+  "corner": {
+    "before": {
+      "bytes": 1131048,
+      "sha256": "a73e799d9abeb0b05753897461b1a13392689f8a9981070ea1c365b80097eef1",
+      "nodes": 6
+    },
+    "after": {
+      "bytes": 1204176,
+      "sha256": "c87d1227428671d86bbaaeaf9e6a20bc29e24b45e6aeaad6eff784f3fc5a1649",
+      "nodes": 6
+    },
+    "namedNodes": {
+      "previous": 6,
+      "current": 6,
+      "missing": [],
+      "added": [],
+      "modified": {}
+    }
+  }
+}

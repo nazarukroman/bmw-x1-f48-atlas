@@ -1,0 +1,26 @@
+{
+  "Front": {
+    "hubMm": [
+      -1355.0,
+      -780.5,
+      340.0
+    ],
+    "archMm": 766.32,
+    "tyreTopMm": 680.0,
+    "lipRadiusMm": 256.0,
+    "gapMm": 86.32
+  },
+  "Rear": {
+    "hubMm": [
+      1315.0,
+      -781.0,
+      340.0
+    ],
+    "archMm": 760.07,
+    "tyreTopMm": 680.0,
+    "lipRadiusMm": 256.0,
+    "gapMm": 80.07
+  },
+  "wheelbaseMm": 2670.0,
+  "sillTopMm": 297.25
+}

@@ -1,0 +1,28 @@
+{
+  "objectsAndTransforms": {
+    "before": 203,
+    "after": 203,
+    "changed": []
+  },
+  "meshGeometryAndMaterialSlots": {
+    "before": 175,
+    "after": 175,
+    "changed": [
+      "Cabin trim",
+      "Rear wheelhouse closing flange",
+      "Rear wheelhouse closing flange.001",
+      "Wheel liner L",
+      "Wheel liner R"
+    ]
+  },
+  "cameras": {
+    "before": 9,
+    "after": 9,
+    "changed": []
+  },
+  "sceneCameras": {
+    "before": 5,
+    "after": 5,
+    "changed": []
+  }
+}

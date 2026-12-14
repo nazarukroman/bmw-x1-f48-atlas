@@ -1,0 +1,64 @@
+{
+  "rearFloor": {
+    "adjustedVertices": 108,
+    "maxLongitudinalShiftMm": 61,
+    "Rear bumper textured valance": [
+      65,
+      0
+    ],
+    "Rear apron xLine": [
+      106,
+      0
+    ],
+    "Rear bumper painted return": [
+      0,
+      0
+    ]
+  },
+  "rearLiners": {
+    "Left": {
+      "overlaps": {
+        "TyreRearLeft": 0,
+        "AlloyRearLeft": 0,
+        "Rear springs and dampers": 0,
+        "Rear trailing arms": 0,
+        "Rear transverse links": 0,
+        "Rear silencer insulation": 0,
+        "Pressed rear silencer shell": 0,
+        "Rear upright and hub L": 0
+      },
+      "minTyreVertexGapMm": 7.73,
+      "selfCrossings": 0
+    },
+    "Right": {
+      "overlaps": {
+        "TyreRearRight": 0,
+        "AlloyRearRight": 0,
+        "Rear springs and dampers": 0,
+        "Rear trailing arms": 0,
+        "Rear transverse links": 0,
+        "Rear silencer insulation": 0,
+        "Pressed rear silencer shell": 0,
+        "Rear upright and hub R": 0
+      },
+      "minTyreVertexGapMm": 7.72,
+      "selfCrossings": 0
+    }
+  },
+  "vaneCrownVertices": 392,
+  "Body trim": {
+    "replacedFaces": 70,
+    "originalCorners": 370038,
+    "addedCorners": 56960
+  },
+  "Headlamp L": {
+    "replacedFaces": 18,
+    "originalCorners": 28460,
+    "addedCorners": 11992
+  },
+  "Headlamp R": {
+    "replacedFaces": 18,
+    "originalCorners": 28460,
+    "addedCorners": 11992
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "browser": "158.0.8127.108",
+  "models": {
+    "tyre": "239e6cb03de3f2f72ba0ea272df3af761b128416ff6699c3002a82d11e489ad7",
+    "corner": "c87d1227428671d86bbaaeaf9e6a20bc29e24b45e6aeaad6eff784f3fc5a1649",
+    "underfloor": "b465469d39302b3877e6751237d0ba6768dcee7a598ba5f87630c883c28b9c16",
+    "exterior": "364de22bec79cf91fd24cb5bf389d227b2e68ad77cabe4936c08f2fe948251a2"
+  },
+  "views": [
+    {
+      "name": "threequarter",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "",
+        "calls": "4",
+        "triangles": "71345",
+        "ready": "tyre"
+      },
+      "hash": "b1a53c887be6a23ab3c95504063de544a5746c83cc176e5dbbfc8007e1b1490e"
+    },
+    {
+      "name": "tread",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "",
+        "calls": "4",
+        "triangles": "71345",
+        "ready": "tyre"
+      },
+      "hash": "4f1e14843a8d9d2c0c3fd2bf53d2ba71106b71c35b99009d0a56d526a9d30b01"
+    },
+    {
+      "name": "angled",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "",
+        "calls": "4",
+        "triangles": "71345",
+        "ready": "tyre"
+      },
+      "hash": "6739dbea3697d60cbef23dedb145b49470644155a453391abe8df7d5baf09425"
+    },
+    {
+      "name": "raking",
+      "stats": {
+        "backend": "webgpu",
+        "light": "raking",
+        "stage": "false",
+        "valve": "",
+        "calls": "4",
+        "triangles": "71345",
+        "ready": "tyre"
+      },
+      "hash": "b204c3313e3d13c5f51067004aef33ff3e04dfb92003c3a4fbc2daf54c13c96e"
+    },
+    {
+      "name": "sidewall",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "",
+        "calls": "4",
+        "triangles": "71345",
+        "ready": "tyre"
+      },
+      "hash": "6c26d964b4aa10f6ede9436855f667d0b3130593b22de716a4801c603f6ce0f1"
+    },
+    {
+      "name": "profile",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "",
+        "calls": "4",
+        "triangles": "71345",
+        "ready": "tyre"
+      },
+      "hash": "927be1b8f6fa7fcec4b7b7237a1d74df7abf49d33a7d4d3af1e351904adf4cc9"
+    },
+    {
+      "name": "inner",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "",
+        "calls": "4",
+        "triangles": "71345",
+        "ready": "tyre"
+      },
+      "hash": "c9797581a34d8cf98cb4f95d3e8eb81c7550fb0c4d330e24ef51956ac1fac75d"
+    },
+    {
+      "name": "corner",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "false",
+        "valve": "",
+        "calls": "73",
+        "triangles": "159270",
+        "ready": "corner"
+      },
+      "hash": "00aed5dd8800ca722cce21348c721b5d7f9ce75124f0b54da4412a90b932fc33"
+    },
+    {
+      "name": "axle",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "94",
+        "triangles": "334555",
+        "ready": "underfloor"
+      },
+      "hash": "e9c3b2d774e3572d574b5ac59872bb13499c24ee81de9d572c321020e9ff59c6"
+    },
+    {
+      "name": "body",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "484",
+        "triangles": "1180559",
+        "ready": "exterior"
+      },
+      "hash": "7fcd9bca902dec8796cbdc7ff88230ac92a8e982e1dba2530e644f365f763738"
+    },
+    {
+      "name": "below",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "438",
+        "triangles": "1177491",
+        "ready": "exterior"
+      },
+      "hash": "d112f326e2159982a535114f954a395f8e568309e7f45883a80bcabca5218560"
+    }
+  ],
+  "errors": []
+}

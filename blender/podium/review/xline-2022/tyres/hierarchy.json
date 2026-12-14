@@ -1,0 +1,62 @@
+{
+  "exterior": {
+    "before": {
+      "namedNodes": 188,
+      "bytes": 10204396,
+      "sha256": "364de22bec79cf91fd24cb5bf389d227b2e68ad77cabe4936c08f2fe948251a2"
+    },
+    "after": {
+      "namedNodes": 188,
+      "bytes": 11549976,
+      "sha256": "c524d0a4fb0c147affe8a3b68bc4591dd9e82a5a6fb7bbd9dc9422e4d2528679"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [],
+    "added": []
+  },
+  "corner": {
+    "before": {
+      "namedNodes": 6,
+      "bytes": 1204176,
+      "sha256": "c87d1227428671d86bbaaeaf9e6a20bc29e24b45e6aeaad6eff784f3fc5a1649"
+    },
+    "after": {
+      "namedNodes": 6,
+      "bytes": 2549876,
+      "sha256": "9a536ad577f04950414b5a96fb655653434aae5b38f70ef80285d05ce08cf4d5"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [],
+    "added": []
+  },
+  "underfloor": {
+    "before": {
+      "namedNodes": 83,
+      "bytes": 2799084,
+      "sha256": "b465469d39302b3877e6751237d0ba6768dcee7a598ba5f87630c883c28b9c16"
+    },
+    "after": {
+      "namedNodes": 83,
+      "bytes": 4144688,
+      "sha256": "d6baaf3af0229dc2049a0a593886549ef1d71d37dfa8b5990ae6539ab09a7d02"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [],
+    "added": []
+  },
+  "tyre": {
+    "before": {
+      "namedNodes": 1,
+      "bytes": 494936,
+      "sha256": "239e6cb03de3f2f72ba0ea272df3af761b128416ff6699c3002a82d11e489ad7"
+    },
+    "after": {
+      "namedNodes": 1,
+      "bytes": 1840484,
+      "sha256": "52ddf33bc9fa9e4e7f00f7b2c4607970199d8f07c34a026c007b69bd9d0e54f5"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [],
+    "added": []
+  }
+}

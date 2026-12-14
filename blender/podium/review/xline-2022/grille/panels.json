@@ -1,0 +1,481 @@
+{
+  "source": "Blender master, local XYZ in metres. Identity object transforms on the panels and grille.",
+  "panelMethod": "For each height, estimate the wing tangent in XY using surface intersections at xEdge +5 and +15 mm. Extrapolate to xEdge -8 mm and subtract the bumper surface at that location, using absolute Y. Positive means recessed bumper. 10 heights per side, omitting the character line. Not a seam width or an OEM tolerance.",
+  "vanesMethod": "For each of the 14 silver profiles, test edges of the visible strip polygons against polished perimeter faces. Count faces with at least one edge hit. Turn angle uses consecutive edges of the centre polyline, with finer tessellation after rebuilding.",
+  "before": {
+    "maxAbsOffsetMm": 8.12,
+    "meanAbsOffsetMm": 6.48,
+    "maxVaneTurnDegrees": 31.42,
+    "vanes": [
+      {
+        "yMm": -59.01,
+        "maxChangeDegrees": 31.42,
+        "silverFacesMeetingChrome": 7
+      },
+      {
+        "yMm": -107.74,
+        "maxChangeDegrees": 31.42,
+        "silverFacesMeetingChrome": 6
+      },
+      {
+        "yMm": -156.46,
+        "maxChangeDegrees": 31.41,
+        "silverFacesMeetingChrome": 6
+      },
+      {
+        "yMm": -205.16,
+        "maxChangeDegrees": 31.41,
+        "silverFacesMeetingChrome": 7
+      },
+      {
+        "yMm": -253.85,
+        "maxChangeDegrees": 31.4,
+        "silverFacesMeetingChrome": 8
+      },
+      {
+        "yMm": -302.49,
+        "maxChangeDegrees": 31.38,
+        "silverFacesMeetingChrome": 7
+      },
+      {
+        "yMm": -350.97,
+        "maxChangeDegrees": 31.36,
+        "silverFacesMeetingChrome": 8
+      },
+      {
+        "yMm": 59.01,
+        "maxChangeDegrees": 31.42,
+        "silverFacesMeetingChrome": 8
+      },
+      {
+        "yMm": 107.74,
+        "maxChangeDegrees": 31.42,
+        "silverFacesMeetingChrome": 6
+      },
+      {
+        "yMm": 156.46,
+        "maxChangeDegrees": 31.41,
+        "silverFacesMeetingChrome": 6
+      },
+      {
+        "yMm": 205.16,
+        "maxChangeDegrees": 31.41,
+        "silverFacesMeetingChrome": 7
+      },
+      {
+        "yMm": 253.85,
+        "maxChangeDegrees": 31.4,
+        "silverFacesMeetingChrome": 8
+      },
+      {
+        "yMm": 302.49,
+        "maxChangeDegrees": 31.38,
+        "silverFacesMeetingChrome": 7
+      },
+      {
+        "yMm": 350.97,
+        "maxChangeDegrees": 31.36,
+        "silverFacesMeetingChrome": 8
+      }
+    ],
+    "panels": {
+      "L": [
+        {
+          "zMm": 796,
+          "edgeXmm": -1507.66,
+          "fenderExtrapolatedMm": 900.26,
+          "bumperMm": 895.45,
+          "insetMm": 4.81
+        },
+        {
+          "zMm": 800,
+          "edgeXmm": -1511.85,
+          "fenderExtrapolatedMm": 899.98,
+          "bumperMm": 894.67,
+          "insetMm": 5.31
+        },
+        {
+          "zMm": 804,
+          "edgeXmm": -1516.05,
+          "fenderExtrapolatedMm": 899.69,
+          "bumperMm": 894.25,
+          "insetMm": 5.44
+        },
+        {
+          "zMm": 808,
+          "edgeXmm": -1520.24,
+          "fenderExtrapolatedMm": 899.4,
+          "bumperMm": 893.79,
+          "insetMm": 5.61
+        },
+        {
+          "zMm": 812,
+          "edgeXmm": -1524.44,
+          "fenderExtrapolatedMm": 899.1,
+          "bumperMm": 893.4,
+          "insetMm": 5.7
+        },
+        {
+          "zMm": 816,
+          "edgeXmm": -1528.64,
+          "fenderExtrapolatedMm": 898.81,
+          "bumperMm": 892.99,
+          "insetMm": 5.81
+        },
+        {
+          "zMm": 820,
+          "edgeXmm": -1532.83,
+          "fenderExtrapolatedMm": 898.51,
+          "bumperMm": 892.44,
+          "insetMm": 6.07
+        },
+        {
+          "zMm": 836,
+          "edgeXmm": -1554.37,
+          "fenderExtrapolatedMm": 887.33,
+          "bumperMm": 880.46,
+          "insetMm": 6.87
+        },
+        {
+          "zMm": 840,
+          "edgeXmm": -1560.43,
+          "fenderExtrapolatedMm": 883.11,
+          "bumperMm": 876.45,
+          "insetMm": 6.66
+        },
+        {
+          "zMm": 844,
+          "edgeXmm": -1566.49,
+          "fenderExtrapolatedMm": 878.94,
+          "bumperMm": 872.66,
+          "insetMm": 6.28
+        }
+      ],
+      "R": [
+        {
+          "zMm": 796,
+          "edgeXmm": -1507.66,
+          "fenderExtrapolatedMm": 901.51,
+          "bumperMm": 895.45,
+          "insetMm": 6.06
+        },
+        {
+          "zMm": 800,
+          "edgeXmm": -1511.85,
+          "fenderExtrapolatedMm": 901.23,
+          "bumperMm": 894.67,
+          "insetMm": 6.55
+        },
+        {
+          "zMm": 804,
+          "edgeXmm": -1516.05,
+          "fenderExtrapolatedMm": 900.94,
+          "bumperMm": 894.25,
+          "insetMm": 6.69
+        },
+        {
+          "zMm": 808,
+          "edgeXmm": -1520.24,
+          "fenderExtrapolatedMm": 900.65,
+          "bumperMm": 893.79,
+          "insetMm": 6.86
+        },
+        {
+          "zMm": 812,
+          "edgeXmm": -1524.44,
+          "fenderExtrapolatedMm": 900.35,
+          "bumperMm": 893.4,
+          "insetMm": 6.95
+        },
+        {
+          "zMm": 816,
+          "edgeXmm": -1528.64,
+          "fenderExtrapolatedMm": 900.06,
+          "bumperMm": 892.99,
+          "insetMm": 7.06
+        },
+        {
+          "zMm": 820,
+          "edgeXmm": -1532.83,
+          "fenderExtrapolatedMm": 899.76,
+          "bumperMm": 892.44,
+          "insetMm": 7.32
+        },
+        {
+          "zMm": 836,
+          "edgeXmm": -1554.37,
+          "fenderExtrapolatedMm": 888.58,
+          "bumperMm": 880.46,
+          "insetMm": 8.12
+        },
+        {
+          "zMm": 840,
+          "edgeXmm": -1560.43,
+          "fenderExtrapolatedMm": 884.36,
+          "bumperMm": 876.45,
+          "insetMm": 7.91
+        },
+        {
+          "zMm": 844,
+          "edgeXmm": -1566.49,
+          "fenderExtrapolatedMm": 880.19,
+          "bumperMm": 872.66,
+          "insetMm": 7.53
+        }
+      ]
+    },
+    "browser": {
+      "browser": "158.0.8127.108",
+      "model": "a7a2c675ccc1e1cd6078404c365bbbc050e5111eb26c82264dd169f00b335754",
+      "stats": {
+        "backend": "webgpu",
+        "stage": "true",
+        "valve": "0",
+        "calls": "275",
+        "triangles": "795080",
+        "ready": "exterior"
+      },
+      "errors": []
+    },
+    "vanesWithChromeContact": 14,
+    "masterSha256": "359a68568b5578ff53ce1025f84d6f6e3c1ce720bc941816bd0b63181846854f"
+  },
+  "after": {
+    "maxAbsOffsetMm": 1.14,
+    "meanAbsOffsetMm": 0.4,
+    "maxVaneTurnDegrees": 8.33,
+    "vanes": [
+      {
+        "yMm": -58.5,
+        "maxChangeDegrees": 5.88,
+        "silverFacesMeetingChrome": 0
+      },
+      {
+        "yMm": -106.7,
+        "maxChangeDegrees": 6.99,
+        "silverFacesMeetingChrome": 0
+      },
+      {
+        "yMm": -154.9,
+        "maxChangeDegrees": 7.75,
+        "silverFacesMeetingChrome": 0
+      },
+      {
+        "yMm": -203.1,
+        "maxChangeDegrees": 8.33,
+        "silverFacesMeetingChrome": 0
+      },
+      {
+        "yMm": -251.3,
+        "maxChangeDegrees": 8.31,
+        "silverFacesMeetingChrome": 0
+      },
+      {
+        "yMm": -299.5,
+        "maxChangeDegrees": 7.86,
+        "silverFacesMeetingChrome": 0
+      },
+      {
+        "yMm": -347.7,
+        "maxChangeDegrees": 7.29,
+        "silverFacesMeetingChrome": 0
+      },
+      {
+        "yMm": 58.5,
+        "maxChangeDegrees": 5.91,
+        "silverFacesMeetingChrome": 0
+      },
+      {
+        "yMm": 106.7,
+        "maxChangeDegrees": 6.99,
+        "silverFacesMeetingChrome": 0
+      },
+      {
+        "yMm": 154.9,
+        "maxChangeDegrees": 7.75,
+        "silverFacesMeetingChrome": 0
+      },
+      {
+        "yMm": 203.1,
+        "maxChangeDegrees": 8.12,
+        "silverFacesMeetingChrome": 0
+      },
+      {
+        "yMm": 251.3,
+        "maxChangeDegrees": 8.1,
+        "silverFacesMeetingChrome": 0
+      },
+      {
+        "yMm": 299.5,
+        "maxChangeDegrees": 7.84,
+        "silverFacesMeetingChrome": 0
+      },
+      {
+        "yMm": 347.7,
+        "maxChangeDegrees": 7.22,
+        "silverFacesMeetingChrome": 0
+      }
+    ],
+    "panels": {
+      "L": [
+        {
+          "zMm": 796,
+          "edgeXmm": -1507.66,
+          "fenderExtrapolatedMm": 900.26,
+          "bumperMm": 900.22,
+          "insetMm": 0.04
+        },
+        {
+          "zMm": 800,
+          "edgeXmm": -1511.85,
+          "fenderExtrapolatedMm": 899.98,
+          "bumperMm": 899.93,
+          "insetMm": 0.05
+        },
+        {
+          "zMm": 804,
+          "edgeXmm": -1516.05,
+          "fenderExtrapolatedMm": 899.69,
+          "bumperMm": 899.63,
+          "insetMm": 0.06
+        },
+        {
+          "zMm": 808,
+          "edgeXmm": -1520.24,
+          "fenderExtrapolatedMm": 899.4,
+          "bumperMm": 899.33,
+          "insetMm": 0.07
+        },
+        {
+          "zMm": 812,
+          "edgeXmm": -1524.44,
+          "fenderExtrapolatedMm": 899.1,
+          "bumperMm": 899.02,
+          "insetMm": 0.08
+        },
+        {
+          "zMm": 816,
+          "edgeXmm": -1528.64,
+          "fenderExtrapolatedMm": 898.81,
+          "bumperMm": 898.7,
+          "insetMm": 0.11
+        },
+        {
+          "zMm": 820,
+          "edgeXmm": -1532.83,
+          "fenderExtrapolatedMm": 898.51,
+          "bumperMm": 898.31,
+          "insetMm": 0.2
+        },
+        {
+          "zMm": 836,
+          "edgeXmm": -1554.37,
+          "fenderExtrapolatedMm": 887.33,
+          "bumperMm": 886.2,
+          "insetMm": 1.13
+        },
+        {
+          "zMm": 840,
+          "edgeXmm": -1560.43,
+          "fenderExtrapolatedMm": 883.11,
+          "bumperMm": 882.02,
+          "insetMm": 1.09
+        },
+        {
+          "zMm": 844,
+          "edgeXmm": -1566.49,
+          "fenderExtrapolatedMm": 878.94,
+          "bumperMm": 877.83,
+          "insetMm": 1.11
+        }
+      ],
+      "R": [
+        {
+          "zMm": 796,
+          "edgeXmm": -1507.66,
+          "fenderExtrapolatedMm": 901.51,
+          "bumperMm": 901.46,
+          "insetMm": 0.05
+        },
+        {
+          "zMm": 800,
+          "edgeXmm": -1511.85,
+          "fenderExtrapolatedMm": 901.23,
+          "bumperMm": 901.16,
+          "insetMm": 0.06
+        },
+        {
+          "zMm": 804,
+          "edgeXmm": -1516.05,
+          "fenderExtrapolatedMm": 900.94,
+          "bumperMm": 900.86,
+          "insetMm": 0.08
+        },
+        {
+          "zMm": 808,
+          "edgeXmm": -1520.24,
+          "fenderExtrapolatedMm": 900.65,
+          "bumperMm": 900.56,
+          "insetMm": 0.08
+        },
+        {
+          "zMm": 812,
+          "edgeXmm": -1524.44,
+          "fenderExtrapolatedMm": 900.35,
+          "bumperMm": 900.26,
+          "insetMm": 0.1
+        },
+        {
+          "zMm": 816,
+          "edgeXmm": -1528.64,
+          "fenderExtrapolatedMm": 900.06,
+          "bumperMm": 899.93,
+          "insetMm": 0.12
+        },
+        {
+          "zMm": 820,
+          "edgeXmm": -1532.83,
+          "fenderExtrapolatedMm": 899.76,
+          "bumperMm": 899.55,
+          "insetMm": 0.22
+        },
+        {
+          "zMm": 836,
+          "edgeXmm": -1554.37,
+          "fenderExtrapolatedMm": 888.58,
+          "bumperMm": 887.44,
+          "insetMm": 1.14
+        },
+        {
+          "zMm": 840,
+          "edgeXmm": -1560.43,
+          "fenderExtrapolatedMm": 884.36,
+          "bumperMm": 883.26,
+          "insetMm": 1.11
+        },
+        {
+          "zMm": 844,
+          "edgeXmm": -1566.49,
+          "fenderExtrapolatedMm": 880.19,
+          "bumperMm": 879.06,
+          "insetMm": 1.13
+        }
+      ]
+    },
+    "browser": {
+      "browser": "158.0.8127.108",
+      "model": "ecef5ab3169e462ab32b9d3fc53fab334863c98c1974bbc3456eade80750a064",
+      "stats": {
+        "backend": "webgpu",
+        "stage": "true",
+        "valve": "0",
+        "calls": "275",
+        "triangles": "806116",
+        "ready": "exterior"
+      },
+      "errors": []
+    },
+    "vanesWithChromeContact": 0,
+    "masterSha256": "c71bed681010c67730d709996a36afe0f375b21c9d28d2df4f9802bb83eae77f"
+  }
+}

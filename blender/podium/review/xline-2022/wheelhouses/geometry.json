@@ -1,0 +1,81 @@
+{
+  "rearArchFloorReturns": {
+    "cornerVertices": 21,
+    "before": {
+      "TyreRearLeft": 39,
+      "TyreRearRight": 55,
+      "Rear wheelhouse closing flange": 35,
+      "Rear wheelhouse closing flange.001": 35
+    },
+    "after": {
+      "TyreRearLeft": 0,
+      "TyreRearRight": 0,
+      "Rear wheelhouse closing flange": 0,
+      "Rear wheelhouse closing flange.001": 0
+    }
+  },
+  "Wheel liner R": {
+    "facesBefore": 21,
+    "facesAfter": 12051,
+    "overlaps": {
+      "TyreFrontRight": 0,
+      "AlloyFrontRight": 0,
+      "BrakeFrontRight": 0,
+      "Front upright and hub R": 0,
+      "Front MacPherson struts": 72,
+      "Front steering rack and rods": 0,
+      "Front wishbones and ball joints": 0,
+      "Headlamp R": 0
+    },
+    "minTyreVertexGapMm": 22.43,
+    "strutMountContactFacePairs": 72
+  },
+  "Rear wheelhouse closing flange.001": {
+    "facesBefore": 3037,
+    "facesAfter": 9987,
+    "overlaps": {
+      "TyreRearRight": 0,
+      "AlloyRearRight": 0,
+      "BrakeRearRight": 0,
+      "Rear upright and hub R": 0,
+      "Cabin trim": 0,
+      "Rear springs and dampers": 0,
+      "Rear trailing arms": 0,
+      "Rear transverse links": 0
+    },
+    "minTyreVertexGapMm": 7.74,
+    "strutMountContactFacePairs": 0
+  },
+  "Wheel liner L": {
+    "facesBefore": 21,
+    "facesAfter": 12051,
+    "overlaps": {
+      "TyreFrontLeft": 0,
+      "AlloyFrontLeft": 0,
+      "BrakeFrontLeft": 0,
+      "Front upright and hub L": 0,
+      "Front MacPherson struts": 72,
+      "Front steering rack and rods": 0,
+      "Front wishbones and ball joints": 0,
+      "Headlamp L": 0
+    },
+    "minTyreVertexGapMm": 22.5,
+    "strutMountContactFacePairs": 72
+  },
+  "Rear wheelhouse closing flange": {
+    "facesBefore": 3037,
+    "facesAfter": 9987,
+    "overlaps": {
+      "TyreRearLeft": 0,
+      "AlloyRearLeft": 0,
+      "BrakeRearLeft": 0,
+      "Rear upright and hub L": 0,
+      "Cabin trim": 0,
+      "Rear springs and dampers": 0,
+      "Rear trailing arms": 0,
+      "Rear transverse links": 0
+    },
+    "minTyreVertexGapMm": 7.74,
+    "strutMountContactFacePairs": 0
+  }
+}

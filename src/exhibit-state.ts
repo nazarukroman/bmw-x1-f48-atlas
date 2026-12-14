@@ -3,7 +3,7 @@ import type { View } from './shell';
 
 export type ExhibitLevel = 'podium' | 'interior' | 'assembly' | 'clutch' | 'part' | 'drivetrain';
 export type BodyLayer = 'visible' | 'ghost' | 'hidden';
-export type ExhibitAngle = 'three-quarter' | 'profile';
+export type ExhibitAngle = 'three-quarter' | 'profile' | 'underside';
 
 export interface ExhibitState {
   level: ExhibitLevel;

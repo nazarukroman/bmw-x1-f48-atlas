@@ -2,12 +2,12 @@
   "validator": "2.0.0-dev.3.10",
   "models": {
     "exterior": {
-      "bytes": 5530956,
-      "sha256": "dabdd357e7703ad19ad6e3aebfa69e10d9b5c7750c5ddf9b067db14d20e1653c",
+      "bytes": 13059952,
+      "sha256": "82acaa3e3482a46b96c2a9d81f672ca026825722a94aea2d85fa67ab03b6b449",
       "uncompressed": {
         "numErrors": 0,
         "numWarnings": 0,
-        "numInfos": 1,
+        "numInfos": 3,
         "numHints": 0,
         "messages": [
           {
@@ -15,6 +15,18 @@
             "message": "Image has non-power-of-two dimensions: 1024x768.",
             "severity": 2,
             "pointer": "/images/9"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 384x384.",
+            "severity": 2,
+            "pointer": "/images/17"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 384x384.",
+            "severity": 2,
+            "pointer": "/images/21"
           }
         ],
         "truncated": false
@@ -22,7 +34,7 @@
       "compressed": {
         "numErrors": 0,
         "numWarnings": 0,
-        "numInfos": 2,
+        "numInfos": 4,
         "numHints": 0,
         "messages": [
           {
@@ -36,14 +48,26 @@
             "message": "Image has non-power-of-two dimensions: 1024x768.",
             "severity": 2,
             "pointer": "/images/9"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 384x384.",
+            "severity": 2,
+            "pointer": "/images/17"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 384x384.",
+            "severity": 2,
+            "pointer": "/images/21"
           }
         ],
         "truncated": false
       }
     },
     "corner": {
-      "bytes": 764408,
-      "sha256": "666a4a77740b40550d77fc72e5a4b72fbabd457b39c568805398a7d437b76c0d",
+      "bytes": 2615396,
+      "sha256": "579e8ac044b71479ea0b0309f15ee7a63f0cfed6c8441911361a5a351de97acd",
       "uncompressed": {
         "numErrors": 0,
         "numWarnings": 0,
@@ -69,8 +93,8 @@
       }
     },
     "cabin": {
-      "bytes": 2738560,
-      "sha256": "c2273094ccd38c7a090304fab3cffc341baa5c9bb6da690e5689885501842203",
+      "bytes": 2738580,
+      "sha256": "5116faf2ab03503b6ed2a28183296022768d7bdb4da0f74c42834af80eb3ee90",
       "uncompressed": {
         "numErrors": 0,
         "numWarnings": 0,
@@ -109,8 +133,8 @@
       }
     },
     "exhaust": {
-      "bytes": 125764,
-      "sha256": "484c4ba65229315a69b7fb51ce725cc5cd7f392c132e059afc8e90aebb022340",
+      "bytes": 227644,
+      "sha256": "eb4a6aa7a9cda0283680923cf46f1388cf1cfeb4c5ca42d9dcf69a6e98ea2930",
       "uncompressed": {
         "numErrors": 0,
         "numWarnings": 0,
@@ -175,8 +199,8 @@
       }
     },
     "underfloor": {
-      "bytes": 201284,
-      "sha256": "be6ed1c4f5ad75c50d9cb9cabc2e43c94f594f3a0db0a559dff5dd9aa81f50c6",
+      "bytes": 4155768,
+      "sha256": "13c01698aae0691f8d0da6689616d35584bd8b231a7b14693c35bce8bdec7af2",
       "uncompressed": {
         "numErrors": 0,
         "numWarnings": 0,
@@ -188,7 +212,7 @@
       "compressed": {
         "numErrors": 0,
         "numWarnings": 0,
-        "numInfos": 2,
+        "numInfos": 1,
         "numHints": 0,
         "messages": [
           {
@@ -196,12 +220,33 @@
             "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.",
             "severity": 2,
             "pointer": "/extensionsUsed/0"
-          },
+          }
+        ],
+        "truncated": false
+      }
+    },
+    "tyre": {
+      "bytes": 1840484,
+      "sha256": "52ddf33bc9fa9e4e7f00f7b2c4607970199d8f07c34a026c007b69bd9d0e54f5",
+      "uncompressed": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "messages": [],
+        "truncated": false
+      },
+      "compressed": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 1,
+        "numHints": 0,
+        "messages": [
           {
-            "code": "UNUSED_OBJECT",
-            "message": "This object may be unused.",
+            "code": "UNSUPPORTED_EXTENSION",
+            "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.",
             "severity": 2,
-            "pointer": "/buffers/0"
+            "pointer": "/extensionsUsed/0"
           }
         ],
         "truncated": false

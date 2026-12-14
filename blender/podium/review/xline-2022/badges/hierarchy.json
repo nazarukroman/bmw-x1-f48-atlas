@@ -1,0 +1,76 @@
+{
+  "exterior": {
+    "before": {
+      "namedNodes": 188,
+      "bytes": 11549976,
+      "sha256": "c524d0a4fb0c147affe8a3b68bc4591dd9e82a5a6fb7bbd9dc9422e4d2528679"
+    },
+    "after": {
+      "namedNodes": 188,
+      "bytes": 11792608,
+      "sha256": "964bc754499d91c7cb9a3e2be43007419c4ca3cbd86af08a47b3b8261d7b7662"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [
+      "Tailgate X1",
+      "Tailgate xDrive20i"
+    ],
+    "added": [],
+    "quantizedNodes": {
+      "Tailgate X1": {
+        "parent": "Exterior",
+        "before": {
+          "translation": [
+            2.10733,
+            0.712,
+            0.482
+          ],
+          "scale": [
+            0.0545,
+            0.0545,
+            0.0545
+          ]
+        },
+        "after": {
+          "translation": [
+            2.10606,
+            0.71986,
+            0.48707
+          ],
+          "scale": [
+            0.06057,
+            0.06057,
+            0.06057
+          ]
+        }
+      },
+      "Tailgate xDrive20i": {
+        "parent": "Exterior",
+        "before": {
+          "translation": [
+            2.11142,
+            0.71,
+            -0.443
+          ],
+          "scale": [
+            0.1065,
+            0.1065,
+            0.1065
+          ]
+        },
+        "after": {
+          "translation": [
+            2.11304,
+            0.71543,
+            -0.44185
+          ],
+          "scale": [
+            0.09468,
+            0.09468,
+            0.09468
+          ]
+        }
+      }
+    }
+  }
+}

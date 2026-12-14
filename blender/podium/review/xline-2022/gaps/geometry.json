@@ -1,0 +1,39 @@
+{
+  "flapLandMm": {
+    "before": [
+      2.7638787624800494,
+      5.37549064271708
+    ],
+    "after": 2.76
+  },
+  "Body trim": {
+    "moved": 7573,
+    "oldFaces": 137586,
+    "newFaces": 137490
+  },
+  "Rear bumper shoulder": {
+    "moved": 16,
+    "oldFaces": 928,
+    "newFaces": 1382
+  },
+  "Front bumper cover": {
+    "moved": 28,
+    "oldFaces": 12434,
+    "newFaces": 12514
+  },
+  "Driver door trim.001": {
+    "moved": 1249,
+    "oldFaces": 22057,
+    "newFaces": 22057
+  },
+  "Front fender L": {
+    "moved": 139,
+    "oldFaces": 16019,
+    "newFaces": 16029
+  },
+  "Front fender R": {
+    "moved": 139,
+    "oldFaces": 16019,
+    "newFaces": 16029
+  }
+}

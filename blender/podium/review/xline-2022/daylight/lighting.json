@@ -1,0 +1,99 @@
+{
+  "browser": "158.0.8127.108",
+  "records": [
+    {
+      "scenario": "daylight",
+      "env": [
+        "daylight-yw45hmg4.hdr",
+        "daylight-shadow-d5y2c0a2.webp"
+      ],
+      "hashes": {
+        "first": "54024878c32ae6805125ad400980b1eb2df3234fe8c5e1f04687d9f330771fd3",
+        "soft": "f2a99fa558522e07dc90569febab7fc48b18705624cce688206b4d03b16cd040",
+        "raking": "69c0580f86cd530ad7cba4eff47f0d85c1421c1220baab13afa218842a674b69",
+        "daylight": "08ff554913fb7626cf0bc0edab55ff1af9062c603f54e55f97507d3d5ac46941",
+        "cabin": "3cec1afe284fac3c91f7eb24911a1301f8a2bd0e2db2d249038cfdd8c74399be",
+        "corner": "a5ae5240316673d83658dd7e8c8909eff5f9d5a6b5712da910ed6a0794953eda",
+        "exterior": "08ff554913fb7626cf0bc0edab55ff1af9062c603f54e55f97507d3d5ac46941",
+        "sweep": "1a552fc39a9cbf9d88462c7c4e7c013f2f6d47571f0cc034266a712bc2bad125",
+        "restored": "08ff554913fb7626cf0bc0edab55ff1af9062c603f54e55f97507d3d5ac46941"
+      },
+      "errors": [],
+      "warnings": [
+        "Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more i"
+      ]
+    },
+    {
+      "scenario": "missing-sky",
+      "env": [
+        "daylight-yw45hmg4.hdr",
+        "daylight-shadow-d5y2c0a2.webp"
+      ],
+      "hashes": {},
+      "errors": [],
+      "warnings": [
+        "Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more i",
+        "Could not load daylight, using studio lighting TypeError: Failed to fetch"
+      ]
+    },
+    {
+      "scenario": "missing-shadow",
+      "env": [
+        "daylight-yw45hmg4.hdr",
+        "daylight-shadow-d5y2c0a2.webp"
+      ],
+      "hashes": {},
+      "errors": [],
+      "warnings": [
+        "Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more i",
+        "Could not load ground shadow, using studio lighting TypeError: Failed to fetch"
+      ]
+    },
+    {
+      "scenario": "interior",
+      "env": [],
+      "hashes": {},
+      "errors": [],
+      "warnings": [
+        "Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more i"
+      ]
+    },
+    {
+      "scenario": "mobile",
+      "env": [
+        "daylight-yw45hmg4.hdr",
+        "daylight-shadow-d5y2c0a2.webp"
+      ],
+      "hashes": {},
+      "errors": [],
+      "warnings": [
+        "Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more i"
+      ]
+    },
+    {
+      "scenario": "podium",
+      "env": [
+        "daylight-yw45hmg4.hdr",
+        "daylight-shadow-d5y2c0a2.webp"
+      ],
+      "hashes": {},
+      "errors": [],
+      "warnings": [
+        "Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more i"
+      ]
+    },
+    {
+      "scenario": "missing-podium",
+      "env": [
+        "daylight-yw45hmg4.hdr",
+        "daylight-shadow-d5y2c0a2.webp"
+      ],
+      "hashes": {},
+      "errors": [],
+      "warnings": [
+        "Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more i",
+        "Could not load daylight, using studio lighting TypeError: Failed to fetch"
+      ]
+    }
+  ]
+}

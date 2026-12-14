@@ -1,0 +1,206 @@
+{
+  "exterior": {
+    "before": {
+      "namedNodes": 188,
+      "bytes": 13049264,
+      "sha256": "2ed7226073f12a4b112be899682e18290f64651eb42aeb3370d1923ad4349b22"
+    },
+    "after": {
+      "namedNodes": 188,
+      "bytes": 13059952,
+      "sha256": "82acaa3e3482a46b96c2a9d81f672ca026825722a94aea2d85fa67ab03b6b449"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [
+      "Fuel tank and straps",
+      "Rear silencer insulation",
+      "Rear tunnel cross ties"
+    ],
+    "added": [],
+    "quantizedNodes": {
+      "Fuel tank and straps": {
+        "parent": "Underfloor study",
+        "before": {
+          "translation": [
+            0.9518,
+            0.51278,
+            -0.02698
+          ],
+          "scale": [
+            0.67828,
+            0.67828,
+            0.67828
+          ]
+        },
+        "after": {
+          "translation": [
+            0.9518,
+            0.51915,
+            -0.02698
+          ],
+          "scale": [
+            0.67828,
+            0.67828,
+            0.67828
+          ]
+        }
+      },
+      "Rear silencer insulation": {
+        "parent": "Underfloor study",
+        "before": {
+          "translation": [
+            1.23855,
+            0.33347,
+            0.0
+          ],
+          "scale": [
+            0.87125,
+            0.87125,
+            0.87125
+          ]
+        },
+        "after": {
+          "translation": [
+            1.23855,
+            0.33622,
+            0.0
+          ],
+          "scale": [
+            0.87125,
+            0.87125,
+            0.87125
+          ]
+        }
+      },
+      "Rear tunnel cross ties": {
+        "parent": "Underfloor study",
+        "before": {
+          "translation": [
+            0.79273,
+            0.26487,
+            0.0
+          ],
+          "scale": [
+            0.7075,
+            0.7075,
+            0.7075
+          ]
+        },
+        "after": {
+          "translation": [
+            0.79273,
+            0.26478,
+            0.0
+          ],
+          "scale": [
+            0.7075,
+            0.7075,
+            0.7075
+          ]
+        }
+      }
+    }
+  },
+  "underfloor": {
+    "before": {
+      "namedNodes": 83,
+      "bytes": 4145080,
+      "sha256": "a2330559b93d627c2c97541cdcde87f5fda7a29bf07ea96eb0d286e550c1a7ec"
+    },
+    "after": {
+      "namedNodes": 83,
+      "bytes": 4155768,
+      "sha256": "13c01698aae0691f8d0da6689616d35584bd8b231a7b14693c35bce8bdec7af2"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [
+      "Fuel tank and straps",
+      "Rear silencer insulation",
+      "Rear tunnel cross ties"
+    ],
+    "added": [],
+    "quantizedNodes": {
+      "Fuel tank and straps": {
+        "parent": "Underfloor study",
+        "before": {
+          "translation": [
+            0.9518,
+            0.51278,
+            -0.02698
+          ],
+          "scale": [
+            0.67828,
+            0.67828,
+            0.67828
+          ]
+        },
+        "after": {
+          "translation": [
+            0.9518,
+            0.51915,
+            -0.02698
+          ],
+          "scale": [
+            0.67828,
+            0.67828,
+            0.67828
+          ]
+        }
+      },
+      "Rear silencer insulation": {
+        "parent": "Underfloor study",
+        "before": {
+          "translation": [
+            1.23855,
+            0.33347,
+            0.0
+          ],
+          "scale": [
+            0.87125,
+            0.87125,
+            0.87125
+          ]
+        },
+        "after": {
+          "translation": [
+            1.23855,
+            0.33622,
+            0.0
+          ],
+          "scale": [
+            0.87125,
+            0.87125,
+            0.87125
+          ]
+        }
+      },
+      "Rear tunnel cross ties": {
+        "parent": "Underfloor study",
+        "before": {
+          "translation": [
+            0.79273,
+            0.26487,
+            0.0
+          ],
+          "scale": [
+            0.7075,
+            0.7075,
+            0.7075
+          ]
+        },
+        "after": {
+          "translation": [
+            0.79273,
+            0.26478,
+            0.0
+          ],
+          "scale": [
+            0.7075,
+            0.7075,
+            0.7075
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "objectsAndTransforms": {
+    "before": 203,
+    "after": 203,
+    "changed": []
+  },
+  "meshGeometryAndMaterialSlots": {
+    "before": 175,
+    "after": 175,
+    "changed": [
+      "Active air flap",
+      "Body trim",
+      "Floor pan",
+      "Guard rolled perimeter",
+      "Headlamp L",
+      "Headlamp R",
+      "Rear wheelhouse closing flange",
+      "Rear wheelhouse closing flange.001",
+      "Rear xLine satin guard",
+      "xLine sill",
+      "xLine sill.001"
+    ]
+  },
+  "cameras": {
+    "before": 9,
+    "after": 9,
+    "changed": []
+  },
+  "sceneCameras": {
+    "before": 5,
+    "after": 5,
+    "changed": []
+  }
+}

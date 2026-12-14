@@ -1,0 +1,35 @@
+[
+  {
+    "pass": 0,
+    "port": "4386",
+    "times": {
+      "count": 81,
+      "median": 17,
+      "p95": 17,
+      "max": 133
+    },
+    "errors": []
+  },
+  {
+    "pass": 1,
+    "port": "4386",
+    "times": {
+      "count": 81,
+      "median": 17,
+      "p95": 17,
+      "max": 117
+    },
+    "errors": []
+  },
+  {
+    "pass": 2,
+    "port": "4386",
+    "times": {
+      "count": 81,
+      "median": 17,
+      "p95": 17,
+      "max": 133
+    },
+    "errors": []
+  }
+]

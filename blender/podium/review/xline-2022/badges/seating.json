@@ -1,0 +1,471 @@
+{
+  "sha256": "9c2c4b8af90327d44c467c11d0cea673f4ee9353a561319154265c59af8182ab",
+  "badges": {
+    "Tailgate X1": [
+      {
+        "finish": [
+          "mounting strip"
+        ],
+        "faces": 178,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          -0.59,
+          0.804
+        ],
+        "intersectsBody": true
+      },
+      {
+        "finish": [
+          "contact"
+        ],
+        "faces": 340,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.23,
+          0.23
+        ],
+        "intersectsBody": false,
+        "reversedShadowFaces": 0
+      },
+      {
+        "finish": [
+          "chrome returns",
+          "cut chrome"
+        ],
+        "faces": 954,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.368,
+          5.769
+        ],
+        "intersectsBody": false
+      },
+      {
+        "finish": [
+          "mounting strip"
+        ],
+        "faces": 40,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          -0.563,
+          0.765
+        ],
+        "intersectsBody": true
+      },
+      {
+        "finish": [
+          "contact"
+        ],
+        "faces": 220,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.23,
+          0.23
+        ],
+        "intersectsBody": false,
+        "reversedShadowFaces": 0
+      },
+      {
+        "finish": [
+          "chrome returns",
+          "cut chrome"
+        ],
+        "faces": 445,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.41,
+          5.561
+        ],
+        "intersectsBody": false
+      }
+    ],
+    "Tailgate xDrive20i": [
+      {
+        "finish": [
+          "mounting strip"
+        ],
+        "faces": 89,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          -0.559,
+          0.806
+        ],
+        "intersectsBody": true
+      },
+      {
+        "finish": [
+          "contact"
+        ],
+        "faces": 236,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.23,
+          0.23
+        ],
+        "intersectsBody": false,
+        "reversedShadowFaces": 0
+      },
+      {
+        "finish": [
+          "chrome returns",
+          "cut chrome"
+        ],
+        "faces": 227,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.39,
+          2.187
+        ],
+        "intersectsBody": false
+      },
+      {
+        "finish": [
+          "black enamel"
+        ],
+        "faces": 227,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          1.736,
+          2.326
+        ],
+        "intersectsBody": false
+      },
+      {
+        "finish": [
+          "chrome returns",
+          "satin script"
+        ],
+        "faces": 254,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          2.071,
+          2.873
+        ],
+        "intersectsBody": false
+      },
+      {
+        "finish": [
+          "chrome returns",
+          "satin script"
+        ],
+        "faces": 46,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          2.091,
+          2.778
+        ],
+        "intersectsBody": false
+      },
+      {
+        "finish": [
+          "chrome returns",
+          "satin script"
+        ],
+        "faces": 60,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          2.105,
+          2.786
+        ],
+        "intersectsBody": false
+      },
+      {
+        "finish": [
+          "chrome returns",
+          "satin script"
+        ],
+        "faces": 60,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          2.11,
+          2.789
+        ],
+        "intersectsBody": false
+      },
+      {
+        "finish": [
+          "chrome returns",
+          "satin script"
+        ],
+        "faces": 36,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          2.058,
+          2.782
+        ],
+        "intersectsBody": false
+      },
+      {
+        "finish": [
+          "chrome returns",
+          "satin script"
+        ],
+        "faces": 181,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          1.951,
+          2.749
+        ],
+        "intersectsBody": false
+      },
+      {
+        "finish": [
+          "mounting strip"
+        ],
+        "faces": 116,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          -0.533,
+          0.806
+        ],
+        "intersectsBody": true
+      },
+      {
+        "finish": [
+          "contact"
+        ],
+        "faces": 232,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.23,
+          0.23
+        ],
+        "intersectsBody": false,
+        "reversedShadowFaces": 0
+      },
+      {
+        "finish": [
+          "chrome returns",
+          "cut chrome"
+        ],
+        "faces": 797,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.431,
+          4.261
+        ],
+        "intersectsBody": false
+      },
+      {
+        "finish": [
+          "mounting strip"
+        ],
+        "faces": 216,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          -0.435,
+          0.79
+        ],
+        "intersectsBody": true
+      },
+      {
+        "finish": [
+          "contact"
+        ],
+        "faces": 308,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.23,
+          0.23
+        ],
+        "intersectsBody": false,
+        "reversedShadowFaces": 0
+      },
+      {
+        "finish": [
+          "chrome returns",
+          "cut chrome"
+        ],
+        "faces": 1270,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.524,
+          3.308
+        ],
+        "intersectsBody": false
+      },
+      {
+        "finish": [
+          "mounting strip"
+        ],
+        "faces": 256,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          -0.461,
+          0.81
+        ],
+        "intersectsBody": true
+      },
+      {
+        "finish": [
+          "contact"
+        ],
+        "faces": 128,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.23,
+          0.23
+        ],
+        "intersectsBody": false,
+        "reversedShadowFaces": 0
+      },
+      {
+        "finish": [
+          "contact"
+        ],
+        "faces": 40,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.23,
+          0.23
+        ],
+        "intersectsBody": false,
+        "reversedShadowFaces": 0
+      },
+      {
+        "finish": [
+          "chrome returns",
+          "cut chrome"
+        ],
+        "faces": 1739,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.498,
+          3.331
+        ],
+        "intersectsBody": false
+      },
+      {
+        "finish": [
+          "mounting strip"
+        ],
+        "faces": 12,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          -0.572,
+          0.705
+        ],
+        "intersectsBody": true
+      },
+      {
+        "finish": [
+          "contact"
+        ],
+        "faces": 120,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.23,
+          0.23
+        ],
+        "intersectsBody": false,
+        "reversedShadowFaces": 0
+      },
+      {
+        "finish": [
+          "chrome returns",
+          "cut chrome"
+        ],
+        "faces": 159,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.384,
+          3.003
+        ],
+        "intersectsBody": false
+      },
+      {
+        "finish": [
+          "mounting strip"
+        ],
+        "faces": 8,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          -0.574,
+          0.744
+        ],
+        "intersectsBody": true
+      },
+      {
+        "finish": [
+          "contact"
+        ],
+        "faces": 104,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.23,
+          0.23
+        ],
+        "intersectsBody": false,
+        "reversedShadowFaces": 0
+      },
+      {
+        "finish": [
+          "chrome returns",
+          "cut chrome"
+        ],
+        "faces": 140,
+        "invalidSolidEdges": 0,
+        "selfCrossings": 0,
+        "degenerateFaces": 0,
+        "heightAbovePaintMm": [
+          0.382,
+          3.056
+        ],
+        "intersectsBody": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "exterior": {
+    "before": {
+      "namedNodes": 144,
+      "bytes": 8373784,
+      "sha256": "5e6d119d87a13445d36e2d7b81f5c559ef750842873f6320e4f06f56c23e2699"
+    },
+    "after": {
+      "namedNodes": 188,
+      "bytes": 10204396,
+      "sha256": "364de22bec79cf91fd24cb5bf389d227b2e68ad77cabe4936c08f2fe948251a2"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [
+      "Body trim",
+      "Front pipe illustrative"
+    ],
+    "added": [
+      "Acoustic floor liners",
+      "Engine splash panel",
+      "Exhaust couplings and flex joint",
+      "Exhaust hangers",
+      "Floor pan",
+      "Front MacPherson struts",
+      "Front axle carrier and mounts",
+      "Front final drive and PTO",
+      "Front halfshaft L",
+      "Front halfshaft R",
+      "Front steering rack and rods",
+      "Front upright and hub L",
+      "Front upright and hub R",
+      "Front wishbones and ball joints",
+      "Fuel tank and straps",
+      "HOC coupling and hydraulic unit",
+      "Heat shield",
+      "Longitudinal rail L",
+      "Longitudinal rail R",
+      "Pressed floor rib L",
+      "Pressed floor rib L.001",
+      "Pressed floor rib L.002",
+      "Pressed floor rib L.003",
+      "Pressed floor rib R",
+      "Pressed floor rib R.001",
+      "Pressed floor rib R.002",
+      "Pressed floor rib R.003",
+      "Rear axle carrier",
+      "Rear differential support",
+      "Rear final drive casting",
+      "Rear halfshaft L",
+      "Rear halfshaft R",
+      "Rear silencer insulation",
+      "Rear springs and dampers",
+      "Rear stabilizer",
+      "Rear trailing arms",
+      "Rear transverse links",
+      "Rear tunnel cross ties",
+      "Rear upright and hub L",
+      "Rear upright and hub R",
+      "Silencer seam and pressings",
+      "Tunnel and sill reinforcement",
+      "Two piece propshaft",
+      "Underfloor study"
+    ]
+  },
+  "exhaust": {
+    "before": {
+      "namedNodes": 22,
+      "bytes": 125764,
+      "sha256": "484c4ba65229315a69b7fb51ce725cc5cd7f392c132e059afc8e90aebb022340"
+    },
+    "after": {
+      "namedNodes": 24,
+      "bytes": 227644,
+      "sha256": "eb4a6aa7a9cda0283680923cf46f1388cf1cfeb4c5ca42d9dcf69a6e98ea2930"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [
+      "Front pipe illustrative"
+    ],
+    "added": [
+      "Exhaust couplings and flex joint",
+      "Silencer seam and pressings"
+    ]
+  },
+  "underfloor": {
+    "before": {
+      "namedNodes": 36,
+      "bytes": 201284,
+      "sha256": "be6ed1c4f5ad75c50d9cb9cabc2e43c94f594f3a0db0a559dff5dd9aa81f50c6"
+    },
+    "after": {
+      "namedNodes": 83,
+      "bytes": 2799084,
+      "sha256": "b465469d39302b3877e6751237d0ba6768dcee7a598ba5f87630c883c28b9c16"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [
+      "Engine splash panel",
+      "Floor pan",
+      "Heat shield",
+      "Longitudinal rail L",
+      "Longitudinal rail R",
+      "Pressed floor rib L",
+      "Pressed floor rib L.001",
+      "Pressed floor rib L.002",
+      "Pressed floor rib L.003",
+      "Pressed floor rib R",
+      "Pressed floor rib R.001",
+      "Pressed floor rib R.002",
+      "Pressed floor rib R.003",
+      "Front pipe illustrative"
+    ],
+    "added": [
+      "Acoustic floor liners",
+      "AlloyFrontLeft",
+      "AlloyFrontRight",
+      "AlloyRearLeft",
+      "AlloyRearRight",
+      "BrakeFrontLeft",
+      "BrakeFrontRight",
+      "BrakeRearLeft",
+      "BrakeRearRight",
+      "Brakes",
+      "Exhaust couplings and flex joint",
+      "Exhaust hangers",
+      "Front MacPherson struts",
+      "Front axle carrier and mounts",
+      "Front final drive and PTO",
+      "Front halfshaft L",
+      "Front halfshaft R",
+      "Front steering rack and rods",
+      "Front upright and hub L",
+      "Front upright and hub R",
+      "Front wishbones and ball joints",
+      "Fuel tank and straps",
+      "HOC coupling and hydraulic unit",
+      "Rear axle carrier",
+      "Rear differential support",
+      "Rear final drive casting",
+      "Rear halfshaft L",
+      "Rear halfshaft R",
+      "Rear silencer insulation",
+      "Rear springs and dampers",
+      "Rear stabilizer",
+      "Rear trailing arms",
+      "Rear transverse links",
+      "Rear tunnel cross ties",
+      "Rear upright and hub L",
+      "Rear upright and hub R",
+      "Silencer seam and pressings",
+      "Tunnel and sill reinforcement",
+      "Two piece propshaft",
+      "TyreFrontLeft",
+      "TyreFrontRight",
+      "TyreRearLeft",
+      "TyreRearRight",
+      "WheelFrontLeft",
+      "WheelFrontRight",
+      "WheelRearLeft",
+      "WheelRearRight"
+    ]
+  },
+  "master": {
+    "sha256": "88262cb969ad9cd6cce53789b610ebc9e9cfa763e2c076b732c5b06b098b74b2",
+    "scene": "BMW X1 | exterior and cabin",
+    "originalObjects": 155,
+    "changedParentsPosesOrCameraLenses": [],
+    "repeatExport": {
+      "exterior": "364de22bec79cf91fd24cb5bf389d227b2e68ad77cabe4936c08f2fe948251a2",
+      "underfloor": "b465469d39302b3877e6751237d0ba6768dcee7a598ba5f87630c883c28b9c16",
+      "exhaust": "eb4a6aa7a9cda0283680923cf46f1388cf1cfeb4c5ca42d9dcf69a6e98ea2930"
+    }
+  }
+}

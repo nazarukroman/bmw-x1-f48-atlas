@@ -1,0 +1,171 @@
+{
+  "browser": "158.0.8127.108",
+  "models": {
+    "exterior": "c524d0a4fb0c147affe8a3b68bc4591dd9e82a5a6fb7bbd9dc9422e4d2528679"
+  },
+  "views": [
+    {
+      "name": "rear",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "458",
+        "triangles": "1305286",
+        "ready": "exterior"
+      },
+      "hash": "a2f49a7f801db76d5f47734564dc013945709b6e6978b688b2544fdce9286007"
+    },
+    {
+      "name": "pair",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "438",
+        "triangles": "1309591",
+        "ready": "exterior"
+      },
+      "hash": "8a24459b238be26fd894d2212588f4494d9a8fc918f8abc91bbece9eefc1ae51"
+    },
+    {
+      "name": "left",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "386",
+        "triangles": "1232636",
+        "ready": "exterior"
+      },
+      "hash": "30cef5c0c61f41f0132bd842cb7d600e6c72e1dcd54ebe06ccdc19c3e38a7775"
+    },
+    {
+      "name": "right",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "390",
+        "triangles": "1240362",
+        "ready": "exterior"
+      },
+      "hash": "4d5f6969f72d2a92ca6f1766f56f49ae832bf494fd0448651b20fa979ad099e3"
+    },
+    {
+      "name": "leftOblique",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "327",
+        "triangles": "1055420",
+        "ready": "exterior"
+      },
+      "hash": "92b94eea44141fb302afd6b225547b16044ffdecae18ec4c6df7340c0eacb335"
+    },
+    {
+      "name": "rightOblique",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "386",
+        "triangles": "1275239",
+        "ready": "exterior"
+      },
+      "hash": "03f93742cc48697202bf4f4e9d92be2a24b5227ceec4e17f5e66a38c36176942"
+    },
+    {
+      "name": "straight",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "442",
+        "triangles": "1310167",
+        "ready": "exterior"
+      },
+      "hash": "9950ae3c101da807897749b14ad4a93451594c2a42cd8b35da939249c570e3a0"
+    },
+    {
+      "name": "pairLow",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "437",
+        "triangles": "1309687",
+        "ready": "exterior"
+      },
+      "hash": "de96b6e750a00765f438d0f03673a64a6954ec4db6ef57cca9f831df1fcc15be"
+    },
+    {
+      "name": "leftSoft",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "true",
+        "valve": "0",
+        "calls": "367",
+        "triangles": "1122929",
+        "ready": "exterior"
+      },
+      "hash": "06e2281e0ce0ef89768a01ed668ad35207bcbdd06543830ea577678cdbda1c55"
+    },
+    {
+      "name": "rightSoft",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "true",
+        "valve": "0",
+        "calls": "381",
+        "triangles": "1131028",
+        "ready": "exterior"
+      },
+      "hash": "149ee7c6208858c70ebe7287d227cb61a455f5635fdcd3b0baeace8c62ca070f"
+    },
+    {
+      "name": "pairGrazing",
+      "stats": {
+        "backend": "webgpu",
+        "light": "raking",
+        "stage": "true",
+        "valve": "0",
+        "calls": "444",
+        "triangles": "1309887",
+        "ready": "exterior"
+      },
+      "hash": "3d38f822aacf5d1ca26f7ec9c0a5904f4c2d3c82963959efaf1c48da817a476e"
+    },
+    {
+      "name": "quarter",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "442",
+        "triangles": "1310167",
+        "ready": "exterior"
+      },
+      "hash": "e5d549d88d8a1b9f79fdb053ea849febfbfe16ea1272274670702e60e274f066"
+    }
+  ],
+  "errors": [],
+  "box": {
+    "x": 30.234375,
+    "y": 99.546875,
+    "width": 1451.53125,
+    "height": 785.859375
+  }
+}

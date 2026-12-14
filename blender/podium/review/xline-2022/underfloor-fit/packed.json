@@ -1,0 +1,84 @@
+{
+  "exterior": {
+    "sha256": "82acaa3e3482a46b96c2a9d81f672ca026825722a94aea2d85fa67ab03b6b449",
+    "tankCoverPairs": 0,
+    "plateL": {
+      "triangles": 240,
+      "unmatchedEdges": 0,
+      "signedVolumeMm3": 62925.0,
+      "selfIntersectionPairs": 0
+    },
+    "plateR": {
+      "triangles": 240,
+      "unmatchedEdges": 0,
+      "signedVolumeMm3": 62925.0,
+      "selfIntersectionPairs": 0
+    },
+    "bridge": {
+      "triangles": 432,
+      "unmatchedEdges": 0,
+      "signedVolumeMm3": 237685.6,
+      "selfIntersectionPairs": 0
+    },
+    "braceL": {
+      "triangles": 640,
+      "unmatchedEdges": 0,
+      "signedVolumeMm3": 200445.7,
+      "selfIntersectionPairs": 0,
+      "toCoverPairs": 0,
+      "toTankPairs": 0,
+      "toCrossbarPairs": 0
+    },
+    "braceR": {
+      "triangles": 640,
+      "unmatchedEdges": 0,
+      "signedVolumeMm3": 200448.3,
+      "selfIntersectionPairs": 0,
+      "toCoverPairs": 0,
+      "toTankPairs": 0,
+      "toCrossbarPairs": 0
+    },
+    "crossbarExhaustPairs": 0
+  },
+  "underfloor": {
+    "sha256": "13c01698aae0691f8d0da6689616d35584bd8b231a7b14693c35bce8bdec7af2",
+    "tankCoverPairs": 0,
+    "plateL": {
+      "triangles": 240,
+      "unmatchedEdges": 0,
+      "signedVolumeMm3": 62925.0,
+      "selfIntersectionPairs": 0
+    },
+    "plateR": {
+      "triangles": 240,
+      "unmatchedEdges": 0,
+      "signedVolumeMm3": 62925.0,
+      "selfIntersectionPairs": 0
+    },
+    "bridge": {
+      "triangles": 432,
+      "unmatchedEdges": 0,
+      "signedVolumeMm3": 237685.6,
+      "selfIntersectionPairs": 0
+    },
+    "braceL": {
+      "triangles": 640,
+      "unmatchedEdges": 0,
+      "signedVolumeMm3": 200445.7,
+      "selfIntersectionPairs": 0,
+      "toCoverPairs": 0,
+      "toTankPairs": 0,
+      "toCrossbarPairs": 0
+    },
+    "braceR": {
+      "triangles": 640,
+      "unmatchedEdges": 0,
+      "signedVolumeMm3": 200448.3,
+      "selfIntersectionPairs": 0,
+      "toCoverPairs": 0,
+      "toTankPairs": 0,
+      "toCrossbarPairs": 0
+    },
+    "crossbarExhaustPairs": 0
+  }
+}

@@ -12,86 +12,86 @@
     {
       "backend": "webgpu",
       "mode": "corner",
-      "coldMs": 127.2,
+      "coldMs": 240.2,
       "medianFrameMs": 16.7,
-      "p95FrameMs": 16.7,
-      "drawCalls": 25,
-      "triangles": 107415,
+      "p95FrameMs": 16.8,
+      "drawCalls": 31,
+      "triangles": 158766,
       "requests": 11,
-      "transferBytes": 2234828,
-      "modelBytes": 766524
+      "transferBytes": 2678650,
+      "modelBytes": 1204176
     },
     {
       "backend": "webgpu",
       "mode": "exterior",
-      "coldMs": 196.2,
+      "coldMs": 334.2,
       "medianFrameMs": 16.7,
-      "p95FrameMs": 16.8,
-      "drawCalls": 175,
-      "triangles": 490216,
+      "p95FrameMs": 16.7,
+      "drawCalls": 314,
+      "triangles": 1027890,
       "requests": 9,
-      "transferBytes": 5284112,
-      "modelBytes": 3906340
+      "transferBytes": 9755755,
+      "modelBytes": 8373784
     },
     {
       "backend": "webgpu",
       "mode": "exhaust",
-      "coldMs": 94.9,
+      "coldMs": 250.1,
       "medianFrameMs": 16.7,
       "p95FrameMs": 16.8,
-      "drawCalls": 7,
-      "triangles": 10105,
+      "drawCalls": 23,
+      "triangles": 17557,
       "requests": 9,
-      "transferBytes": 1636872,
-      "modelBytes": 259100
+      "transferBytes": 1507735,
+      "modelBytes": 125764
     },
     {
       "backend": "webgpu",
       "mode": "cabin",
-      "coldMs": 122.4,
+      "coldMs": 248.1,
       "medianFrameMs": 16.7,
       "p95FrameMs": 16.7,
-      "drawCalls": 16,
-      "triangles": 36986,
+      "drawCalls": 43,
+      "triangles": 99574,
       "requests": 9,
-      "transferBytes": 3392052,
-      "modelBytes": 2014280
+      "transferBytes": 4120531,
+      "modelBytes": 2738560
     },
     {
       "backend": "webgpu",
       "mode": "cargo",
-      "coldMs": 102.8,
+      "coldMs": 184.2,
       "medianFrameMs": 16.7,
       "p95FrameMs": 16.7,
-      "drawCalls": 6,
-      "triangles": 5125,
+      "drawCalls": 9,
+      "triangles": 52585,
       "requests": 9,
-      "transferBytes": 1669332,
-      "modelBytes": 291560
+      "transferBytes": 1888675,
+      "modelBytes": 506704
     },
     {
       "backend": "webgpu",
       "mode": "engine",
-      "coldMs": 100.1,
+      "coldMs": 177.3,
       "medianFrameMs": 16.7,
       "p95FrameMs": 16.8,
       "drawCalls": 10,
       "triangles": 14985,
       "requests": 9,
-      "transferBytes": 2031000,
+      "transferBytes": 2035199,
       "modelBytes": 653228
     },
     {
       "backend": "webgpu",
       "mode": "underfloor",
-      "coldMs": 103.6,
+      "coldMs": 242.9,
       "medianFrameMs": 16.7,
       "p95FrameMs": 16.8,
-      "drawCalls": 12,
-      "triangles": 14005,
+      "drawCalls": 36,
+      "triangles": 21457,
       "requests": 9,
-      "transferBytes": 1820836,
-      "modelBytes": 443064
+      "transferBytes": 1583255,
+      "modelBytes": 201284
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "browser": "158.0.8127.108",
+  "stats": {
+    "backend": "webgpu",
+    "stage": "true",
+    "valve": "0",
+    "calls": "280",
+    "triangles": "935905",
+    "ready": "exterior"
+  },
+  "box": {
+    "x": 31.59375,
+    "y": 99.546875,
+    "width": 1516.8125,
+    "height": 799.859375
+  },
+  "model": "5e2dd43b356b45c119b31706e7bca68754ff48fce67fc1e37abae43980857fcd",
+  "frames": [
+    {
+      "name": "front",
+      "sha256": "5e2d4bbfe3c8bb28a76a2c82544306fce3b6d0ea415667dc47a43b9c9a746442"
+    },
+    {
+      "name": "driver",
+      "sha256": "fd542bbdffe198a44ad31594a17a69a06271b3457eab1538cd7f98bc2f39d441"
+    },
+    {
+      "name": "side",
+      "sha256": "a1c593ea0e1aec516edcca645ad8429d5677b8a5a0a86a0b9e3a4f4c2c7a67ab"
+    },
+    {
+      "name": "rear",
+      "sha256": "29d85c238c85e172276ac751bbe217d954379ce8b0166821bfda95a5259510af"
+    },
+    {
+      "name": "raking",
+      "sha256": "6c7c42cec51035b215beaa55357b24ac967b88450c1b01a237a90de82427c664"
+    },
+    {
+      "name": "passenger",
+      "sha256": "28588d93894043d4d77e8ca618b665556931eb78074038f91886e11684b83c54"
+    },
+    {
+      "name": "front-detail",
+      "sha256": "17c3afcac101a0eead5027878bbe4757bd34dcba5155050e6ad13bfef06d680e"
+    }
+  ],
+  "errors": [],
+  "preview": false
+}

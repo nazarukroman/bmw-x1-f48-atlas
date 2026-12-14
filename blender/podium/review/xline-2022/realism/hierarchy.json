@@ -1,0 +1,108 @@
+{
+  "exterior": {
+    "before": {
+      "namedNodes": 188,
+      "bytes": 11792608,
+      "sha256": "964bc754499d91c7cb9a3e2be43007419c4ca3cbd86af08a47b3b8261d7b7662"
+    },
+    "after": {
+      "namedNodes": 188,
+      "bytes": 12340688,
+      "sha256": "a5cec229fe9aba8d63642c4c760a51515154f577784231eec8749032e86ac3f3"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [
+      "Rear wheelhouse closing flange",
+      "Rear wheelhouse closing flange.001"
+    ],
+    "added": [],
+    "quantizedNodes": {
+      "Rear wheelhouse closing flange": {
+        "parent": "Exterior",
+        "before": {
+          "translation": [
+            1.71424,
+            0.3225,
+            0.78476
+          ],
+          "scale": [
+            0.0705,
+            0.0705,
+            0.0705
+          ]
+        },
+        "after": {
+          "translation": [
+            1.31348,
+            0.48966,
+            0.758
+          ],
+          "scale": [
+            0.41241,
+            0.41241,
+            0.41241
+          ]
+        }
+      },
+      "Rear wheelhouse closing flange.001": {
+        "parent": "Exterior",
+        "before": {
+          "translation": [
+            1.71424,
+            0.3225,
+            -0.78534
+          ],
+          "scale": [
+            0.0705,
+            0.0705,
+            0.0705
+          ]
+        },
+        "after": {
+          "translation": [
+            1.31348,
+            0.48966,
+            -0.758
+          ],
+          "scale": [
+            0.41241,
+            0.41241,
+            0.41241
+          ]
+        }
+      }
+    }
+  },
+  "corner": {
+    "before": {
+      "namedNodes": 6,
+      "bytes": 2549876,
+      "sha256": "9a536ad577f04950414b5a96fb655653434aae5b38f70ef80285d05ce08cf4d5"
+    },
+    "after": {
+      "namedNodes": 6,
+      "bytes": 2614348,
+      "sha256": "a913ca5e434767d889288a7133793cc32de4382e41dccec054b25d37b4985532"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [],
+    "added": [],
+    "quantizedNodes": {}
+  },
+  "underfloor": {
+    "before": {
+      "namedNodes": 83,
+      "bytes": 4144688,
+      "sha256": "d6baaf3af0229dc2049a0a593886549ef1d71d37dfa8b5990ae6539ab09a7d02"
+    },
+    "after": {
+      "namedNodes": 83,
+      "bytes": 4145080,
+      "sha256": "a2330559b93d627c2c97541cdcde87f5fda7a29bf07ea96eb0d286e550c1a7ec"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [],
+    "added": [],
+    "quantizedNodes": {}
+  }
+}

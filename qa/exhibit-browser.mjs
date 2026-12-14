@@ -33,6 +33,44 @@ async function frameSample(page, action) {
   return await sampling;
 }
 
+async function swipe(page, from, to) {
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [to] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  } finally {
+    await cdp.detach();
+  }
+}
+
+async function inspectUnderbody(page, touch, shot) {
+  const canvas = page.locator('#exhibit-scene canvas');
+  const angle = (name) => page.getByRole('group', { name: 'Ракурс' }).getByRole('button', { name, exact: true });
+  const expectStage = (visible) =>
+    page.locator(`#exhibit-scene[data-camera=settled][data-stage="${visible}"]`).waitFor({ timeout: 5000 });
+  await angle('Профиль').click();
+  await expectStage(true);
+  if (touch) {
+    await swipe(page, { x: 170, y: 520 }, { x: 170, y: 290 });
+  } else {
+    await canvas.focus();
+    for (let step = 0; step < 6; step++) await page.keyboard.press('ArrowDown');
+  }
+  await expectStage(false);
+  assert.equal(await angle('Профиль').getAttribute('aria-pressed'), 'false');
+  assert.equal(await angle('Снизу').getAttribute('aria-pressed'), 'true');
+  await angle('Профиль').click();
+  await expectStage(true);
+  await angle('Снизу').click();
+  await expectStage(false);
+  assert.equal(await angle('Снизу').getAttribute('aria-pressed'), 'true');
+  await shot('underside');
+  await angle('Три четверти').click();
+  await expectStage(true);
+  assert.equal(await angle('Три четверти').getAttribute('aria-pressed'), 'true');
+}
+
 async function geometryRoutes(browser, address, directory, expectedRenderer, setup) {
   const { width, height, touch, name, door, discs } = setup;
   const page = await browser.newPage({
@@ -84,11 +122,7 @@ async function geometryRoutes(browser, address, directory, expectedRenderer, set
     await shot('03-driver');
     assert.equal(await heading.textContent(), 'Салон');
     if (touch) {
-      const cdp = await page.context().newCDPSession(page);
-      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 170, y: 303 }] });
-      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 298, y: 315 }] });
-      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-      await cdp.detach();
+      await swipe(page, { x: 170, y: 303 }, { x: 298, y: 315 });
     } else {
       await page.locator('#exhibit-scene canvas').focus();
       await page.keyboard.press('ArrowLeft');
@@ -118,6 +152,7 @@ async function geometryRoutes(browser, address, directory, expectedRenderer, set
       'Changing body layers leaves the camera in place',
     );
 
+    await inspectUnderbody(page, touch, shot);
     await button('Метки').click();
     await marker.waitFor({ state: 'hidden' });
     await click(wheel.x + wheel.width / 2, wheel.y + wheel.height / 2);
@@ -231,6 +266,7 @@ export async function testExhibit(browser, address, directory, expectedRenderer)
     await text.goto(address);
     await text.locator('#exhibit-scene[data-ready=unavailable]').waitFor();
     assert.ok(await text.locator('.exhibit-poster').isVisible());
+    assert.equal(await text.getByRole('button', { name: 'Снизу' }).count(), 0);
     await text.getByRole('button', { name: 'Повторить загрузку' }).click();
     await text.locator('#exhibit-scene[data-ready=unavailable]').waitFor();
     await text.getByRole('button', { name: 'Читать без 3D' }).click();

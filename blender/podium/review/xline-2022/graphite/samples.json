@@ -1,0 +1,144 @@
+{
+  "source": "Chrome WebGPU 1898 x 1001 screenshots, median sRGB, regions in pixels [left,top,right,bottom].",
+  "areas": {
+    "front door": [
+      "side",
+      [
+        707,
+        582,
+        894,
+        630
+      ]
+    ],
+    "rear door": [
+      "side",
+      [
+        1046,
+        592,
+        1187,
+        640
+      ]
+    ],
+    "oblique door": [
+      "driver",
+      [
+        989,
+        584,
+        1088,
+        640
+      ]
+    ],
+    "apron": [
+      "front-detail",
+      [
+        495,
+        598,
+        604,
+        648
+      ]
+    ],
+    "bumper": [
+      "front",
+      [
+        656,
+        739,
+        725,
+        767
+      ]
+    ],
+    "hood": [
+      "driver",
+      [
+        525,
+        489,
+        676,
+        507
+      ]
+    ],
+    "hood detail": [
+      "front-detail",
+      [
+        493,
+        164,
+        804,
+        220
+      ]
+    ]
+  },
+  "values": {
+    "before": {
+      "front door": [
+        54,
+        63,
+        75
+      ],
+      "rear door": [
+        56,
+        64,
+        77
+      ],
+      "oblique door": [
+        55,
+        63,
+        76
+      ],
+      "apron": [
+        57,
+        66,
+        79
+      ],
+      "bumper": [
+        65,
+        74,
+        89
+      ],
+      "hood": [
+        143,
+        150,
+        161
+      ],
+      "hood detail": [
+        100,
+        106,
+        115
+      ]
+    },
+    "after": {
+      "front door": [
+        43,
+        45,
+        49
+      ],
+      "rear door": [
+        44,
+        46,
+        50
+      ],
+      "oblique door": [
+        44,
+        46,
+        50
+      ],
+      "apron": [
+        45,
+        47,
+        51
+      ],
+      "bumper": [
+        51,
+        53,
+        58
+      ],
+      "hood": [
+        138,
+        143,
+        149
+      ],
+      "hood detail": [
+        93,
+        95,
+        97
+      ]
+    }
+  }
+}

@@ -6,7 +6,7 @@ import { loadF48Body } from './geometry/f48-lci';
 import { buildVehicle, frontAxleX, rearAxleX, wheelTrack } from './geometry/vehicle';
 import { materials, v, type Mechanism } from './geometry/primitives';
 import { initialFrame, type SimFrame } from './simulation';
-import { createExhibitStage, studioReflections } from './exhibit-studio';
+import { applyDaylight, createExhibitStage, studioReflections } from './exhibit-studio';
 import { clutchSteps, exhibitStart, rearLevels, type ExhibitState } from './exhibit-state';
 
 export interface ExhibitCamera {
@@ -43,6 +43,7 @@ export async function createExhibitScene(
   host: HTMLElement,
   onSelect: (id: string) => void,
   onMarker: (x: number, y: number, visible: boolean) => void,
+  onStageVisibility: (visible: boolean) => void,
   onDeviceLost: () => void,
 ) {
   const renderer = await createWebGPURenderer(true);
@@ -52,11 +53,16 @@ export async function createExhibitScene(
     deviceLost = true;
     if (!disposed) onDeviceLost();
   };
-  const detailedBody = await loadF48Body().catch((error) => {
-    console.warn('Atlas could not load the detailed F48 body', error);
-    return null;
-  });
+  const probe = studioReflections(renderer);
+  const [detailedBody] = await Promise.all([
+    loadF48Body().catch((error) => {
+      console.warn('Atlas could not load the detailed F48 body', error);
+      return null;
+    }),
+    probe.prepareDaylight(),
+  ]);
   if (deviceLost) {
+    probe.dispose();
     renderer.dispose();
     throw new Error('WebGPU device lost while loading the vehicle');
   }
@@ -68,33 +74,32 @@ export async function createExhibitScene(
   renderer.setClearAlpha(0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.89;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
 
   const world = new T.Scene();
-  const probe = studioReflections(renderer);
-  world.environment = probe.texture;
-  world.environmentIntensity = 1.05;
 
-  const light = new T.DirectionalLight(0xfff5eb, 1.8);
+  const light = new T.DirectionalLight(0xfff5eb);
   light.position.set(-4, 8, 5);
   light.castShadow = true;
   light.shadow.mapSize.set(1024, 1024);
   Object.assign(light.shadow.camera, { left: -8, right: 8, top: 7, bottom: -7, far: 27 });
   light.shadow.bias = -0.00025;
   light.shadow.normalBias = 0.035;
-  const fill = new T.DirectionalLight(0xecf2ff, 1.13);
+  const fill = new T.DirectionalLight(0xecf2ff);
   fill.position.set(5, 4, -6);
-  const face = new T.DirectionalLight(0xf7f4ef, 0.32);
+  const face = new T.DirectionalLight(0xf7f4ef);
   face.position.set(-8, 3, 0);
+  const inspectionLight = new T.DirectionalLight(0xfffcf7, 0);
+  inspectionLight.position.set(1.4, -4, 1.7);
   const cabinFill = new T.PointLight(0xf3f4f7, 1.72, 3.6, 2);
   cabinFill.position.set(0.41, 2.22, 1.04);
   cabinFill.visible = false;
   const passengerFill = new T.PointLight(0xccddf1, 0.64, 3.8, 2);
   passengerFill.position.set(0.18, 2.05, -0.8);
   passengerFill.visible = false;
-  world.add(light, fill, face, cabinFill, passengerFill, new T.HemisphereLight(0xf9f6f2, 0x5d5654, 0.69));
+  const sky = new T.HemisphereLight();
+  world.add(light, fill, face, inspectionLight, cabinFill, passengerFill, sky);
 
   const podiumHeight = detailedBody ? -0.974 : -0.9;
   const {
@@ -107,6 +112,7 @@ export async function createExhibitScene(
   const palette = materials();
   const vehicle = buildVehicle(palette);
   const body = detailedBody ?? buildBody();
+  const underfloor = detailedBody?.shell.getObjectByName('Underfloor_study');
   host.dataset.appearance = detailedBody ? 'detailed' : 'schematic';
   const glassGhosts = new Map<T.Material, T.MeshStandardMaterial>();
   const bodyGhost = new T.MeshBasicMaterial({
@@ -132,7 +138,6 @@ export async function createExhibitScene(
   controls.rotateSpeed = 0.68;
   controls.minDistance = 1;
   controls.maxDistance = 48;
-  controls.maxPolarAngle = 1.57;
 
   let state: ExhibitState = { ...exhibitStart };
   let frame = initialFrame();
@@ -215,8 +220,15 @@ export async function createExhibitScene(
       };
     }
     if (state.level === 'podium') {
+      if (state.angle === 'underside' && detailedBody) {
+        const direction = camera.aspect < 1 ? v([-0.28, -1, 0.02]) : v([-0.02, -1, 0.28]);
+        return fit(carBounds, direction, 0.9, wide || height > 760 ? 0.68 : 0.56, v([0, -0.16, 0]));
+      }
       const direction =
         state.angle === 'profile' ? v([-0.04, 0.15, 1]) : wide ? v([-0.95, 0.145, 0.8]) : v([-1.04, 0.17, 0.63]);
+      if (detailedBody && !wide && state.angle === 'profile') {
+        return fit(carBounds, direction, 0.96, 0.58, v([0, 0.94, 0]));
+      }
       const framing = fit(
         carBounds,
         direction,
@@ -269,7 +281,8 @@ export async function createExhibitScene(
     controls.enablePan = !inside;
     controls.enableZoom = !inside;
     controls.minDistance = inside ? 0.03 : 0.42;
-    controls.maxPolarAngle = inside || state.body !== 'visible' ? Math.PI - 0.1 : 1.56;
+    if (state.level === 'podium' && detailedBody) controls.maxPolarAngle = Math.PI - 0.01;
+    else controls.maxPolarAngle = inside || state.body !== 'visible' ? Math.PI - 0.1 : 1.56;
   }
 
   function startPose(target: ExhibitCamera, entering = false, exiting = false) {
@@ -291,6 +304,20 @@ export async function createExhibitScene(
     host.dataset.camera = 'moving';
   }
 
+  function exteriorPath(from: T.Vector3, to: T.Vector3, progress: number) {
+    if (Math.min(from.y, to.y) > podiumHeight || !detailedBody) return from.clone().lerp(to, progress);
+    const start = new T.Spherical().setFromVector3(from);
+    const end = new T.Spherical().setFromVector3(to);
+    const yaw = end.theta - start.theta;
+    const radius = T.MathUtils.lerp(start.radius, end.radius, progress);
+    const clearance = camera.aspect < 1 ? 0.2 * Math.abs(Math.sin(yaw)) * Math.sin(Math.PI * progress) : 0;
+    return new T.Vector3().setFromSphericalCoords(
+      radius * (1 + clearance),
+      T.MathUtils.lerp(start.phi, end.phi, progress),
+      start.theta + Math.atan2(Math.sin(yaw), Math.cos(yaw)) * progress,
+    );
+  }
+
   function updateTransit(delta: number) {
     if (!transit) return;
     const moving = transit;
@@ -300,16 +327,20 @@ export async function createExhibitScene(
     const duration = throughDoor ? 1.02 : 0.55;
     const t = Math.min(moving.elapsed / duration, 1);
     const ease = T.MathUtils.smoothstep(t, 0, 1);
-    const outside = v([0.1, 1.88, 3.08]);
-    let position = moving.from.position.clone().lerp(moving.to.position, ease);
+    let position: T.Vector3;
     if (throughDoor) {
+      const outside = v([0.1, 1.88, 3.08]);
       const first = moving.entering ? moving.from.position : moving.to.position;
       const second = moving.entering ? moving.to.position : moving.from.position;
       const route = moving.entering ? t : 1 - t;
       position =
         route < 0.64
-          ? first.clone().lerp(outside, T.MathUtils.smoothstep(route, 0, 0.64))
+          ? exteriorPath(first, outside, T.MathUtils.smoothstep(route, 0, 0.64))
           : outside.clone().lerp(second, T.MathUtils.smoothstep(route, 0.64, 1));
+    } else if (state.level === 'podium') {
+      position = exteriorPath(moving.from.position, moving.to.position, ease);
+    } else {
+      position = moving.from.position.clone().lerp(moving.to.position, ease);
     }
     restore({
       position,
@@ -324,16 +355,32 @@ export async function createExhibitScene(
   }
 
   function updateBody() {
+    const soft = state.level === 'podium' && state.body === 'visible';
+    const outdoor = soft || state.level === 'interior' ? probe.daylight : undefined;
+    if (outdoor) {
+      applyDaylight(world, renderer, sky, outdoor);
+      light.intensity = fill.intensity = face.intensity = 0;
+    } else {
+      world.environment = soft ? probe.soft : probe.standard;
+      world.environmentIntensity = 1.05;
+      world.environmentRotation.y = 0;
+      renderer.toneMappingExposure = 0.89;
+      light.intensity = soft ? 0.09 : 1.8;
+      fill.intensity = soft ? 0.06 : 1.13;
+      face.intensity = soft ? 0.02 : 0.32;
+      sky.color.setHex(0xf9f6f2);
+      sky.groundColor.setHex(0x5d5654);
+      sky.intensity = soft ? 4.9 : 0.69;
+    }
     host.dataset.body = state.body;
     host.dataset.casing = state.casing;
     body.shell.visible = state.body !== 'hidden';
+    if (underfloor) underfloor.visible = state.body === 'visible';
     body.interior.visible = state.body === 'visible' || state.level === 'interior';
     cabinFill.visible = state.level === 'interior';
     passengerFill.visible = cabinFill.visible;
-    stage.visible =
-      (state.level === 'podium' || state.level === 'assembly' || state.level === 'drivetrain') && !state.isolated;
     contactShadows.visible = state.body === 'visible';
-    setStageTheme(state.dark);
+    setStageTheme(state.dark ? 'dark' : 'light', outdoor?.shadow);
     for (const object of shellMeshes) {
       const normal = object.userData.normalMaterial as T.Material;
       object.material = normal;
@@ -342,6 +389,22 @@ export async function createExhibitScene(
       object.material = bodyGhost;
       object.castShadow = false;
     }
+  }
+
+  function updateStage() {
+    const below = camera.position.y <= podiumHeight + 0.01;
+    const entering = transit?.entering && transit.elapsed < 0.72;
+    const returningBelow = transit?.exiting && transit.to.position.y <= podiumHeight;
+    const showStage = state.level === 'podium' || state.level === 'assembly' || state.level === 'drivetrain';
+    const visible = !below && !returningBelow && !state.isolated && (showStage || Boolean(entering));
+    if (stage.visible !== visible) {
+      stage.visible = visible;
+      onStageVisibility(visible);
+    }
+    inspectionLight.intensity =
+      (state.level === 'podium' || entering) && state.body === 'visible' && detailedBody
+        ? 2.45 * T.MathUtils.smoothstep(podiumHeight - camera.position.y, 0, 2.6)
+        : 0;
   }
 
   function plateOrPart(id: string) {
@@ -550,12 +613,18 @@ export async function createExhibitScene(
 
   let resized = false;
   const resize = new ResizeObserver(() => {
+    const refitUnderside =
+      resized &&
+      state.level === 'podium' &&
+      state.angle === 'underside' &&
+      camera.zoom === 1 &&
+      camera.position.distanceToSquared(pose().position) < 1e-8;
     width = Math.max(1, host.clientWidth);
     height = Math.max(1, host.clientHeight);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    if (!resized) {
+    if (!resized || refitUnderside) {
       restore(pose());
       resized = true;
     }
@@ -586,16 +655,10 @@ export async function createExhibitScene(
       updateParts();
       invalid = true;
     }
-    if (state.level === 'interior') {
-      const underCar = Boolean(transit?.entering && transit.elapsed < 0.72);
-      if (stage.visible !== underCar) {
-        stage.visible = underCar;
-        invalid = true;
-      }
-    }
     updateTransit(dt);
     if (controls.enabled) controls.update();
     if (!invalid) return;
+    updateStage();
     try {
       renderer.render(world, camera);
     } catch {

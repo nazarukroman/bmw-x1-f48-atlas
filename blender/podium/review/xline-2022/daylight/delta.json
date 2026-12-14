@@ -1,0 +1,38 @@
+{
+  "daylight": {
+    "maxChannelDelta": 17,
+    "meanMaxChannelDelta": 0.0007455476272136386,
+    "pixels": 956344,
+    "over10": 3
+  },
+  "exterior": {
+    "maxChannelDelta": 17,
+    "meanMaxChannelDelta": 0.0007455476272136386,
+    "pixels": 956344,
+    "over10": 3
+  },
+  "restored": {
+    "maxChannelDelta": 17,
+    "meanMaxChannelDelta": 0.0007455476272136386,
+    "pixels": 956344,
+    "over10": 3
+  },
+  "soft": {
+    "maxChannelDelta": 200,
+    "meanMaxChannelDelta": 128.02593731962557,
+    "pixels": 956344,
+    "over10": 882178
+  },
+  "raking": {
+    "maxChannelDelta": 220,
+    "meanMaxChannelDelta": 135.89757451293676,
+    "pixels": 956344,
+    "over10": 933110
+  },
+  "sweep": {
+    "maxChannelDelta": 77,
+    "meanMaxChannelDelta": 2.7878409860886877,
+    "pixels": 956344,
+    "over10": 74700
+  }
+}

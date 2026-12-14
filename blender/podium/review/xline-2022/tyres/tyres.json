@@ -1,0 +1,65 @@
+{
+  "sha256": "e578efb95e1da0403136b8b5b11f70d8a17978847f6d38afa54f6257dac3b2d2",
+  "vertices": 51936,
+  "polygons": 53472,
+  "invalidEdges": 0,
+  "selfIntersections": 0,
+  "volumeLitres": 11.14,
+  "sharedInstances": 4,
+  "maps": {
+    "Opera Gold | sidewall rubber": [
+      4096,
+      512
+    ],
+    "Opera Gold | sidewall normal": [
+      4096,
+      512
+    ],
+    "Opera Gold | tread rubber": [
+      1024,
+      512
+    ],
+    "Opera Gold | tread normal": [
+      1024,
+      512
+    ]
+  },
+  "wheels": {
+    "FrontLeft": {
+      "outsideFacesOut": true,
+      "verticalExtentMm": [
+        0.0,
+        680.0
+      ],
+      "seatedOnRim": true,
+      "brakeContact": false
+    },
+    "FrontRight": {
+      "outsideFacesOut": true,
+      "verticalExtentMm": [
+        0.0,
+        680.0
+      ],
+      "seatedOnRim": true,
+      "brakeContact": false
+    },
+    "RearLeft": {
+      "outsideFacesOut": true,
+      "verticalExtentMm": [
+        0.0,
+        680.0
+      ],
+      "seatedOnRim": true,
+      "brakeContact": false
+    },
+    "RearRight": {
+      "outsideFacesOut": true,
+      "verticalExtentMm": [
+        0.0,
+        680.0
+      ],
+      "seatedOnRim": true,
+      "brakeContact": false
+    }
+  }
+}

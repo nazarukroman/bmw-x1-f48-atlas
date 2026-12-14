@@ -199,6 +199,16 @@ body:has(atlas-exhibit) {
   top: clamp(81px, 11vh, 132px);
   pointer-events: none;
 }
+.exhibit-scene[data-ready='true'][data-stage='false'] ~ .exhibit-identity,
+.exhibit-scene[data-stage='false'] ~ .exhibit-marker:not(:hover, :focus-visible) .marker-label {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit-identity {
+    transition: opacity 160ms;
+  }
+}
 .exhibit-identity h1 {
   font:
     400 clamp(55px, 6.1vw, 98px)/0.98 'IBM Plex Mono',
@@ -223,9 +233,14 @@ body:has(atlas-exhibit) {
 .exhibit-angles span {
   font-size: 13px;
 }
+.exhibit-angles span,
 .exhibit-angles button,
 .exhibit-actions button {
   white-space: nowrap;
+}
+.exhibit-angles button[aria-pressed='false']:hover {
+  background: transparent;
+  color: var(--text);
 }
 .exhibit-angles svg {
   margin-inline-end: 3px;
@@ -556,8 +571,13 @@ body:has(atlas-exhibit) {
   clip-path: inset(50%);
 }
 
-@media (max-width: 930px) {
+@media (max-width: 1040px) {
   .exhibit-travel-help {
+    display: none;
+  }
+}
+@media (max-width: 930px) {
+  .exhibit-angles span {
     display: none;
   }
   .exhibit-card {
@@ -597,9 +617,6 @@ body:has(atlas-exhibit) {
     order: -1;
     gap: 6px;
   }
-  .exhibit-angles span {
-    display: none;
-  }
   .exhibit-travel-help {
     display: block;
     order: -2;
@@ -607,9 +624,6 @@ body:has(atlas-exhibit) {
     font-size: 12px;
   }
   .exhibit:not([data-level='podium']) .exhibit-travel-help {
-    display: none;
-  }
-  .exhibit-bottom .exhibit-angles span {
     display: none;
   }
   .exhibit-actions {

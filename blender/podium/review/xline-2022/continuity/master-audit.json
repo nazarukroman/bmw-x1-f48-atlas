@@ -1,0 +1,83 @@
+{
+  "version": "5.3.0",
+  "surfaces": {
+    "Body trim": {
+      "vertices": 104517,
+      "faces": 123493,
+      "meshValid": true
+    },
+    "Driver door trim.001": {
+      "vertices": 12749,
+      "faces": 22057,
+      "meshValid": true
+    },
+    "Front fender L": {
+      "vertices": 8713,
+      "faces": 16019,
+      "meshValid": true
+    },
+    "Front fender R": {
+      "vertices": 8717,
+      "faces": 16019,
+      "meshValid": true
+    }
+  },
+  "images": {
+    "Metallic basecoat | 76 mm": {
+      "packed": true,
+      "colorSpace": "Non-Color",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "Moulded grain | 118 mm": {
+      "packed": true,
+      "colorSpace": "Non-Color",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "Vulcanised rubber | satin": {
+      "packed": true,
+      "colorSpace": "Non-Color",
+      "size": [
+        256,
+        256
+      ]
+    }
+  },
+  "backdrops": {
+    "Photo | front-quarter": [
+      [
+        "front-quarter.jpg",
+        true
+      ]
+    ],
+    "Photo | rear-quarter": [
+      [
+        "rear-quarter.jpg",
+        true
+      ]
+    ],
+    "Photo | front": [
+      [
+        "front.jpg",
+        true
+      ]
+    ],
+    "Photo | rear": [
+      [
+        "rear.jpg",
+        true
+      ]
+    ],
+    "Photo | profile": [
+      [
+        "profile.jpg",
+        true
+      ]
+    ]
+  }
+}

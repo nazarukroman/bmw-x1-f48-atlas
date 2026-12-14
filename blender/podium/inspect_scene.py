@@ -66,15 +66,14 @@ def export(mode, selected):
     path.mkdir(parents=True,exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=str(path/(mode+'.glb')),export_format='GLB',use_selection=True,use_active_scene=True,
             export_extras=True,export_animations=False,export_cameras=False,export_lights=False,
-            export_tangents=mode in ('exterior','cabin'),export_image_format='WEBP',export_image_quality=91)
+            export_tangents=mode in ('exterior','corner','cabin','underfloor','tyre'),export_image_format='WEBP',export_image_quality=91)
 
 def underfloor_parts():
-    sys.path.insert(0,str(HERE.parent))
-    from exhaust import library_meshes
-    floor=bpy.data.objects.new('Underfloor study',None)
-    scene.collection.objects.link(floor)
-    library_meshes(floor,lambda n:n.startswith(('Floor pan','Longitudinal rail','Pressed floor rib','Engine splash panel','Heat shield')))
-    return parts(floor.name)
+    result=parts('Underfloor study')+parts('Brakes')
+    for axle in ('Front','Rear'):
+        for side in ('Left','Right'):
+            result.extend(parts('Wheel'+axle+side))
+    return result
 
 if 'proportions' in args:
     from inspection_views import render_views
@@ -83,6 +82,8 @@ if 'envelope' in args:
     import numpy as np
     path=Path(args[args.index('envelope')+1])
     np.save(path,[tuple(o.matrix_world@v.co) for o in meshes for v in o.data.vertices])
+if 'export' in args or 'tyre' in args:
+    export('tyre',[bpy.data.objects['TyreFrontLeft']])
 if 'export' in args:
     export('exterior',[o for o in scene.objects if o.type in ('MESH','EMPTY')])
     export('corner',[o for o in meshes if o.name in corner_names])
@@ -97,19 +98,19 @@ if 'export' in args:
     bpy.context.view_layer.update()
     floor_parts=underfloor_parts()
     export('underfloor',floor_parts+exhaust_parts)
-    for o in reversed(floor_parts):
-        bpy.data.objects.remove(o,do_unlink=True)
 if 'render' in args:
     for name,config in cameras.items():
         camera=camera_for(name,config)
         scene.camera=camera
         render('match-'+name,*(v*2 for v in config['size']))
+if 'render' in args or 'wheel-posters' in args:
     scene.camera=camera_for('front-quarter',cameras['front-quarter'])
     set_visible(lambda ob:ob.name in corner_names)
     render('match-corner',1920,1080)
     set_visible(lambda ob:True)
     aim((-5.4,-6.1,2.0),(-.06,0,.72),60)
     render('exterior',1120,680)
+if 'render' in args:
     set_visible(lambda ob:ob.name in cabin_names)
     aim((.60,-.12,1.29),(-.69,.00,.94),31)
     render('cabin',960,600)
@@ -152,13 +153,33 @@ if 'render' in args:
         t=radians(angle)
         aim(target+Vector((3.6*cos(t),3.6*sin(t),.68)),target,68)
         render('sweep-'+str(i),800,550)
+if 'render' in args or 'tyre-poster' in args:
+    tyre=bpy.data.objects['TyreFrontLeft']
+    set_visible(lambda ob:ob==tyre)
+    centre=tyre.matrix_world.translation
+    aim(centre+Vector((1.18,-.89,.46)),centre,47)
+    render('tyre',1440,1120)
+    aim(centre+Vector((.732,0,.022)),centre,55)
+    render('tread',1080,1080)
+    badge=centre+Vector((0,0,.275))
+    aim(badge+Vector((0,-.479,.062)),badge,32)
+    render('sidewall',1440,800)
 if 'render' in args or 'underfloor-poster' in args:
-    floor_parts=underfloor_parts()
-    set_visible(lambda ob:ob in parts('Exhaust system'))
-    aim((3.40,-2.44,-4.50),(.06,0,.30),44)
-    render('underfloor',900,590)
-    for o in reversed(floor_parts):
-        bpy.data.objects.remove(o,do_unlink=True)
+    visible=set(underfloor_parts()+parts('Exhaust system'))
+    set_visible(lambda ob:ob in visible)
+    aim((.71,-1.75,-5.48),(.02,0,.31),43)
+    lamps=[]
+    for pos,energy in [((-.8,-2,-3.8),235),((1.7,2,-1.8),125)]:
+        light=bpy.data.lights.new('Workshop fill','AREA')
+        light.size,light.energy=3.8,energy
+        lamp=bpy.data.objects.new(light.name,light)
+        scene.collection.objects.link(lamp)
+        lamp.location=pos
+        lamp.rotation_euler=(Vector((.0,0,.28))-lamp.location).to_track_quat('-Z','Y').to_euler()
+        lamps.append(lamp)
+    render('underfloor',1440,944)
+    for lamp in lamps:
+        bpy.data.lights.remove(lamp.data,do_unlink=True)
     set_visible(lambda ob:True)
 if 'rear-sweep' in args:
     from math import tan

@@ -16,7 +16,7 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
   'meshopt.decoder': MeshoptDecoder,
 });
 const results = {};
-for (const mode of ['exterior', 'corner', 'cabin', 'exhaust', 'cargo', 'underfloor']) {
+for (const mode of ['exterior', 'corner', 'cabin', 'exhaust', 'cargo', 'underfloor', 'tyre']) {
   const file = 'public/models/inspection/' + mode + '.glb';
   const doc = await io.read(file);
   doc.getRoot().setExtras({

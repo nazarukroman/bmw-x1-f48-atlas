@@ -14,7 +14,7 @@ const rows = [];
 try {
   const backend = 'webgpu';
   {
-    for (const mode of ['corner', 'exterior', 'exhaust', 'cabin', 'cargo', 'engine', 'underfloor']) {
+    for (const mode of ['corner', 'exterior', 'exhaust', 'cabin', 'cargo', 'engine', 'underfloor', 'tyre']) {
       browser = await chromium.launch({
         channel: 'chrome',
         headless: true,

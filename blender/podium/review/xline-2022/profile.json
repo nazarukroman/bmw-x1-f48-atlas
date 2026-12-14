@@ -1,0 +1,40 @@
+{
+  "source": "BMW P90368084 xDrive25d xLine, 1280 by 854",
+  "method": "First row of a luminance transition in a 24 pixel wide median scan, using the same threshold and bounds on all three frames. Proxy only, sensitive to lighting. Coordinates are in the original frame before cropping.",
+  "frontWheelOpening": {
+    "column": 346,
+    "start": 575,
+    "stop": 588,
+    "threshold": 18,
+    "bright": false,
+    "rows": {
+      "photo": 580,
+      "before": 582,
+      "after": 580
+    }
+  },
+  "rearWheelOpening": {
+    "column": 877,
+    "start": 575,
+    "stop": 588,
+    "threshold": 18,
+    "bright": false,
+    "rows": {
+      "photo": 580,
+      "before": 583,
+      "after": 581
+    }
+  },
+  "sillHighlight": {
+    "column": 600,
+    "start": 670,
+    "stop": 684,
+    "threshold": 160,
+    "bright": true,
+    "rows": {
+      "photo": 671,
+      "before": 677,
+      "after": 673
+    }
+  }
+}

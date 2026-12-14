@@ -1,0 +1,491 @@
+{
+  "browser": "158.0.8127.108",
+  "models": {
+    "exterior": "14d50c037bcd6780d7b08033a564f9c49967bb7002556773ee8ce66c4860278f",
+    "daylight": "81eedcc52997713a0cca2b69bf8d3101f9473c21928476d4f4c6d04fd812567b"
+  },
+  "views": [
+    {
+      "name": "rear",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "240",
+        "triangles": "774727",
+        "ready": "exterior"
+      },
+      "hash": "d282b49c02fd7cdb631ada6b409109e8a0a9e40932be0e9d08d9f8c47016798a",
+      "pose": [
+        1.699,
+        0.858,
+        0.804,
+        -80,
+        5,
+        7
+      ]
+    },
+    {
+      "name": "flap",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "233",
+        "triangles": "711772",
+        "ready": "exterior"
+      },
+      "hash": "46f8ac8058d9dac28dce7881cbed8b3e096f9e6d12e491a6ecaa3116dbf57108",
+      "pose": [
+        1.366,
+        0.83,
+        1.041,
+        -82,
+        8,
+        7
+      ]
+    },
+    {
+      "name": "quarter",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "251",
+        "triangles": "790674",
+        "ready": "exterior"
+      },
+      "hash": "519028993bc7bf7d5352d130307b1e447add56b2f7091cc9f865828e931b0f6d",
+      "pose": [
+        1.16,
+        0.8,
+        1.085,
+        -91,
+        4,
+        3
+      ]
+    },
+    {
+      "name": "roof",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "253",
+        "triangles": "781770",
+        "ready": "exterior"
+      },
+      "hash": "5f9bd036ca932625ff40c4829edb867d70bf7328b2fe369c919479a49f3969a3",
+      "pose": [
+        1.584,
+        0,
+        1.485,
+        1,
+        72,
+        1
+      ]
+    },
+    {
+      "name": "rail",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "278",
+        "triangles": "1029758",
+        "ready": "exterior"
+      },
+      "hash": "323a55af78b52d688f06fdad4689c81d13b82914abf4bc16f0c039f759fc15ef",
+      "pose": [
+        1.595,
+        0.521,
+        1.475,
+        -43,
+        48,
+        7
+      ]
+    },
+    {
+      "name": "pillar",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "334",
+        "triangles": "1165165",
+        "ready": "exterior"
+      },
+      "hash": "30c1b0791ef737fce79640682c425b69c8fa007e44af232694f3cc1b1ee2eaf6",
+      "pose": [
+        0.209,
+        0.828,
+        0.91,
+        -96,
+        3,
+        0
+      ]
+    },
+    {
+      "name": "middle",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "235",
+        "triangles": "797543",
+        "ready": "exterior"
+      },
+      "hash": "2c9f9fc9315629eafd2c96b85e7411590cd13f9ee2e5f9a6cd39557572c48e2a",
+      "pose": [
+        0.238,
+        0.795,
+        1.084,
+        -92,
+        5,
+        9
+      ]
+    },
+    {
+      "name": "hinge",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "301",
+        "triangles": "832673",
+        "ready": "exterior"
+      },
+      "hash": "0b204085e5e3d39cf71868d304e0c4cb7bb46ad5864a5810f27810643e8cb024",
+      "pose": [
+        -0.852,
+        0.855,
+        0.758,
+        -80,
+        3,
+        1
+      ]
+    },
+    {
+      "name": "mirror",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "233",
+        "triangles": "875857",
+        "ready": "exterior"
+      },
+      "hash": "f378c11bbbe391d663becd260a76aebcf126e04b1e292fbf4356ed9eaa44e3e0",
+      "pose": [
+        -0.815,
+        0.802,
+        1.01,
+        -102,
+        12,
+        7
+      ]
+    },
+    {
+      "name": "lamp",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "223",
+        "triangles": "751356",
+        "ready": "exterior"
+      },
+      "hash": "2640d90bb1b05d84a1c8f2750a7dd0254b6d86da8d82a69537c8edff27975902",
+      "pose": [
+        -1.743,
+        0.86,
+        0.814,
+        -92,
+        4,
+        8
+      ]
+    },
+    {
+      "name": "wheel",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "371",
+        "triangles": "1117755",
+        "ready": "exterior"
+      },
+      "hash": "ce5c284d8bbc1ef1821d5ff0f1d20d7487b4e307fbd0a1faec3be71c8dd959b7",
+      "pose": [
+        -1.562,
+        0.872,
+        0.741,
+        -115,
+        -5,
+        4
+      ]
+    },
+    {
+      "name": "left-rear",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "240",
+        "triangles": "754008",
+        "ready": "exterior"
+      },
+      "hash": "4121fb13100d9121e03a4f62cf49fccababd15ef6d4980c60cde6a620b7e5070",
+      "pose": [
+        1.727,
+        -0.853,
+        0.795,
+        78,
+        6,
+        7
+      ]
+    },
+    {
+      "name": "left-front",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "218",
+        "triangles": "711907",
+        "ready": "exterior"
+      },
+      "hash": "8aeb576393c6efcbcf663b5473cd0109347f878cbe84f21514c31eabc87689ea",
+      "pose": [
+        -1.731,
+        -0.844,
+        0.809,
+        93,
+        4,
+        7
+      ]
+    },
+    {
+      "name": "left-door",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "340",
+        "triangles": "1112661",
+        "ready": "exterior"
+      },
+      "hash": "8a0175155dd6bcc793df87dff7b77bbbea7b0de1899d469fc9b57327fb198e99",
+      "pose": [
+        -0.35,
+        -0.834,
+        0.917,
+        96,
+        2,
+        1
+      ]
+    },
+    {
+      "name": "sill",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "249",
+        "triangles": "827914",
+        "ready": "exterior"
+      },
+      "hash": "29e40961672239b160d5486ded4be12e8dd8365ef958fcf82862a97146e414a2",
+      "pose": [
+        0.144,
+        0.874,
+        0.407,
+        -94,
+        0,
+        7
+      ]
+    },
+    {
+      "name": "profile",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "452",
+        "triangles": "1362383",
+        "ready": "exterior"
+      },
+      "hash": "14b11b95c053c27b1f09c56d225bc02aeef5f42a9bd5ca75c96559310d3a60c4",
+      "pose": [
+        0.26,
+        0.854,
+        0.9,
+        -90,
+        5,
+        -5
+      ]
+    },
+    {
+      "name": "fuel",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "182",
+        "triangles": "571479",
+        "ready": "exterior"
+      },
+      "hash": "c1f7612137996ec394f7fd6b2f7bb11e67d909a99aef88edad310733b40e6009",
+      "pose": [
+        1.415,
+        0.84,
+        1.013,
+        -89,
+        0,
+        12
+      ]
+    },
+    {
+      "name": "tail",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "323",
+        "triangles": "1069873",
+        "ready": "exterior"
+      },
+      "hash": "808ce508388ccd8cb9a650cb447cf62076156e12b580865ba406a005982770cb",
+      "pose": [
+        1.89,
+        0.815,
+        0.94,
+        -62,
+        6,
+        6
+      ]
+    },
+    {
+      "name": "pillar-rake",
+      "stats": {
+        "backend": "webgpu",
+        "light": "raking",
+        "stage": "true",
+        "valve": "0",
+        "calls": "295",
+        "triangles": "914026",
+        "ready": "exterior"
+      },
+      "hash": "8fd23636e05060105e72d84544b14f2cff82753d2dec9527007fb2f4454942e0",
+      "pose": [
+        0.18,
+        0.89,
+        0.775,
+        -69,
+        4,
+        4
+      ]
+    },
+    {
+      "name": "roof-rake",
+      "stats": {
+        "backend": "webgpu",
+        "light": "raking",
+        "stage": "true",
+        "valve": "0",
+        "calls": "236",
+        "triangles": "757412",
+        "ready": "exterior"
+      },
+      "hash": "a815d489a5bf1a9fe227dcb77a11f9ab74530900e956691819ec5b74d7632466",
+      "pose": [
+        1.59,
+        0,
+        1.48,
+        1,
+        65,
+        2
+      ]
+    },
+    {
+      "name": "nose",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "448",
+        "triangles": "1358427",
+        "ready": "exterior"
+      },
+      "hash": "e6a7cfc94be30bf15c79e1b9c260b64af61f5cf7b2e29bc2ea0a0ccbc2f5d603",
+      "pose": [
+        -1.44,
+        0.845,
+        0.929,
+        -127,
+        11,
+        0
+      ]
+    },
+    {
+      "name": "hood",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "448",
+        "triangles": "1349429",
+        "ready": "exterior"
+      },
+      "hash": "c007ea8f6caa42903d5d854c12da81b715ff7ec5c2eeecdef77b1e890ef82cd3",
+      "pose": [
+        -1.873,
+        0.33,
+        0.824,
+        -165,
+        27,
+        2
+      ]
+    },
+    {
+      "name": "full",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "518",
+        "triangles": "1378853",
+        "ready": "exterior"
+      },
+      "hash": "d26d16e4a30d7e2d399f1be25ae193e34cee1af3161275e0baa8b8551b244cb5"
+    }
+  ],
+  "errors": [],
+  "box": {
+    "x": 30.234375,
+    "y": 99.546875,
+    "width": 1451.53125,
+    "height": 785.859375
+  }
+}

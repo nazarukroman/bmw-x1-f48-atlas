@@ -1,0 +1,234 @@
+{
+  "sha256": "350737bfcfcf13fed89df1c9f492d0f75c0898563c45ab19189e72edda517e32",
+  "scene": "BMW X1 | exterior and cabin",
+  "wheelCentersMm": {
+    "FrontLeft": [
+      -1355.0,
+      -780.5,
+      340.0
+    ],
+    "FrontRight": [
+      -1355.0,
+      780.5,
+      340.0
+    ],
+    "RearLeft": [
+      1315.0,
+      -781.0,
+      340.0
+    ],
+    "RearRight": [
+      1315.0,
+      781.0,
+      340.0
+    ]
+  },
+  "wheelbaseMm": 2670.0,
+  "minimumZmm": {
+    "Acoustic floor liners": 197.79,
+    "Engine splash panel": 183.0,
+    "Exhaust hangers": 209.0,
+    "Floor pan": 264.0,
+    "Front axle carrier and mounts": 192.7,
+    "Front final drive and PTO": 239.0,
+    "Front halfshaft L": 290.0,
+    "Front halfshaft R": 290.0,
+    "Front MacPherson struts": 309.0,
+    "Front steering rack and rods": 311.16,
+    "Front upright and hub L": 187.0,
+    "Front upright and hub R": 187.0,
+    "Front wishbones and ball joints": 189.2,
+    "Fuel tank and straps": 194.76,
+    "Heat shield": 189.0,
+    "HOC coupling and hydraulic unit": 200.98,
+    "Longitudinal rail L": 224.5,
+    "Longitudinal rail R": 224.5,
+    "Pressed floor rib L": 248.0,
+    "Pressed floor rib L.001": 248.0,
+    "Pressed floor rib L.002": 372.0,
+    "Pressed floor rib L.003": 371.0,
+    "Pressed floor rib R": 248.0,
+    "Pressed floor rib R.001": 248.0,
+    "Pressed floor rib R.002": 372.0,
+    "Pressed floor rib R.003": 371.0,
+    "Rear axle carrier": 236.5,
+    "Rear differential support": 311.66,
+    "Rear final drive casting": 204.42,
+    "Rear halfshaft L": 290.0,
+    "Rear halfshaft R": 290.0,
+    "Rear silencer insulation": 191.94,
+    "Rear springs and dampers": 216.0,
+    "Rear stabilizer": 216.0,
+    "Rear trailing arms": 200.54,
+    "Rear transverse links": 198.0,
+    "Rear tunnel cross ties": 185.98,
+    "Rear upright and hub L": 187.0,
+    "Rear upright and hub R": 187.0,
+    "Tunnel and sill reinforcement": 195.5,
+    "Two piece propshaft": 265.0,
+    "Exhaust couplings and flex joint": 194.5,
+    "Exhaust valve plate": 277.6,
+    "Valve spindle": 313.0,
+    "Front pipe illustrative": 192.05,
+    "Pressed rear silencer shell": 273.96,
+    "Rolled end seam": 295.11,
+    "Rolled end seam.001": 295.11,
+    "Silencer end plate": 298.89,
+    "Silencer end plate.001": 298.89,
+    "Silencer outlet bend L": 267.05,
+    "Silencer outlet bend R": 267.05,
+    "Silencer pressed ribs": 270.19,
+    "Silencer pressing": 276.68,
+    "Silencer pressing.001": 276.68,
+    "Silencer pressing.002": 276.68,
+    "Silencer pressing.003": 276.68,
+    "Silencer seam and pressings": 267.0,
+    "Tailpipe bore L": 281.0,
+    "Tailpipe bore R": 281.0,
+    "Tailpipe_L": 269.0,
+    "Tailpipe_R": 269.0,
+    "Valve actuator housing": 318.0
+  },
+  "contacts": [
+    [
+      "Front upright and hub L",
+      "Front wishbones and ball joints"
+    ],
+    [
+      "Front upright and hub L",
+      "Front MacPherson struts"
+    ],
+    [
+      "Front upright and hub L",
+      "Front steering rack and rods"
+    ],
+    [
+      "Front upright and hub L",
+      "BrakeFrontLeft"
+    ],
+    [
+      "Front upright and hub L",
+      "Front halfshaft L"
+    ],
+    [
+      "Front halfshaft L",
+      "Front final drive and PTO"
+    ],
+    [
+      "Front upright and hub L",
+      "AlloyFrontLeft"
+    ],
+    [
+      "Front upright and hub R",
+      "Front wishbones and ball joints"
+    ],
+    [
+      "Front upright and hub R",
+      "Front MacPherson struts"
+    ],
+    [
+      "Front upright and hub R",
+      "Front steering rack and rods"
+    ],
+    [
+      "Front upright and hub R",
+      "BrakeFrontRight"
+    ],
+    [
+      "Front upright and hub R",
+      "Front halfshaft R"
+    ],
+    [
+      "Front halfshaft R",
+      "Front final drive and PTO"
+    ],
+    [
+      "Front upright and hub R",
+      "AlloyFrontRight"
+    ],
+    [
+      "Rear upright and hub L",
+      "Rear transverse links"
+    ],
+    [
+      "Rear upright and hub L",
+      "Rear trailing arms"
+    ],
+    [
+      "Rear upright and hub L",
+      "Rear springs and dampers"
+    ],
+    [
+      "Rear upright and hub L",
+      "BrakeRearLeft"
+    ],
+    [
+      "Rear upright and hub L",
+      "Rear halfshaft L"
+    ],
+    [
+      "Rear halfshaft L",
+      "Rear final drive casting"
+    ],
+    [
+      "Rear upright and hub L",
+      "AlloyRearLeft"
+    ],
+    [
+      "Rear upright and hub R",
+      "Rear transverse links"
+    ],
+    [
+      "Rear upright and hub R",
+      "Rear trailing arms"
+    ],
+    [
+      "Rear upright and hub R",
+      "Rear springs and dampers"
+    ],
+    [
+      "Rear upright and hub R",
+      "BrakeRearRight"
+    ],
+    [
+      "Rear upright and hub R",
+      "Rear halfshaft R"
+    ],
+    [
+      "Rear halfshaft R",
+      "Rear final drive casting"
+    ],
+    [
+      "Rear upright and hub R",
+      "AlloyRearRight"
+    ],
+    [
+      "Front wishbones and ball joints",
+      "Front axle carrier and mounts"
+    ],
+    [
+      "Rear transverse links",
+      "Rear axle carrier"
+    ],
+    [
+      "Front final drive and PTO",
+      "Two piece propshaft"
+    ],
+    [
+      "Two piece propshaft",
+      "HOC coupling and hydraulic unit"
+    ],
+    [
+      "HOC coupling and hydraulic unit",
+      "Rear final drive casting"
+    ],
+    [
+      "Front pipe illustrative",
+      "Pressed rear silencer shell"
+    ]
+  ],
+  "testedTyrePairs": 252,
+  "tyreIntersections": 0,
+  "alloyContactsOutsideHubs": 0,
+  "shieldHitsOnShaftOrExhaustPipe": 0
+}

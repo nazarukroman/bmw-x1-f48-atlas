@@ -1,0 +1,35 @@
+{
+  "units": "mm",
+  "method": "Leading X coordinate per object, after Meshopt decoding and applying world transforms. Negative X faces forward.",
+  "before": {
+    "sha256": "131c8ca68a5deb849f0fda8c5d9611550c61407c0fd3db0ef84b357c68b106c1",
+    "plateX": -2204,
+    "trimX": -2199.9,
+    "bottomLouvreX": -2153,
+    "trimBehindPlate": 4.1,
+    "trimAheadOfLouvre": 46.9,
+    "persistentNodeCount": 27,
+    "insertMaterials": [
+      "Fog lamp | prismatic lens",
+      "Optics | metallised reflector",
+      "xLine | polished perimeter"
+    ],
+    "lensMaterials": [
+      "Fog lamp | prismatic lens"
+    ]
+  },
+  "after": {
+    "sha256": "a7a2c675ccc1e1cd6078404c365bbbc050e5111eb26c82264dd169f00b335754",
+    "plateX": -2204,
+    "trimX": -2167.5,
+    "bottomLouvreX": -2148,
+    "trimBehindPlate": 36.5,
+    "trimAheadOfLouvre": 19.5,
+    "persistentNodeCount": 27,
+    "insertMaterials": [
+      "Arch | textured polymer",
+      "Intake | shadowed duct"
+    ],
+    "lensMaterials": []
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "exterior": {
+    "before": {
+      "namedNodes": 188,
+      "bytes": 12340688,
+      "sha256": "a5cec229fe9aba8d63642c4c760a51515154f577784231eec8749032e86ac3f3"
+    },
+    "after": {
+      "namedNodes": 188,
+      "bytes": 12361536,
+      "sha256": "14d50c037bcd6780d7b08033a564f9c49967bb7002556773ee8ce66c4860278f"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [
+      "Front bumper cover",
+      "Front fender L",
+      "Front fender R",
+      "Rear bumper shoulder"
+    ],
+    "added": [],
+    "quantizedNodes": {
+      "Front bumper cover": {
+        "parent": "Exterior",
+        "before": {
+          "translation": [
+            -1.85107,
+            0.53605,
+            -0.00062
+          ],
+          "scale": [
+            0.9017,
+            0.9017,
+            0.9017
+          ]
+        },
+        "after": {
+          "translation": [
+            -1.84873,
+            0.55231,
+            -0.00062
+          ],
+          "scale": [
+            0.9017,
+            0.9017,
+            0.9017
+          ]
+        }
+      },
+      "Front fender L": {
+        "parent": "Exterior",
+        "before": {
+          "translation": [
+            -1.28709,
+            0.75983,
+            0.79906
+          ],
+          "scale": [
+            0.55204,
+            0.55204,
+            0.55204
+          ]
+        },
+        "after": {
+          "translation": [
+            -1.28206,
+            0.76048,
+            0.79906
+          ],
+          "scale": [
+            0.55706,
+            0.55706,
+            0.55706
+          ]
+        }
+      },
+      "Front fender R": {
+        "parent": "Exterior",
+        "before": {
+          "translation": [
+            -1.28709,
+            0.75983,
+            -0.80031
+          ],
+          "scale": [
+            0.55204,
+            0.55204,
+            0.55204
+          ]
+        },
+        "after": {
+          "translation": [
+            -1.28206,
+            0.76048,
+            -0.80031
+          ],
+          "scale": [
+            0.55706,
+            0.55706,
+            0.55706
+          ]
+        }
+      },
+      "Rear bumper shoulder": {
+        "parent": "Exterior",
+        "before": {
+          "translation": [
+            1.88183,
+            0.76249,
+            -0.00062
+          ],
+          "scale": [
+            0.89685,
+            0.89685,
+            0.89685
+          ]
+        },
+        "after": {
+          "translation": [
+            1.87786,
+            0.76249,
+            -0.00063
+          ],
+          "scale": [
+            0.89758,
+            0.89758,
+            0.89758
+          ]
+        }
+      }
+    }
+  },
+  "corner": {
+    "before": {
+      "namedNodes": 6,
+      "bytes": 2614348,
+      "sha256": "a913ca5e434767d889288a7133793cc32de4382e41dccec054b25d37b4985532"
+    },
+    "after": {
+      "namedNodes": 6,
+      "bytes": 2615396,
+      "sha256": "579e8ac044b71479ea0b0309f15ee7a63f0cfed6c8441911361a5a351de97acd"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [
+      "Front fender L"
+    ],
+    "added": [],
+    "quantizedNodes": {
+      "Front fender L": {
+        "parent": null,
+        "before": {
+          "translation": [
+            -1.28709,
+            0.75983,
+            0.79906
+          ],
+          "scale": [
+            0.55204,
+            0.55204,
+            0.55204
+          ]
+        },
+        "after": {
+          "translation": [
+            -1.28206,
+            0.76048,
+            0.79906
+          ],
+          "scale": [
+            0.55706,
+            0.55706,
+            0.55706
+          ]
+        }
+      }
+    }
+  }
+}

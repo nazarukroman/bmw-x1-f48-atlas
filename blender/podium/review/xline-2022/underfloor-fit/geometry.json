@@ -1,0 +1,68 @@
+{
+  "before": {
+    "carrierPlateSelfIntersections": [
+      64,
+      66
+    ],
+    "braceSelfIntersections": [
+      12,
+      12
+    ],
+    "crossbarSelfIntersections": 0,
+    "crossbarToExhaustPairs": 0,
+    "braceToCrossbarPairs": [
+      19,
+      14
+    ],
+    "braceToCoverPairs": [
+      171,
+      171
+    ],
+    "braceToTankPairs": [
+      188,
+      188
+    ],
+    "tankToCoverPairs": 665,
+    "plateToHalfshaftPairs": [
+      0,
+      0
+    ],
+    "plateToLinkPairs": [
+      0,
+      0
+    ]
+  },
+  "after": {
+    "carrierPlateSelfIntersections": [
+      0,
+      0
+    ],
+    "braceSelfIntersections": [
+      0,
+      0
+    ],
+    "crossbarSelfIntersections": 0,
+    "crossbarToExhaustPairs": 0,
+    "braceToCrossbarPairs": [
+      0,
+      0
+    ],
+    "braceToCoverPairs": [
+      0,
+      0
+    ],
+    "braceToTankPairs": [
+      0,
+      0
+    ],
+    "tankToCoverPairs": 0,
+    "plateToHalfshaftPairs": [
+      0,
+      0
+    ],
+    "plateToLinkPairs": [
+      0,
+      0
+    ]
+  }
+}

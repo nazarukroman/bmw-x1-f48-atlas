@@ -1,0 +1,316 @@
+{
+  "browser": "158.0.8127.108",
+  "models": {
+    "exterior": "964bc754499d91c7cb9a3e2be43007419c4ca3cbd86af08a47b3b8261d7b7662",
+    "daylight": "84265eeb180d942dbd2fcf84b70ec3a47932331254957b219ad3737244616011",
+    "corner": "9a536ad577f04950414b5a96fb655653434aae5b38f70ef80285d05ce08cf4d5"
+  },
+  "views": [
+    {
+      "name": "bumper",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "466",
+        "triangles": "1317604",
+        "ready": "exterior"
+      },
+      "hash": "7b12350ffde008153876b59e41d04b490cff7dcaf731da3743d32ac821bb0fd9"
+    },
+    {
+      "name": "rear",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "450",
+        "triangles": "1322485",
+        "ready": "exterior"
+      },
+      "hash": "2ab2a77dbc820bb5a7541a4cad464b211defcc71c4178036a4b39a1c1d94158f"
+    },
+    {
+      "name": "lamp",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "359",
+        "triangles": "1225609",
+        "ready": "exterior"
+      },
+      "hash": "39832c0de985d58a291c0ad048101925ddf5ac12b7799bf0ec5e6a127f2c6165"
+    },
+    {
+      "name": "back",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "435",
+        "triangles": "1319167",
+        "ready": "exterior"
+      },
+      "hash": "92a867ea34af6193244b3213aa94277706c2377bf50e5c421bfaaac1385a3603"
+    },
+    {
+      "name": "turned",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "217",
+        "triangles": "702338",
+        "ready": "exterior"
+      },
+      "hash": "1fb2fa1af9774b8fc9e7d1b6239472ff228d857ef1fee7c569fefeaef620f0e6"
+    },
+    {
+      "name": "right",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "413",
+        "triangles": "1308565",
+        "ready": "exterior"
+      },
+      "hash": "b32c236665dd2b2881e03bdf5a0f37a031839bd5eb6c38db2847ecdb168b6bc2"
+    },
+    {
+      "name": "lamp-soft",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "true",
+        "valve": "0",
+        "calls": "366",
+        "triangles": "1118659",
+        "ready": "exterior"
+      },
+      "hash": "f8dea65525118b86ea4c2dfcee35ef65e34a1f7cd61bbe1f10854fb6c02dc33d"
+    },
+    {
+      "name": "lamp-studio",
+      "stats": {
+        "backend": "webgpu",
+        "light": "raking",
+        "stage": "true",
+        "valve": "0",
+        "calls": "364",
+        "triangles": "1117995",
+        "ready": "exterior"
+      },
+      "hash": "7e7699d26f1dc6001c67830a41c1511d540473a01a73e33d60c1f540dc280e22"
+    },
+    {
+      "name": "profiles",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "356",
+        "triangles": "1075833",
+        "ready": "exterior"
+      },
+      "hash": "541f353fee6474301510adac021f9c83e42f4d3e9d087a23976663b093acbb87"
+    },
+    {
+      "name": "badge",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "446",
+        "triangles": "1321909",
+        "ready": "exterior"
+      },
+      "hash": "95c10a2c51b1052b4ccaa7778cc8d0882d449a85fd7834a3562b4141e1a311e7"
+    },
+    {
+      "name": "full",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "492",
+        "triangles": "1322989",
+        "ready": "exterior"
+      },
+      "hash": "875972123a8c7018a717b7bd9328e7efec1d3560bed33bf81cf2325d938046b5"
+    },
+    {
+      "name": "side",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "450",
+        "triangles": "1322485",
+        "ready": "exterior"
+      },
+      "hash": "1e2c6e74c9b7a42321eaa18a1dc7a4abb0f8c43634b2a10f4c1a924a4a972f4c"
+    },
+    {
+      "name": "quarter",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "450",
+        "triangles": "1322485",
+        "ready": "exterior"
+      },
+      "hash": "dfb47dba6e5e5ea5c5c37e04f02929e0facb5837d69869bf01a8b740633ea4aa"
+    },
+    {
+      "name": "passenger",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "450",
+        "triangles": "1322485",
+        "ready": "exterior"
+      },
+      "hash": "192d685179c2c89b4b681b6f40077b58dd6f6a1e8f4774b4858a598dca09312e"
+    },
+    {
+      "name": "arch",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "249",
+        "triangles": "721421",
+        "ready": "exterior"
+      },
+      "hash": "87270e40e2fcf29ab661205cc408c883c664b5c934ae8ff12b281b9659f78dfd"
+    },
+    {
+      "name": "arch-angle",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "312",
+        "triangles": "1033843",
+        "ready": "exterior"
+      },
+      "hash": "e16c291f25788123fbec1cb89b2c0f5ed61002b07eabfb798c4088d3244fa176"
+    },
+    {
+      "name": "nose",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "450",
+        "triangles": "1245676",
+        "ready": "exterior"
+      },
+      "hash": "867f219758f84b0a79e65b54420fdf665c2a3d5ac8382dac5ceaf463ab79b2d6"
+    },
+    {
+      "name": "head",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "258",
+        "triangles": "796045",
+        "ready": "exterior"
+      },
+      "hash": "141e8581ce9f7676a5bb03a691060123b4e2d16f65c05e63fb3a9d41b519dffd"
+    },
+    {
+      "name": "grille",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "450",
+        "triangles": "1322485",
+        "ready": "exterior"
+      },
+      "hash": "e6259ae8f47155f5f4e455fd867a8a5726bdfa42b89f486500f1987229cdde1c"
+    },
+    {
+      "name": "grille-soft",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "true",
+        "valve": "0",
+        "calls": "454",
+        "triangles": "1322493",
+        "ready": "exterior"
+      },
+      "hash": "30ded1bcdcba6a9e6db3bcb0c72e5012ccee2ac7e5bdce90b5abdd48d25fe766"
+    },
+    {
+      "name": "grille-studio",
+      "stats": {
+        "backend": "webgpu",
+        "light": "raking",
+        "stage": "true",
+        "valve": "0",
+        "calls": "454",
+        "triangles": "1322493",
+        "ready": "exterior"
+      },
+      "hash": "bbc299aa950a639b8b7fc6fec05ef2241868da9b0cdedb2336d616b7d8793d06"
+    },
+    {
+      "name": "corner",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "false",
+        "valve": "",
+        "calls": "73",
+        "triangles": "191798",
+        "ready": "corner"
+      },
+      "hash": "d54691c1a4abaff2717a19667a2387892dfdb951093160ffab42d26743dbb6f6"
+    },
+    {
+      "name": "corner-studio",
+      "stats": {
+        "backend": "webgpu",
+        "light": "raking",
+        "stage": "false",
+        "valve": "",
+        "calls": "31",
+        "triangles": "191294",
+        "ready": "corner"
+      },
+      "hash": "7b02e397adafb11d9ae8bbf584484df706325f9e0aee5e1a319f81754e666203"
+    }
+  ],
+  "errors": [],
+  "box": {
+    "x": 30.234375,
+    "y": 99.546875,
+    "width": 1451.53125,
+    "height": 785.859375
+  }
+}

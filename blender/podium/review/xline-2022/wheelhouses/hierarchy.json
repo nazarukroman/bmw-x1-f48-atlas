@@ -1,0 +1,148 @@
+{
+  "exterior": {
+    "before": {
+      "namedNodes": 188,
+      "bytes": 12361536,
+      "sha256": "14d50c037bcd6780d7b08033a564f9c49967bb7002556773ee8ce66c4860278f"
+    },
+    "after": {
+      "namedNodes": 188,
+      "bytes": 13049264,
+      "sha256": "2ed7226073f12a4b112be899682e18290f64651eb42aeb3370d1923ad4349b22"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [
+      "Rear wheelhouse closing flange",
+      "Rear wheelhouse closing flange.001",
+      "Wheel liner L",
+      "Wheel liner R"
+    ],
+    "added": [],
+    "quantizedNodes": {
+      "Rear wheelhouse closing flange": {
+        "parent": "Exterior",
+        "before": {
+          "translation": [
+            1.31348,
+            0.48966,
+            0.758
+          ],
+          "scale": [
+            0.41241,
+            0.41241,
+            0.41241
+          ]
+        },
+        "after": {
+          "translation": [
+            1.31348,
+            0.48967,
+            0.758
+          ],
+          "scale": [
+            0.41241,
+            0.41241,
+            0.41241
+          ]
+        }
+      },
+      "Rear wheelhouse closing flange.001": {
+        "parent": "Exterior",
+        "before": {
+          "translation": [
+            1.31348,
+            0.48966,
+            -0.758
+          ],
+          "scale": [
+            0.41241,
+            0.41241,
+            0.41241
+          ]
+        },
+        "after": {
+          "translation": [
+            1.31348,
+            0.48967,
+            -0.758
+          ],
+          "scale": [
+            0.41241,
+            0.41241,
+            0.41241
+          ]
+        }
+      },
+      "Wheel liner L": {
+        "parent": "Exterior",
+        "before": {
+          "translation": [
+            -1.3335,
+            0.53633,
+            0.66663
+          ],
+          "scale": [
+            0.47302,
+            0.47302,
+            0.47302
+          ]
+        },
+        "after": {
+          "translation": [
+            -1.355,
+            0.54681,
+            0.60815
+          ],
+          "scale": [
+            0.45798,
+            0.45798,
+            0.45798
+          ]
+        }
+      },
+      "Wheel liner R": {
+        "parent": "Exterior",
+        "before": {
+          "translation": [
+            -1.3335,
+            0.53701,
+            -0.66356
+          ],
+          "scale": [
+            0.47302,
+            0.47302,
+            0.47302
+          ]
+        },
+        "after": {
+          "translation": [
+            -1.355,
+            0.54681,
+            -0.60815
+          ],
+          "scale": [
+            0.45798,
+            0.45798,
+            0.45798
+          ]
+        }
+      }
+    }
+  },
+  "cabin": {
+    "before": {
+      "namedNodes": 13,
+      "bytes": 2738560,
+      "sha256": "c2273094ccd38c7a090304fab3cffc341baa5c9bb6da690e5689885501842203"
+    },
+    "after": {
+      "namedNodes": 13,
+      "bytes": 2738580,
+      "sha256": "5116faf2ab03503b6ed2a28183296022768d7bdb4da0f74c42834af80eb3ee90"
+    },
+    "missingNames": [],
+    "changedParentsOrLocalTransforms5Decimals": [],
+    "added": [],
+    "quantizedNodes": {}
+  }
+}

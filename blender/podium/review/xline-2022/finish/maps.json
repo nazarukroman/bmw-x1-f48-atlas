@@ -1,0 +1,69 @@
+{
+  "Arch | textured polymer": {
+    "roughness": {
+      "mean": 0.53401,
+      "sd": 0.03709
+    },
+    "metallic": {
+      "mean": 0.02495,
+      "sd": 0.02534
+    },
+    "dimensions": [
+      256,
+      256
+    ],
+    "base": [
+      0.008999999612569809,
+      0.010999999940395355,
+      0.014000000432133675,
+      1
+    ],
+    "coat": {
+      "clearcoatFactor": 0,
+      "clearcoatRoughnessFactor": 0.11999999731779099
+    }
+  },
+  "CarPaint": {
+    "roughness": {
+      "mean": 0.30293,
+      "sd": 0.0113
+    },
+    "metallic": {
+      "mean": 0.6897,
+      "sd": 0.01317
+    },
+    "dimensions": [
+      256,
+      256
+    ],
+    "base": [
+      0.09300000220537186,
+      0.11599999666213989,
+      0.15299999713897705,
+      1
+    ],
+    "coat": {
+      "clearcoatFactor": 0.925000011920929,
+      "clearcoatRoughnessFactor": 0.14900000393390656
+    }
+  },
+  "Tyre sidewall": {
+    "roughness": {
+      "mean": 0.64456,
+      "sd": 0.03307
+    },
+    "metallic": {
+      "mean": 0.01775,
+      "sd": 0.02077
+    },
+    "dimensions": [
+      256,
+      256
+    ],
+    "base": null,
+    "coat": {
+      "clearcoatFactor": 0,
+      "clearcoatRoughnessFactor": 0.11999999731779099
+    }
+  }
+}

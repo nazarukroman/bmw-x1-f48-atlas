@@ -1,0 +1,131 @@
+{
+  "browser": "158.0.8127.108",
+  "stats": {
+    "backend": "webgpu",
+    "stage": "true",
+    "valve": "0",
+    "calls": "280",
+    "triangles": "935905",
+    "ready": "exterior"
+  },
+  "box": {
+    "x": 31.59375,
+    "y": 99.546875,
+    "width": 1516.8125,
+    "height": 799.859375
+  },
+  "model": "5e2dd43b356b45c119b31706e7bca68754ff48fce67fc1e37abae43980857fcd",
+  "frames": [
+    {
+      "name": "roof",
+      "h": -13,
+      "v": 1,
+      "count": 10,
+      "cx": 1.59,
+      "cy": 0.493,
+      "cz": 1.483,
+      "sha256": "a0ee4759a84256e68cab87bf442d0700fd5b45abe9d6f19c5fd9eaf70120e616"
+    },
+    {
+      "name": "cup",
+      "h": -13,
+      "v": 1,
+      "count": 12,
+      "cx": 0.991,
+      "cy": 0.864,
+      "cz": 1.005,
+      "sha256": "169211aee08756f0f70489603aef996b90f8b83dc8bc46e37ec94b44767a3b9e"
+    },
+    {
+      "name": "frontdoor",
+      "h": -2,
+      "v": -2,
+      "count": 4,
+      "cx": -0.526,
+      "cy": 0.863,
+      "cz": 0.83,
+      "sha256": "7e34b5e84aa97f6cda79e86a129da02bfc5178861d8adb8cc7a7048b763c3204"
+    },
+    {
+      "name": "pull",
+      "h": 21,
+      "v": 0,
+      "count": 13,
+      "cx": 0,
+      "cy": -0.882,
+      "cz": 0.956,
+      "sha256": "86785e0bb19fd95ead5720dbdb234281f8c2295fa65d3caaa4fce70295d732a7"
+    },
+    {
+      "name": "roofleft",
+      "h": 25,
+      "v": 2,
+      "count": 10,
+      "cx": 1.61,
+      "cy": -0.52,
+      "cz": 1.463,
+      "sha256": "25716d08ddec74829d546140b84ba6005b8ea1a992aea4b9eef7447c88d9c571"
+    },
+    {
+      "name": "rear",
+      "h": -12,
+      "v": 0,
+      "count": 3,
+      "cx": 0.756,
+      "cy": 0.875,
+      "cz": 0.918,
+      "sha256": "bca40a3478d61552101bec30e58517010b3f23a24c8f003465b0964e914d8db5"
+    },
+    {
+      "name": "side",
+      "h": -6,
+      "v": 0,
+      "count": -3,
+      "cx": 0.03,
+      "cy": 0.778,
+      "cz": 0.82,
+      "sha256": "82a27c75edc7995779cfbf295d335c2ae39fd63f5225debdff02c36349814e74"
+    },
+    {
+      "name": "left",
+      "h": 15,
+      "v": 0,
+      "count": -3,
+      "cx": 0,
+      "cy": -0.775,
+      "cz": 0.82,
+      "sha256": "1c278ec88439c529786659bdb18ff86540302b5080d0d08ef9a05ddd52afac21"
+    },
+    {
+      "name": "arch",
+      "h": -2,
+      "v": -1,
+      "count": 5,
+      "cx": -1.26,
+      "cy": 0.848,
+      "cz": 0.75,
+      "sha256": "b523aa023f9d9eb88198b33760f4aadb31c2fc52a22e32c73319b0523069206c"
+    },
+    {
+      "name": "high",
+      "h": -14,
+      "v": 4,
+      "count": 2,
+      "cx": 1.59,
+      "cy": 0.1,
+      "cz": 1.5,
+      "sha256": "a726741235ffff03a6134acf8e5cdde40becfd87b3c4ecdafcbc186bb7193e59"
+    },
+    {
+      "name": "flap",
+      "h": -9,
+      "v": 0,
+      "count": 9,
+      "cx": 1.325,
+      "cy": 0.84,
+      "cz": 0.98,
+      "sha256": "cde84389228d183d0e853396a91ab0169ccb06a0d80f8d91767d410e85e864f3"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,140 @@
+{
+  "units": "mm",
+  "dimensions": "Blender XYZ. Exclude exterior mirror area (-0.80 < x < -0.42 and 1.02 < z < 1.25 in m) from the width measurement. Wheel origins in glTF XYZ.",
+  "before": {
+    "points": 567082,
+    "low": [
+      -2202.1,
+      -910,
+      0
+    ],
+    "high": [
+      2243,
+      911.4,
+      1598.1
+    ],
+    "dimensions": [
+      4445,
+      1821.4,
+      1598.1
+    ],
+    "frontOverhang": 847.1,
+    "rearOverhang": 928,
+    "wheels": {
+      "WheelFrontLeft": [
+        -1355,
+        340,
+        780.5
+      ],
+      "WheelFrontRight": [
+        -1355,
+        340,
+        -780.5
+      ],
+      "WheelRearLeft": [
+        1315,
+        340,
+        781
+      ],
+      "WheelRearRight": [
+        1315,
+        340,
+        -781
+      ]
+    },
+    "source": {
+      "min0": [
+        "Lower bumper guard",
+        "xLine | brushed insert"
+      ],
+      "max0": [
+        "Rear bumper textured valance",
+        "Arch | textured polymer"
+      ],
+      "min1": [
+        "Driver door trim.001",
+        "CarPaint"
+      ],
+      "max1": [
+        "Body trim",
+        "CarPaint"
+      ],
+      "min2": [
+        "TyreFrontLeft",
+        "Tyre tread blocks"
+      ],
+      "max2": [
+        "Body trim",
+        "CarPaint"
+      ]
+    }
+  },
+  "after": {
+    "points": 689062,
+    "low": [
+      -2204,
+      -909.8,
+      0
+    ],
+    "high": [
+      2243,
+      911.3,
+      1598.1
+    ],
+    "dimensions": [
+      4446.9,
+      1821.1,
+      1598.1
+    ],
+    "frontOverhang": 849,
+    "rearOverhang": 928,
+    "wheels": {
+      "WheelFrontLeft": [
+        -1355,
+        340,
+        780.5
+      ],
+      "WheelFrontRight": [
+        -1355,
+        340,
+        -780.5
+      ],
+      "WheelRearLeft": [
+        1315,
+        340,
+        781
+      ],
+      "WheelRearRight": [
+        1315,
+        340,
+        -781
+      ]
+    },
+    "source": {
+      "min0": [
+        "Front registration carrier",
+        "Weather seal"
+      ],
+      "max0": [
+        "Rear bumper textured valance",
+        "Arch | textured polymer"
+      ],
+      "min1": [
+        "Driver door trim.001",
+        "CarPaint"
+      ],
+      "max1": [
+        "Body trim",
+        "CarPaint"
+      ],
+      "min2": [
+        "TyreFrontLeft",
+        "Tyre tread blocks"
+      ],
+      "max2": [
+        "Body trim",
+        "CarPaint"
+      ]
+    }
+  }
+}

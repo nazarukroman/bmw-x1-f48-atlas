@@ -1,0 +1,14 @@
+{
+  "meshes": 174,
+  "changedMeshBuffers": [
+    "Tailgate X1",
+    "Tailgate xDrive20i"
+  ],
+  "rebuild": {
+    "reorderedOrChangedBuffers": [
+      "Tailgate xDrive20i"
+    ],
+    "changedBadgeTriangles": [],
+    "changedBadgeAttributes": []
+  }
+}

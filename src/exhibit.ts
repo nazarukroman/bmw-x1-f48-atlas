@@ -52,6 +52,7 @@ class AtlasExhibit extends LitElement {
     announcement: { state: true },
     cardClosed: { state: true },
     detailedBody: { state: true },
+    stageVisible: { state: true },
   };
 
   declare private state: ExhibitState;
@@ -63,6 +64,7 @@ class AtlasExhibit extends LitElement {
   declare private announcement: string;
   declare private cardClosed: boolean;
   declare private detailedBody: boolean;
+  declare private stageVisible: boolean;
   private theme = storedTheme();
   private scene?: ExhibitScene;
   private buildRevision = 0;
@@ -86,6 +88,7 @@ class AtlasExhibit extends LitElement {
     this.announcement = '';
     this.cardClosed = false;
     this.detailedBody = false;
+    this.stageVisible = true;
   }
 
   protected override createRenderRoot() {
@@ -128,6 +131,7 @@ class AtlasExhibit extends LitElement {
     const revision = ++this.buildRevision;
     this.graphics = 'loading';
     this.detailReady = false;
+    this.stageVisible = true;
     this.scene?.dispose();
     this.scene = undefined;
     delete host.dataset.ready;
@@ -144,6 +148,9 @@ class AtlasExhibit extends LitElement {
           marker.style.setProperty('--marker-y', `${y}px`);
           marker.hidden = !visible;
           if (this.graphics === 'loading' && host.dataset.ready === 'true') this.graphics = 'ready';
+        },
+        (visible) => {
+          this.stageVisible = visible;
         },
         () => {
           if (revision === this.buildRevision && this.isConnected) this.failGraphics();
@@ -651,6 +658,8 @@ class AtlasExhibit extends LitElement {
     const podium = s.level === 'podium';
     const rear = rearLevels.has(s.level);
     const textOnly = this.graphics === 'error';
+    const canInspectUnderbody = this.detailedBody && this.graphics === 'ready';
+    const viewingUnderbody = canInspectUnderbody && !this.stageVisible;
     const previous = this.history.at(-1)?.state;
     const back =
       s.level === 'interior'
@@ -664,7 +673,7 @@ class AtlasExhibit extends LitElement {
               : 'К автомобилю';
     const dialogTitles = { search: 'Поиск деталей', layers: 'Слои', systems: 'Системы', text: 'Как работает муфта' };
     return html`<main class="exhibit ${s.dark ? 'exhibit-dark' : 'exhibit-light'}" data-level=${s.level}>
-      <div id="exhibit-scene" class="exhibit-scene"></div>
+      <div id="exhibit-scene" class="exhibit-scene" data-stage=${this.stageVisible}></div>
       ${textOnly ? html`<img class="exhibit-poster" src=${exteriorPoster} alt="BMW X1 F48 xDrive20i, вид спереди в три четверти" />` : nothing}
       <button id="rear-marker" class="exhibit-marker" hidden @click=${this.rear}>
         <span class="marker-point"></span><span class="marker-label">Задний привод ${icon('right')}</span>
@@ -744,10 +753,25 @@ class AtlasExhibit extends LitElement {
           podium
             ? html`<div class="exhibit-angles" role="group" aria-label="Ракурс">
                 <span>${icon('orbit')} Ракурс</span>
-                <button aria-pressed=${s.angle === 'three-quarter'} @click=${() => this.setAngle('three-quarter')}>
+                <button
+                  aria-pressed=${!viewingUnderbody && s.angle === 'three-quarter'}
+                  @click=${() => this.setAngle('three-quarter')}
+                >
                   Три четверти
                 </button>
-                <button aria-pressed=${s.angle === 'profile'} @click=${() => this.setAngle('profile')}>Профиль</button>
+                <button
+                  aria-pressed=${!viewingUnderbody && s.angle === 'profile'}
+                  @click=${() => this.setAngle('profile')}
+                >
+                  Профиль
+                </button>
+                ${
+                  canInspectUnderbody
+                    ? html`<button aria-pressed=${viewingUnderbody} @click=${() => this.setAngle('underside')}>
+                        Снизу
+                      </button>`
+                    : nothing
+                }
               </div>`
             : html`<div class="exhibit-angles">
                 <button @click=${() => this.patch({}, null)}>${icon('orbit')} Ракурс</button>

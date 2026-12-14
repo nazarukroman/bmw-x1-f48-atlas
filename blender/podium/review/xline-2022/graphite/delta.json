@@ -1,0 +1,52 @@
+{
+  "exterior": {
+    "identicalBinChunks": true,
+    "binSha256": "4c9ce2385d5976f6da2e55add8c967b9c953428eb2fbb4f5a5c83350a745424c",
+    "identicalJsonExceptPaint": true,
+    "before": {
+      "color": [
+        0.09300000220537186,
+        0.11599999666213989,
+        0.15299999713897705,
+        1
+      ],
+      "clearcoat": 0.925000011920929,
+      "roughness": 0.14900000393390656
+    },
+    "after": {
+      "color": [
+        0.06499999761581421,
+        0.07000000029802322,
+        0.07800000160932541,
+        1
+      ],
+      "clearcoat": 1,
+      "roughness": 0.057999998331069946
+    }
+  },
+  "corner": {
+    "identicalBinChunks": true,
+    "binSha256": "a0d565d4abeacecd21c9d6013cce6d7942db6e1511156ad623e8a7032b3984f1",
+    "identicalJsonExceptPaint": true,
+    "before": {
+      "color": [
+        0.09300000220537186,
+        0.11599999666213989,
+        0.15299999713897705,
+        1
+      ],
+      "clearcoat": 0.925000011920929,
+      "roughness": 0.14900000393390656
+    },
+    "after": {
+      "color": [
+        0.06499999761581421,
+        0.07000000029802322,
+        0.07800000160932541,
+        1
+      ],
+      "clearcoat": 1,
+      "roughness": 0.057999998331069946
+    }
+  }
+}

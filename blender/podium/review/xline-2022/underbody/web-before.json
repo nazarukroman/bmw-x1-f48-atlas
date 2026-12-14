@@ -1,0 +1,212 @@
+{
+  "browser": "158.0.8127.108",
+  "models": {
+    "exterior": "5e6d119d87a13445d36e2d7b81f5c559ef750842873f6320e4f06f56c23e2699",
+    "underfloor": "be6ed1c4f5ad75c50d9cb9cabc2e43c94f594f3a0db0a559dff5dd9aa81f50c6",
+    "exhaust": "484c4ba65229315a69b7fb51ce725cc5cd7f392c132e059afc8e90aebb022340"
+  },
+  "views": [
+    {
+      "name": "outside",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "352",
+        "triangles": "1028386",
+        "ready": "exterior"
+      },
+      "hash": "0980892785f5fd00c7a4e6a750198ee3781e41bb80f4e2224bd9ecb9f7441cec"
+    },
+    {
+      "name": "below",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "306",
+        "triangles": "1025318",
+        "ready": "exterior"
+      },
+      "hash": "f5207fe7a637f8f1927fbd8837bda719cb3352b4316a5cdf3f10483046a2895e"
+    },
+    {
+      "name": "user",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "true",
+        "valve": "0",
+        "calls": "232",
+        "triangles": "945570",
+        "ready": "exterior"
+      },
+      "hash": "a66ba1c1b4f86988d69843d20a0e4a00cc1dec231e6161e905c6533f024aa603"
+    },
+    {
+      "name": "rear",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "190",
+        "triangles": "678104",
+        "ready": "exterior"
+      },
+      "hash": "504d3284b22a662f5e646c67f58aa09806045d0dc08ce36584a0f3d1d56e1471"
+    },
+    {
+      "name": "front",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "222",
+        "triangles": "699976",
+        "ready": "exterior"
+      },
+      "hash": "d9b3fe20375f36a0e23a248706c391df8100791ac97c7cb03d4ea7a54bb6e577"
+    },
+    {
+      "name": "angled",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "303",
+        "triangles": "1024886",
+        "ready": "exterior"
+      },
+      "hash": "34e08306a503d655bd6363e279d4dd7a7d15bd7627bab615a2fe2c4cdf0288e8"
+    },
+    {
+      "name": "outer",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "304",
+        "triangles": "1025110",
+        "ready": "exterior"
+      },
+      "hash": "741d02bc51d8e2e20fddfc0cd13532f569bf34f3d2ddfe978541e1494024ee36"
+    },
+    {
+      "name": "rearhub",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "true",
+        "valve": "0",
+        "calls": "141",
+        "triangles": "556275",
+        "ready": "exterior"
+      },
+      "hash": "0a94ef572dd603f852e2422818f7e1d0745ef595ba9df4538c3e8ce9ff842d7d"
+    },
+    {
+      "name": "fronthub",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "true",
+        "valve": "0",
+        "calls": "181",
+        "triangles": "645991",
+        "ready": "exterior"
+      },
+      "hash": "e63c97d6a3231d647c678e74c28a6e37153a5526aad3415b42225ccff3114ce7"
+    },
+    {
+      "name": "other",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "306",
+        "triangles": "1025318",
+        "ready": "exterior"
+      },
+      "hash": "d8d29e7bb05682bd260ba32ae04d1be42da3ecb2fe3dc2df5d631facdde5f4e9"
+    },
+    {
+      "name": "side",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "310",
+        "triangles": "1027882",
+        "ready": "exterior"
+      },
+      "hash": "a16118d91b213c54cf8e5cb438589e4fc2332a73bbfb86248874408cc8470cc7"
+    },
+    {
+      "name": "underfloor",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "36",
+        "triangles": "21457",
+        "ready": "underfloor"
+      },
+      "hash": "c86f02e402440b3bfb261f1d4b298f4ff5578a9c393622891800f8bcf876c4a5"
+    },
+    {
+      "name": "raking",
+      "stats": {
+        "backend": "webgpu",
+        "light": "raking",
+        "stage": "false",
+        "valve": "0",
+        "calls": "36",
+        "triangles": "21457",
+        "ready": "underfloor"
+      },
+      "hash": "450d22bfe7e9d6e6a39ba8e0fd97be5efa5f78268ca9c48c284736d88e8c1db9"
+    },
+    {
+      "name": "plan",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "36",
+        "triangles": "21457",
+        "ready": "underfloor"
+      },
+      "hash": "d94ec653d84f1813a431bd2b66da0e6056f6a32a076c9fd20efdefb29e4c6bb0"
+    },
+    {
+      "name": "exhaust",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "23",
+        "triangles": "17557",
+        "ready": "exhaust"
+      },
+      "hash": "b9c5be4707166df1aac8ee5f5a9a7e3a1639e1943550fa0e283f022bf1f19ebd"
+    }
+  ],
+  "errors": [],
+  "box": {
+    "x": 30.234375,
+    "y": 99.546875,
+    "width": 1451.53125,
+    "height": 785.859375
+  }
+}

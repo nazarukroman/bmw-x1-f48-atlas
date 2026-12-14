@@ -13,6 +13,19 @@ const routes = [
   ['front-seat', '/?study=cabin&view=front-seat', '.study-view[data-ready=cabin]', '.study-view .study-poster'],
   ['rear-seat', '/?study=cabin&view=rear-seat', '.study-view[data-ready=cabin]', '.study-view .study-poster'],
   ['rear', '/?study=exterior&view=rear', '.study-view[data-ready=exterior]', '.study-view .study-poster'],
+  ['underfloor', '/?study=underfloor', '.study-view[data-ready=underfloor]', '.study-view .study-poster'],
+  ['underside', '/?study=exterior&view=underside', '.study-view[data-ready=exterior]', '.study-view .study-poster'],
+  ['tyre', '/?study=tyre', '.study-view[data-ready=tyre]', '.study-view .study-poster'],
+  ['tread', '/?study=tyre&view=tread', '.study-view[data-ready=tyre]', '.study-view .study-poster'],
+  ['sidewall', '/?study=tyre&view=sidewall', '.study-view[data-ready=tyre]', '.study-view .study-poster'],
+];
+const tyreViews = [
+  ['tread', 'Протектор'],
+  ['sidewall', 'Боковина'],
+];
+const axleViews = [
+  ['front-axle', 'Передняя ось'],
+  ['rear-axle', 'Задняя ось'],
 ];
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const observations = [];
@@ -81,6 +94,10 @@ try {
       if (name === 'front') assert.match(await page.locator(poster).getAttribute('src'), /front-bumper-.*jpg/);
       if (name.endsWith('-seat')) assert.ok((await page.locator(poster).getAttribute('src')).includes(name));
       if (name === 'rear') assert.match(await page.locator(poster).getAttribute('src'), /bumper.*jpg/);
+      if (name === 'underfloor' || name === 'underside')
+        assert.match(await page.locator(poster).getAttribute('src'), /underfloor-.*jpg/);
+      if (name === 'tyre' || tyreViews.some(([id]) => name === id))
+        assert.ok((await page.locator(poster).getAttribute('src')).includes('/' + name + '-'));
       if (name === 'corner' && scenario === 'missing') {
         await page.screenshot({ path: out + '/webgpu-poster.jpg', quality: 90 });
         const modes = page.getByLabel('Узел', { exact: true });
@@ -99,6 +116,17 @@ try {
     }
   }
 
+  for (const path of ['**/*.hdr', '**/daylight-shadow-*.webp']) {
+    const fallback = await browser.newPage();
+    await fallback.addInitScript(monitor, 'available');
+    await fallback.route(path, (route) => route.abort());
+    await fallback.goto(root + '/?study=exterior');
+    await fallback.locator('.study-view[data-ready=exterior][data-backend=webgpu]').waitFor();
+    assert.equal(await fallback.getByLabel('Свет', { exact: true }).inputValue(), 'soft');
+    await audit(fallback, 'exterior', path.endsWith('.hdr') ? 'missing-daylight' : 'missing-shadow');
+    await fallback.close();
+  }
+
   const page = await browser.newPage({
     viewport: { width: 1440, height: 820 },
     deviceScaleFactor: 1,
@@ -113,8 +141,10 @@ try {
   await page.goto(root + routes[0][1]);
   const view = page.locator('.study-view');
   const canvas = view.locator('canvas');
+  const light = page.getByLabel('Свет', { exact: true });
   await page.locator(routes[0][2]).waitFor();
   assert.equal(await view.getAttribute('data-backend'), 'webgpu');
+  assert.equal(await light.inputValue(), 'daylight');
   for (const img of await page.locator('.study-references img').all()) await usableImage(img);
   const videoPage = await browser.newPage();
   const videoUrl = await page.getByRole('link', { name: 'Видео вращения в Blender и Three.js' }).getAttribute('href');
@@ -141,7 +171,7 @@ try {
     await page.mouse.up();
     await page.getByRole('button', { name: 'Вернуть ракурс' }).click();
   }
-  await page.getByLabel('Свет', { exact: true }).selectOption('raking');
+  await light.selectOption('raking');
   const orbit = [];
   for (let i = 0; i < 6; i++) {
     if (i) {
@@ -191,8 +221,10 @@ try {
     () => getComputedStyle(document.querySelector('.photo-overlay img:last-child')).opacity === '1',
   );
   await page.keyboard.press('Escape');
-  await page.getByLabel('Свет', { exact: true }).selectOption('soft');
+  await light.selectOption('daylight');
   const bodyFrames = [];
+  const underfloorFrames = [];
+  const tyreFrames = [];
   for (const mode of [
     'exterior',
     'cabin',
@@ -203,10 +235,12 @@ try {
     'outlet',
     'cargo',
     'engine',
+    'tyre',
     'underfloor',
   ]) {
     await page.getByLabel('Узел', { exact: true }).selectOption(mode);
     await page.locator('.study-view[data-ready="' + mode + '"]').waitFor();
+    assert.equal(await light.inputValue(), mode === 'exterior' ? 'daylight' : 'soft');
     if (['cabin', 'exhaust', 'exterior'].includes(mode))
       await view.screenshot({ path: out + '/three-' + mode + '.jpg', quality: 91 });
     if (mode === 'exterior') {
@@ -229,6 +263,24 @@ try {
       assert.notEqual(createHash('sha256').update(lit).digest('hex'), bodyFrames[2]);
       await page.getByRole('button', { name: 'Остановить свет' }).click();
     }
+    if (mode === 'tyre' || mode === 'underfloor') {
+      const frames = mode === 'tyre' ? tyreFrames : underfloorFrames;
+      const details = mode === 'tyre' ? tyreViews : axleViews;
+      const overview = await canvas.screenshot({ path: out + '/' + mode + '-webgpu.jpg', quality: 92 });
+      frames.push(createHash('sha256').update(overview).digest('hex'));
+      for (const [id, label] of details) {
+        const button = page.getByRole('button', { name: label, exact: true });
+        await button.click();
+        assert.equal(await button.getAttribute('aria-pressed'), 'true');
+        assert.equal(new URL(page.url()).searchParams.get('view'), id);
+        const frame = await canvas.screenshot({ path: out + '/' + id + '.jpg', quality: 92 });
+        frames.push(createHash('sha256').update(frame).digest('hex'));
+      }
+      assert.equal(new Set(frames).size, 1 + details.length);
+      await page.getByRole('button', { name: details.at(-1)[1], exact: true }).click();
+      assert.equal(new URL(page.url()).searchParams.has('view'), false);
+      await audit(page, mode, 'available');
+    }
     if (mode === 'cabin') {
       const rearView = page.getByRole('button', { name: 'Задние дефлекторы' });
       await rearView.click();
@@ -244,8 +296,9 @@ try {
     'true',
   );
   const noseFrames = [];
-  for (const pose of ['soft', 'raking', 'turned']) {
-    if (pose === 'raking') await page.getByLabel('Свет', { exact: true }).selectOption('raking');
+  assert.equal(await light.inputValue(), 'daylight');
+  for (const pose of ['daylight', 'soft', 'raking', 'turned']) {
+    if (pose === 'soft' || pose === 'raking') await light.selectOption(pose);
     if (pose === 'turned') {
       await canvas.focus();
       await page.keyboard.press('ArrowRight');
@@ -255,7 +308,7 @@ try {
     const frame = await view.screenshot({ path: out + '/front-bumper-webgpu-' + pose + '.jpg', quality: 95 });
     noseFrames.push(createHash('sha256').update(frame).digest('hex'));
   }
-  assert.equal(new Set(noseFrames).size, 3);
+  assert.equal(new Set(noseFrames).size, 4);
   await page.getByRole('button', { name: 'Проверить блики' }).click();
   await page.getByRole('button', { name: 'Остановить свет' }).waitFor();
   await page.getByRole('button', { name: 'Проверить блики' }).waitFor();
@@ -323,12 +376,14 @@ try {
   await mobile.addInitScript(monitor, 'available');
   await mobile.goto(root + '/?study=corner');
   await mobile.locator(routes[0][2]).waitFor();
+  assert.equal(await mobile.getByLabel('Свет', { exact: true }).inputValue(), 'daylight');
   assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await mobile.screenshot({ path: out + '/comparison-mobile.jpg', fullPage: true, quality: 92 });
   await audit(mobile, 'mobile-emulation', 'available');
   for (const [detail, label, file] of [
     ['front', 'Передний бампер', 'front-bumper-mobile.jpg'],
     ['rear', 'Задний бампер', 'bumper-mobile.jpg'],
+    ['underside', 'Снизу', 'underside-mobile.jpg'],
   ]) {
     await mobile.goto(root + '/?study=exterior&view=' + detail);
     const viewport = mobile.locator('.study-view[data-ready=exterior][data-backend=webgpu]');
@@ -338,6 +393,33 @@ try {
     await viewport.screenshot({ path: out + '/' + file, quality: 91 });
     await audit(mobile, detail + '-mobile-emulation', 'available');
   }
+  await mobile.goto(root + '/?study=tyre&view=tread');
+  await mobile.locator('.study-view[data-ready=tyre][data-backend=webgpu]').waitFor();
+  for (const [id, label] of tyreViews) {
+    const button = mobile.getByRole('button', { name: label, exact: true });
+    if (id === 'sidewall') await button.tap();
+    assert.equal(await button.getAttribute('aria-pressed'), 'true');
+    assert.equal(new URL(mobile.url()).searchParams.get('view'), id);
+    assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await mobile.screenshot({ path: out + '/' + id + '-mobile.jpg', fullPage: true, quality: 92 });
+    await audit(mobile, id + '-mobile-emulation', 'available');
+  }
+  await mobile.goto(root + '/?study=underfloor');
+  await mobile.locator('.study-view[data-ready=underfloor][data-backend=webgpu]').waitFor();
+  const mobileCanvas = await mobile.locator('.study-view canvas').boundingBox();
+  const mobileTools = await mobile.locator('.study-tools').boundingBox();
+  assert.ok(Math.abs(mobileCanvas.y + mobileCanvas.height - mobileTools.y) < 1);
+  assert.ok(mobileTools.y + mobileTools.height <= mobile.viewportSize().height + 1);
+  await mobile.screenshot({ path: out + '/underfloor-mobile.jpg', quality: 92, fullPage: true });
+  for (const [id, label] of axleViews) {
+    const button = mobile.getByRole('button', { name: label, exact: true });
+    await button.tap();
+    assert.equal(await button.getAttribute('aria-pressed'), 'true');
+    assert.equal(new URL(mobile.url()).searchParams.get('view'), id);
+    assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await mobile.screenshot({ path: out + '/' + id + '-mobile.jpg', quality: 92, fullPage: true });
+  }
+  await audit(mobile, 'underfloor-mobile-emulation', 'available');
   assert.deepEqual(errors, []);
   const info = await (await browser.newBrowserCDPSession()).send('SystemInfo.getInfo');
   await writeFile(
@@ -349,6 +431,8 @@ try {
         observations,
         orbit,
         bodyFrames,
+        underfloorFrames,
+        tyreFrames,
         noseFrames,
         bumperFrames,
         sweeps,

@@ -39,6 +39,9 @@ body:has(.study) {
 .study-view[data-stage='true'] {
   background: radial-gradient(ellipse at 48% 60%, #49494b, #272728 65%, #1d1d1e);
 }
+.study-view[data-stage='true'][data-light='daylight'] {
+  background: linear-gradient(180deg, #c1d0dc, #e4e9ec 35%, #e1e2e2 53%, #b5b6b7);
+}
 .study-view canvas {
   width: 100%;
   height: 100%;
@@ -53,6 +56,9 @@ body:has(.study) {
   gap: 10px 16px;
   align-items: end;
   flex-wrap: wrap;
+}
+.study[data-mode='exterior'] .study-inputs {
+  column-gap: 8px;
 }
 .study-inputs label {
   font-size: 0.76rem;
@@ -185,6 +191,12 @@ body:has(.study) {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-content: start;
+  }
+  .study:is([data-mode='exterior'], [data-mode='underfloor'], [data-mode='tyre']) .study-stage {
+    align-content: stretch;
+  }
+  .study:is([data-mode='exterior'], [data-mode='underfloor'], [data-mode='tyre']) .study-live {
+    contain: size;
   }
   .study-live {
     grid-column: 1 / -1;

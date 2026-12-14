@@ -1,0 +1,27 @@
+{
+  "objectsAndTransforms": {
+    "before": 203,
+    "after": 203,
+    "changed": []
+  },
+  "meshGeometryAndMaterialSlots": {
+    "before": 175,
+    "after": 175,
+    "changed": [
+      "Fuel tank and straps",
+      "Rear axle carrier",
+      "Rear silencer insulation",
+      "Rear tunnel cross ties"
+    ]
+  },
+  "cameras": {
+    "before": 9,
+    "after": 9,
+    "changed": []
+  },
+  "sceneCameras": {
+    "before": 5,
+    "after": 5,
+    "changed": []
+  }
+}

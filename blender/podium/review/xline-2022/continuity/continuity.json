@@ -1,0 +1,89 @@
+{
+  "region": "Front fenders, shared painted outer edges with midpoint in -1190 < x < -873, abs(y) > 797, 794 < z < 1040 mm and lateral component of each normal > 0.43 in magnitude facing outwards. Max angle between normals from adjacent faces at the same edge endpoint.",
+  "units": "degrees and millimetres",
+  "before": {
+    "master": {
+      "R": {
+        "sharedEdges": 1640,
+        "maxDegrees": 2.7392,
+        "overHalfDegree": 12,
+        "lengthMm": 480.88
+      },
+      "L": {
+        "sharedEdges": 1639,
+        "maxDegrees": 2.9232,
+        "overHalfDegree": 16,
+        "lengthMm": 629.3
+      }
+    },
+    "exterior": {
+      "bytes": 8229116,
+      "sha256": "c0dda7ec0218f679e0cca7379c220ba5e2a53a11fe11638999f818f1f6755f17",
+      "R": {
+        "sharedEdges": 1646,
+        "maxDegrees": 2.805,
+        "overHalfDegree": 17,
+        "lengthMm": 698.01
+      },
+      "L": {
+        "sharedEdges": 1643,
+        "maxDegrees": 2.9506,
+        "overHalfDegree": 19,
+        "lengthMm": 771.38
+      }
+    },
+    "corner": {
+      "bytes": 1131048,
+      "sha256": "a73e799d9abeb0b05753897461b1a13392689f8a9981070ea1c365b80097eef1",
+      "L": {
+        "sharedEdges": 1643,
+        "maxDegrees": 2.9506,
+        "overHalfDegree": 19,
+        "lengthMm": 771.38
+      }
+    }
+  },
+  "after": {
+    "master": {
+      "R": {
+        "sharedEdges": 9977,
+        "maxDegrees": 0.0469,
+        "overHalfDegree": 0,
+        "lengthMm": 0.0
+      },
+      "L": {
+        "sharedEdges": 9783,
+        "maxDegrees": 0.0448,
+        "overHalfDegree": 0,
+        "lengthMm": 0.0
+      }
+    },
+    "exterior": {
+      "bytes": 8373784,
+      "sha256": "5e6d119d87a13445d36e2d7b81f5c559ef750842873f6320e4f06f56c23e2699",
+      "R": {
+        "sharedEdges": 9977,
+        "maxDegrees": 0.0,
+        "overHalfDegree": 0,
+        "lengthMm": 0.0
+      },
+      "L": {
+        "sharedEdges": 9784,
+        "maxDegrees": 0.0,
+        "overHalfDegree": 0,
+        "lengthMm": 0.0
+      }
+    },
+    "corner": {
+      "bytes": 1204176,
+      "sha256": "c87d1227428671d86bbaaeaf9e6a20bc29e24b45e6aeaad6eff784f3fc5a1649",
+      "L": {
+        "sharedEdges": 9784,
+        "maxDegrees": 0.0,
+        "overHalfDegree": 0,
+        "lengthMm": 0.0
+      }
+    }
+  },
+  "CarPaintIdentical": true
+}

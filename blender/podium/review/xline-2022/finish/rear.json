@@ -1,0 +1,65 @@
+{
+  "method": "Coordinates in Blender axes, in mm. Along each pipe centreline in the rear view, step upwards by 1 mm. At the first intersection with the apron section, take the rearmost skin X. Subtract it from the rearmost X of the rolled lip.",
+  "vehicleMeasurement": false,
+  "models": {
+    "exterior": {
+      "sha256": "5e2dd43b356b45c119b31706e7bca68754ff48fce67fc1e37abae43980857fcd",
+      "outlets": {
+        "L": {
+          "maxXmm": 2188.632,
+          "centerYmm": -555,
+          "centerZmm": 316,
+          "diameterMm": 93.997,
+          "crownXmm": 2180.114,
+          "crownZmm": 372,
+          "advanceMm": 8.518,
+          "topClearanceMm": 9.001
+        },
+        "R": {
+          "maxXmm": 2188.632,
+          "centerYmm": 555,
+          "centerZmm": 316,
+          "diameterMm": 93.997,
+          "crownXmm": 2180.111,
+          "crownZmm": 372,
+          "advanceMm": 8.521,
+          "topClearanceMm": 9.001
+        }
+      }
+    },
+    "exhaust": {
+      "sha256": "affe03db0c6911aef810f0a1fd870fa161a58c9dbf0e698a68d0fc7a4c1a0659",
+      "outlets": {
+        "L": {
+          "maxXmm": 2188.632,
+          "centerYmm": -555,
+          "centerZmm": 316,
+          "diameterMm": 93.997
+        },
+        "R": {
+          "maxXmm": 2188.632,
+          "centerYmm": 555,
+          "centerZmm": 316,
+          "diameterMm": 93.997
+        }
+      }
+    },
+    "underfloor": {
+      "sha256": "29bda187b72f140e496d5723780f888e0eac35baaf87c965ed95d74ed7d385b1",
+      "outlets": {
+        "L": {
+          "maxXmm": 2188.632,
+          "centerYmm": -555,
+          "centerZmm": 316,
+          "diameterMm": 93.997
+        },
+        "R": {
+          "maxXmm": 2188.632,
+          "centerYmm": 555,
+          "centerZmm": 316,
+          "diameterMm": 93.997
+        }
+      }
+    }
+  }
+}

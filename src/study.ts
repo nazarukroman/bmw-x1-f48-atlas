@@ -8,12 +8,13 @@ import { openBodyOverlays } from './inspection-overlays';
 import photoCamera from '../public/inspection/corner-camera.json';
 import cornerOrbit from '../public/inspection/corner-orbit.json';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { createExhibitStage, studioReflections } from './exhibit-studio';
+import { applyDaylight, createExhibitStage, studioReflections } from './exhibit-studio';
 import exterior from '../public/models/inspection/exterior.glb' with { type: 'file' };
 import corner from '../public/models/inspection/corner.glb' with { type: 'file' };
 import cabin from '../public/models/inspection/cabin.glb' with { type: 'file' };
 import cargo from '../public/models/inspection/cargo.glb' with { type: 'file' };
 import engine from '../public/models/study/engine.glb' with { type: 'file' };
+import tyre from '../public/models/inspection/tyre.glb' with { type: 'file' };
 import underfloor from '../public/models/inspection/underfloor.glb' with { type: 'file' };
 import exhaust from '../public/models/inspection/exhaust.glb' with { type: 'file' };
 
@@ -55,6 +56,9 @@ import cabinPoster from '../public/inspection/cabin.jpg' with { type: 'file' };
 import enginePoster from '../public/inspection/engine.jpg' with { type: 'file' };
 import cargoPoster from '../public/inspection/cargo.jpg' with { type: 'file' };
 import exhaustPoster from '../public/inspection/exhaust.jpg' with { type: 'file' };
+import treadPoster from '../public/inspection/tread.jpg' with { type: 'file' };
+import sidewallPoster from '../public/inspection/sidewall.jpg' with { type: 'file' };
+import tyrePoster from '../public/inspection/tyre.jpg' with { type: 'file' };
 import underfloorPoster from '../public/inspection/underfloor.jpg' with { type: 'file' };
 import wheelPoster from '../public/inspection/wheel-poster.jpg' with { type: 'file' };
 import formaPoster from '../public/inspection/forma-poster.jpg' with { type: 'file' };
@@ -79,6 +83,12 @@ const modes = {
     note: 'Полый патрубок с закатанной кромкой. Диаметры по текущей модели.',
     direction: [0.4, 1, 0.95],
   },
+  tyre: {
+    name: 'Шина · Opera Gold',
+    url: tyre,
+    note: 'Kumho Opera Gold · 235/45 ZR18 98W. Шаг блоков и глубина канавок оценочные.',
+    direction: [1.18, 0.46, 0.89],
+  },
   wheel: {
     name: 'Диск · реконструкция',
     url: reconstructionCorner,
@@ -100,7 +110,7 @@ const modes = {
   corner: {
     name: 'Переднее крыло',
     url: corner,
-    note: 'Кадр 01 · Encar. Перетащите узел для осмотра. Кнопка «Проверить блики» поворачивает студийный свет.',
+    note: 'Кадр 01 · Encar. Перетащите узел для осмотра. Кнопка «Проверить блики» поворачивает освещение.',
     direction: [-0.79, 0.32, 1.25],
   },
   cabin: {
@@ -124,8 +134,8 @@ const modes = {
   underfloor: {
     name: 'Днище',
     url: underfloor,
-    note: 'Схема панелей и трассы выпуска. Для уточнения нужен вид снизу на подъёмнике.',
-    direction: [0.63, -1.44, 0.43],
+    note: 'Подвеска, полуоси, редуктор и выпуск xDrive. Форма и расположение деталей восстановлены ориентировочно.',
+    direction: [0.032, -1, 0.37],
   },
   exhaust: {
     name: 'Выпуск',
@@ -139,6 +149,7 @@ const query = new URLSearchParams(location.search);
 const requested = query.get('study');
 let mode: Mode = requested && Object.hasOwn(modes, requested) ? (requested as Mode) : 'corner';
 const posters = {
+  tyre: tyrePoster,
   wheel: wheelPoster,
   forma: formaPoster,
   outlet: outletPoster,
@@ -154,6 +165,7 @@ const posters = {
 const reviewSheets: Record<Mode, [string, string][]> = {
   rotor: [],
   outlet: [],
+  tyre: [],
   wheel: [['Фото 05 и оба диска', wheelComparison]],
   forma: [['Фото 05 и оба диска', wheelComparison]],
   exterior: [
@@ -180,12 +192,18 @@ const reviewSheets: Record<Mode, [string, string][]> = {
   underfloor: [],
   exhaust: [['Задняя банка и патрубки', exhaustSheet]],
 };
-let hardLight = false;
+type Lighting = 'daylight' | 'soft' | 'raking';
+let selectedLight: Lighting = 'daylight';
 let valveOpen = false;
 let focusValve = false;
 const detailViews = {
+  tread: { mode: 'tyre', poster: treadPoster },
+  sidewall: { mode: 'tyre', poster: sidewallPoster },
   front: { mode: 'exterior', poster: frontPoster },
   rear: { mode: 'exterior', poster: rearPoster },
+  underside: { mode: 'exterior', poster: underfloorPoster },
+  'front-axle': { mode: 'underfloor', poster: underfloorPoster },
+  'rear-axle': { mode: 'underfloor', poster: underfloorPoster },
   door: { mode: 'cabin', poster: switchPoster },
   console: { mode: 'cabin', poster: cabinPoster },
   'front-seat': { mode: 'cabin', poster: frontSeatPoster },
@@ -208,13 +226,21 @@ const opticalRotation = new T.Quaternion();
 let matchedAzimuth = 0;
 const orbitDirection = new T.Vector3();
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-const key = new T.DirectionalLight(0xfffbf6, 2.15);
-const fill = new T.HemisphereLight(0xf3f6fa, 0x6d6c71, 1.3);
-world.add(key, fill);
+const key = new T.DirectionalLight(0xfffbf6);
+const fill = new T.HemisphereLight(0xf3f6fa, 0x6d6c71);
+const lighting = {
+  body: { key: 0.065, fill: 4.9, environment: 1.05 },
+  parts: { key: 2.15, fill: 1.3, environment: 1.24 },
+  raking: { key: 4.1, fill: 0.65, environment: 0.85 },
+};
+const inspectionLight = new T.DirectionalLight(0xfffcf7, 0);
+inspectionLight.position.set(1.4, -4, 1.7);
+world.add(key, fill, inspectionLight);
 const inspectionBackground = new T.Color(0xced1d4);
 const stage = createExhibitStage(-0.009, [-2.71, 2.63], 1.561);
 world.add(stage.group);
 let renderer: T.Renderer;
+let reflections: ReturnType<typeof studioReflections>;
 let gpuFailed = false;
 let sweepStarted: number | undefined;
 let environmentAngle = -0.33;
@@ -272,6 +298,7 @@ function rendererFailed() {
   gpuFailed = true;
   generation++;
   controls?.dispose();
+  reflections?.dispose();
   showPoster('WebGPU недоступен. Показан статичный вид.');
 }
 
@@ -306,6 +333,7 @@ function invalidate() {
     pendingFrame = 0;
     controls.update();
     stage.group.visible = mode === 'exterior' && camera.position.y > 0;
+    inspectionLight.intensity = mode === 'exterior' ? 2.45 * T.MathUtils.smoothstep(-camera.position.y, 0, 1.1) : 0;
     if (sweepStarted !== undefined) {
       const progress = Math.min(1, (time - sweepStarted) / 5400);
       world.environmentRotation.y = environmentAngle + Math.PI * 2 * progress;
@@ -376,6 +404,13 @@ function frameModel() {
   if (mode === 'wheel' || mode === 'forma') {
     center.set(-1.355, 0.34, 0.89);
     camera.position.copy(center).addScaledVector(direction, Math.max(1.3, 1.3 / camera.aspect));
+  } else if (mode === 'tyre' && detailView === 'tread') {
+    direction.set(1, 0.03, 0).normalize();
+    camera.position.copy(center).addScaledVector(direction, 0.34 + Math.max(0.392, 0.44 / camera.aspect));
+  } else if (mode === 'tyre' && detailView === 'sidewall') {
+    center.y += 0.275;
+    direction.set(0, 0.13, 1).normalize();
+    camera.position.copy(center).addScaledVector(direction, 0.115 + Math.max(0.29, 0.68 / camera.aspect));
   } else if (mode === 'exterior' && detailView === 'front') {
     center.set(-1.97, 0.57, 0);
     direction.set(-2.43, 0.61, -2.13).normalize();
@@ -384,6 +419,11 @@ function frameModel() {
     center.set(2.05, 0.45, 0.09);
     direction.set(1, 0.2, 0.73).normalize();
     camera.position.copy(center).addScaledVector(direction, Math.max(1.8, 3.5 / camera.aspect));
+  } else if (mode === 'underfloor' && (detailView === 'front-axle' || detailView === 'rear-axle')) {
+    const front = detailView === 'front-axle';
+    center.set(front ? -1.355 : 1.315, 0.29, 0);
+    direction.set(front ? 0.53 : -0.53, -1, 0.1).normalize();
+    camera.position.copy(center).addScaledVector(direction, Math.max(2.49, 3.69 / camera.aspect));
   } else if (mode === 'exhaust' && focusValve) {
     active.getObjectByName('ExhaustFlap_Right')!.getWorldPosition(center);
     direction.set(1, 0.13, -0.1).normalize();
@@ -414,6 +454,11 @@ function frameModel() {
       camera.position.set(0.6, 1.26, 0.1);
     }
   } else {
+    if (mode === 'underfloor' || detailView === 'underside') {
+      center.set(0, 0.3, 0);
+      if (camera.aspect < 1) direction.set(0.38, -1, 0.018).normalize();
+      else direction.set(...modes.underfloor.direction).normalize();
+    }
     const basis = new T.Matrix4().lookAt(direction, new T.Vector3(), camera.up);
     const inverse = new T.Quaternion().setFromRotationMatrix(basis).invert();
     const tangent = Math.tan(T.MathUtils.degToRad(camera.fov * 0.5));
@@ -437,13 +482,45 @@ function frameModel() {
   invalidate();
 }
 
+function isExterior() {
+  return mode === 'exterior' || mode === 'corner';
+}
+
+function lightMode(): Lighting {
+  if (selectedLight === 'daylight' && (!isExterior() || !reflections?.daylight)) return 'soft';
+  return selectedLight;
+}
+
 function light() {
+  const current = lightMode();
+  viewport.dataset.light = current;
+  const outdoor = current === 'daylight' ? reflections.daylight : undefined;
+  stage.setTheme('studio', outdoor?.shadow);
+  if (outdoor) {
+    applyDaylight(world, renderer, fill, outdoor);
+    environmentAngle = world.environmentRotation.y;
+    key.intensity = 0;
+    invalidate();
+    return;
+  }
+  fill.color.setHex(0xf3f6fa);
+  fill.groundColor.setHex(mode === 'underfloor' ? 0xe1e3e4 : 0x6d6c71);
+  const hardLight = current === 'raking';
+  const softBody = !hardLight && isExterior();
+  const preset = hardLight ? lighting.raking : softBody ? lighting.body : lighting.parts;
+  world.environment = softBody ? reflections.soft : reflections.standard;
   key.color.set(hardLight ? 0xffcb94 : 0xfffbf6);
-  key.intensity = hardLight ? 4.1 : 2.15;
+  key.intensity = preset.key;
   key.position.set(...((hardLight ? [-3.4, 1.7, -1.8] : [-2.8, 5, 3.1]) as [number, number, number]));
-  fill.intensity = hardLight ? 0.65 : 1.3;
-  renderer.toneMappingExposure = mode === 'corner' ? 1.55 : 1;
-  world.environmentIntensity = hardLight ? 0.85 : mode === 'corner' ? 1.9 : 1.24;
+  if (mode === 'underfloor') key.position.y *= -1;
+  if (mode === 'tyre') {
+    if (hardLight) key.position.set(1.5, 3.2, -3.5);
+    else key.position.set(3.2, 4.1, 2.6);
+    fill.groundColor.setHex(0xc1c4c7);
+  }
+  fill.intensity = preset.fill * (mode === 'tyre' ? 1.48 : 1);
+  renderer.toneMappingExposure = mode === 'corner' ? (hardLight ? 1.55 : 1.2) : 1;
+  world.environmentIntensity = preset.environment;
   environmentAngle = hardLight ? 1.18 : mode === 'corner' ? 4.35 : -0.33;
   world.environmentRotation.y = environmentAngle;
   invalidate();
@@ -492,6 +569,7 @@ function detailButton(view: DetailView, label: string) {
 }
 
 function toolsView() {
+  const currentLight = lightMode();
   render(
     html`<div class="study-inputs">
         <label
@@ -510,17 +588,20 @@ function toolsView() {
             aria-label="Свет"
             ?disabled=${gpuFailed || error}
             @change=${(e: Event) => {
-              hardLight = (e.target as HTMLSelectElement).value === 'raking';
+              selectedLight = (e.target as HTMLSelectElement).value as Lighting;
+              sweepStarted = undefined;
               light();
+              toolsView();
             }}
           >
-            <option value="soft">Рассеянный</option>
-            <option value="raking">Скользящий</option>
+            ${isExterior() && reflections?.daylight ? html`<option value="daylight" ?selected=${currentLight === 'daylight'}>Дневной</option>` : ''}
+            <option value="soft" ?selected=${currentLight === 'soft'}>Рассеянный</option>
+            <option value="raking" ?selected=${currentLight === 'raking'}>Скользящий</option>
           </select></label
         >
         <button ?disabled=${gpuFailed || error} @click=${frameModel}>Вернуть ракурс</button>
         ${
-          (mode === 'corner' || mode === 'exterior' || mode === 'cabin') && !gpuFailed && !error
+          (mode === 'corner' || mode === 'exterior' || mode === 'cabin' || mode === 'tyre') && !gpuFailed && !error
             ? html`<button aria-pressed=${sweepStarted !== undefined} @click=${toggleSweep}>
                 ${sweepStarted === undefined ? 'Проверить блики' : 'Остановить свет'}
               </button>`
@@ -533,7 +614,9 @@ function toolsView() {
             ? html`${detailButton('front-seat', 'Переднее сиденье')}${detailButton('rear-seat', 'Задний ряд')}${detailButton('door', 'Стеклоподъёмники')}${detailButton('console', 'Задние дефлекторы')}`
             : ''
         }
-        ${mode === 'exterior' && !gpuFailed && !error ? html`${detailButton('front', 'Передний бампер')}${detailButton('rear', 'Задний бампер')}` : ''}
+        ${mode === 'exterior' && !gpuFailed && !error ? html`${detailButton('front', 'Передний бампер')}${detailButton('rear', 'Задний бампер')}${detailButton('underside', 'Снизу')}` : ''}
+        ${mode === 'tyre' && !gpuFailed && !error ? html`${detailButton('tread', 'Протектор')}${detailButton('sidewall', 'Боковина')}` : ''}
+        ${mode === 'underfloor' && !gpuFailed && !error ? html`${detailButton('front-axle', 'Передняя ось')}${detailButton('rear-axle', 'Задняя ось')}` : ''}
         ${
           mode === 'exhaust' && !gpuFailed && !error
             ? html`<button
@@ -581,6 +664,16 @@ function release(model: T.Object3D) {
   for (const value of textures) value.dispose();
 }
 
+function mountTyre(wheel: T.Object3D, replacement: T.Object3D) {
+  wheel.traverse((node) => {
+    if (!(node instanceof T.Mesh)) return;
+    const name = node.material.name;
+    if (name === 'Tyre tread blocks' || name === 'Tyre sidewall') node.visible = false;
+  });
+  replacement.position.set(0, 0, 0);
+  wheel.add(replacement);
+}
+
 async function select(next: Mode) {
   const token = ++generation;
   if (mode !== next) detailView = null;
@@ -615,14 +708,22 @@ async function select(next: Mode) {
   host.querySelector('.study-live h2')!.textContent = 'Three.js · WebGPU';
   toolsView();
   try {
-    const model = (await loader.loadAsync(modes[next].url)).scene;
-    if (next === 'wheel' || next === 'forma') {
+    const [asset, tyreAsset] = await Promise.all([
+      loader.loadAsync(modes[next].url),
+      next === 'wheel' || next === 'forma' ? loader.loadAsync(tyre) : undefined,
+      isExterior() ? reflections.prepareDaylight() : undefined,
+    ]);
+    const model = asset.scene;
+    if (tyreAsset) {
+      const rubber = tyreAsset.scene.getObjectByName('TyreFrontLeft')!;
       const wheel = model.getObjectByName('Wheel_FrontL')!;
       if (next === 'wheel') {
+        mountTyre(wheel, rubber);
         wheel.rotation.z -= 0.15;
       } else {
         const [fittings, rim] = await Promise.all([loader.loadAsync(wheelFittings), loader.loadAsync(formaRim)]);
         const attachment = fittings.scene.getObjectByName('Wheel_FrontL')!;
+        mountTyre(attachment, rubber);
         attachment.rotation.z -= 0.15;
         rim.scene.rotation.x = Math.PI / 2;
         rim.scene.position.copy(wheel.position);
@@ -704,8 +805,7 @@ async function init() {
     camera.position.copy(controls.target).add(new T.Vector3().setFromSpherical(orbit));
     controls.update();
   });
-  const env = studioReflections(renderer);
-  world.environment = env.texture;
+  reflections = studioReflections(renderer);
   light();
   layout();
   new ResizeObserver(layout).observe(viewport);

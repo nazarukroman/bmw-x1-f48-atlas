@@ -1,0 +1,1940 @@
+{
+  "browser": "158.0.8127.108",
+  "models": {
+    "exterior": "2ed7226073f12a4b112be899682e18290f64651eb42aeb3370d1923ad4349b22",
+    "daylight": "81eedcc52997713a0cca2b69bf8d3101f9473c21928476d4f4c6d04fd812567b"
+  },
+  "views": [
+    {
+      "name": "arc000",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "380",
+        "triangles": "1211423",
+        "ready": "exterior"
+      },
+      "hash": "212cfa8dfcc9542fab0e7ff1734c58acdf4e6498e7fee903c4de4ce9b479c478",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -123,
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "arc001",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "380",
+        "triangles": "1211423",
+        "ready": "exterior"
+      },
+      "hash": "ff8ac3ef5f4bcba8ec93a3f9b635b851ad9746b9531677b84415d4cbcf76dfd6",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -122.97610425240055,
+        -5.006929602008125,
+        5
+      ]
+    },
+    {
+      "name": "arc002",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "380",
+        "triangles": "1211423",
+        "ready": "exterior"
+      },
+      "hash": "c64a376be22cd8321a5771b6e726d2b069702dbcbd77f1248d78f5a3c56af8e7",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -122.90513031550068,
+        -5.02751146395416,
+        5
+      ]
+    },
+    {
+      "name": "arc003",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "380",
+        "triangles": "1211423",
+        "ready": "exterior"
+      },
+      "hash": "326a6b8e24383cee8eb08a1e1093d42181b89693632c842db3b72a417d92de30",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -122.78814814814815,
+        -5.061434516165216,
+        5
+      ]
+    },
+    {
+      "name": "arc004",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "380",
+        "triangles": "1211423",
+        "ready": "exterior"
+      },
+      "hash": "a56f6cd18028053c318bb8ef23f851141fedd1d5d7d413f60ea48ce16224af1b",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -122.62622770919067,
+        -5.1083855151888455,
+        5
+      ]
+    },
+    {
+      "name": "arc005",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "380",
+        "triangles": "1211423",
+        "ready": "exterior"
+      },
+      "hash": "068b2f780847f9ea582e09130223fa0981a3231fbe1b8b888bbee8e1105201c2",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -122.420438957476,
+        -5.168046764688704,
+        5
+      ]
+    },
+    {
+      "name": "arc006",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "380",
+        "triangles": "1211423",
+        "ready": "exterior"
+      },
+      "hash": "a2cab0a0ede4fa8cfb37d29b9d750cc833f1d1c764333bc384245cfd250b9dc3",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -122.17185185185186,
+        -5.240093184284465,
+        5
+      ]
+    },
+    {
+      "name": "arc007",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "379",
+        "triangles": "1211267",
+        "ready": "exterior"
+      },
+      "hash": "db14386a7c35d3989435e95481a9b660e4b6c092d049ce394ed23be8d7cd7ca5",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -121.88153635116598,
+        -5.324188869724057,
+        5
+      ]
+    },
+    {
+      "name": "arc008",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "375",
+        "triangles": "1207379",
+        "ready": "exterior"
+      },
+      "hash": "d475b9ca40f73ee601ece09c16eec9b69b0b52dc7a1fc3f1f0032240c27cd8fb",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -121.55056241426612,
+        -5.419983279924953,
+        5
+      ]
+    },
+    {
+      "name": "arc009",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "373",
+        "triangles": "1203897",
+        "ready": "exterior"
+      },
+      "hash": "38752b1a244e4578cf12a63e0e39c617bb5d3df727806b2b51dfcc47d2300b5f",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -121.18,
+        -5.527107179304459,
+        5
+      ]
+    },
+    {
+      "name": "arc010",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "375",
+        "triangles": "1209447",
+        "ready": "exterior"
+      },
+      "hash": "45db9f5adcc67011d407f9696747643f1ce6d56899affab8daedefa2c10c0f13",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -120.77091906721536,
+        -5.645168457336407,
+        5
+      ]
+    },
+    {
+      "name": "arc011",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "371",
+        "triangles": "1205671",
+        "ready": "exterior"
+      },
+      "hash": "9a8dd1629dfb93f57f474f02eb5863def0358984aeda0aa3f49730a1fde52cd1",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -120.32438957475995,
+        -5.773747941279195,
+        5
+      ]
+    },
+    {
+      "name": "arc012",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "370",
+        "triangles": "1201063",
+        "ready": "exterior"
+      },
+      "hash": "848d352e745d5cb6317a4fb316cca34b53a2afb018632c695f320a0476cad995",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -119.84148148148148,
+        -5.912395312343894,
+        5
+      ]
+    },
+    {
+      "name": "arc013",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "368",
+        "triangles": "1199707",
+        "ready": "exterior"
+      },
+      "hash": "315baafee6f73486717e96474af800197555d8479020a3ab558ed1cb230fda1a",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -119.32326474622771,
+        -6.060625230019701,
+        5
+      ]
+    },
+    {
+      "name": "arc014",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "365",
+        "triangles": "1193319",
+        "ready": "exterior"
+      },
+      "hash": "26953d6197e217f6f9f0c3384f2c74104b9435dc1fa7fd885fbdaa101a4844bf",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -118.77080932784637,
+        -6.217913763649409,
+        5
+      ]
+    },
+    {
+      "name": "arc015",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "365",
+        "triangles": "1189626",
+        "ready": "exterior"
+      },
+      "hash": "805517fa40038a446267a81b2178f7814b67c7be1325d4d14017a4b863aa7530",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -118.18518518518519,
+        -6.383695224454641,
+        5
+      ]
+    },
+    {
+      "name": "arc016",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "361",
+        "triangles": "1186110",
+        "ready": "exterior"
+      },
+      "hash": "82e0d713093f2c417e89b04e0e6f733c3e8d94376ee661e5fa1de60e9c770dcf",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -117.5674622770919,
+        -6.557359484866218,
+        5
+      ]
+    },
+    {
+      "name": "arc017",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "359",
+        "triangles": "1184074",
+        "ready": "exterior"
+      },
+      "hash": "b919f99e2e9e3ab6c1bfd7491083a8596918f030c53080085b8aaf5256acd87b",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -116.91871056241426,
+        -6.738249865054851,
+        5
+      ]
+    },
+    {
+      "name": "arc018",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "356",
+        "triangles": "1183603",
+        "ready": "exterior"
+      },
+      "hash": "d61b6c4846667a26804a4478c3b161a9a5794f578c6960a088b159e1212dd8c0",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -116.24,
+        -6.925661658843257,
+        5
+      ]
+    },
+    {
+      "name": "arc019",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "355",
+        "triangles": "1181331",
+        "ready": "exterior"
+      },
+      "hash": "2e1d6511b6437e76e45836c3ec3db5015ba951ee539dfb78bc9f37580d5f9318",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -115.53240054869684,
+        -7.118841362605781,
+        5
+      ]
+    },
+    {
+      "name": "arc020",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "350",
+        "triangles": "1148391",
+        "ready": "exterior"
+      },
+      "hash": "3e5d1b6833b740df11abd96c6b7194872bd68c643b1d789ca274f0478316f5c2",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -114.79698216735254,
+        -7.316986661254899,
+        5
+      ]
+    },
+    {
+      "name": "arc021",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "345",
+        "triangles": "1135443",
+        "ready": "exterior"
+      },
+      "hash": "b86a19b944fc385641e75b49afd72b73094f8c08e8971abd2d063c6ab78a1b52",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -114.03481481481481,
+        -7.5192472149445395,
+        5
+      ]
+    },
+    {
+      "name": "arc022",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "339",
+        "triangles": "1079487",
+        "ready": "exterior"
+      },
+      "hash": "ec4f3a937d2b4a48de8746b561830676207924540e2b38d6f713f935fa3b80aa",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -113.24696844993142,
+        -7.724726278698834,
+        5
+      ]
+    },
+    {
+      "name": "arc023",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "338",
+        "triangles": "1078587",
+        "ready": "exterior"
+      },
+      "hash": "18aaeb6d1dca0d16759e796ebd81bc996688d2ce9a15153a9931b72f63506c11",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -112.43451303155007,
+        -7.93248317485628,
+        5
+      ]
+    },
+    {
+      "name": "arc024",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "332",
+        "triangles": "1072003",
+        "ready": "exterior"
+      },
+      "hash": "dfb0ebdfbc6f1cc971fb5470e15dc3d31a85d50fac1aab52ff081858666ac083",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -111.59851851851852,
+        -8.141536625101256,
+        5
+      ]
+    },
+    {
+      "name": "arc025",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "329",
+        "triangles": "1068451",
+        "ready": "exterior"
+      },
+      "hash": "b29aef3c52568a1c00fecd5a9cae6a13a841bee4bbf63682b374207ca65bcee9",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -110.7400548696845,
+        -8.35086893507765,
+        5
+      ]
+    },
+    {
+      "name": "arc026",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "327",
+        "triangles": "1070085",
+        "ready": "exterior"
+      },
+      "hash": "95c56730ed97baf227b6182f0a60f4603d395be392a0f59bd8a4c548ca578213",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -109.86019204389575,
+        -8.559431010323216,
+        5
+      ]
+    },
+    {
+      "name": "arc027",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "321",
+        "triangles": "1067107",
+        "ready": "exterior"
+      },
+      "hash": "900a0db80478aab84b9eb05e329fbaaad13a5869854378ece2de003a52a4136d",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -108.96000000000001,
+        -8.766148167744202,
+        5
+      ]
+    },
+    {
+      "name": "arc028",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "315",
+        "triangles": "1061011",
+        "ready": "exterior"
+      },
+      "hash": "23eed2d6983d0d419dc37c7d9a8403089313b6f63085c5c67eb14b65f2a11d99",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -108.040548696845,
+        -8.969926692315035,
+        5
+      ]
+    },
+    {
+      "name": "arc029",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "308",
+        "triangles": "1049493",
+        "ready": "exterior"
+      },
+      "hash": "b23aacd7a5a430e50b5bef3627afeb3f27de6375a10ad519351326ec27845945",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -107.10290809327846,
+        -9.1696610744096,
+        5
+      ]
+    },
+    {
+      "name": "arc030",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "306",
+        "triangles": "1030601",
+        "ready": "exterior"
+      },
+      "hash": "7bf43e243bf3aa8c9ff815c12777414cfb781157331d224c69b66a6025deb0a3",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -106.14814814814815,
+        -9.364241849438292,
+        5
+      ]
+    },
+    {
+      "name": "arc031",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "302",
+        "triangles": "1023160",
+        "ready": "exterior"
+      },
+      "hash": "bb0713b5ffee296d7dba0c21ae5d510d6756c6e79f08f392cad0629b2372b48f",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -105.17733882030178,
+        -9.552563948578431,
+        5
+      ]
+    },
+    {
+      "name": "arc032",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "301",
+        "triangles": "1022804",
+        "ready": "exterior"
+      },
+      "hash": "367b1a886f6979f76bde3097759bd4ac0833960588d7c1d0c878135fbe55185a",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -104.1915500685871,
+        -9.733535457644756,
+        5
+      ]
+    },
+    {
+      "name": "arc033",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "293",
+        "triangles": "989563",
+        "ready": "exterior"
+      },
+      "hash": "21256bf9e7c9bad11e1232c4e8e9d6951ce931e63fec87a3ac2708244e6b2f15",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -103.19185185185185,
+        -9.906086670844196,
+        5
+      ]
+    },
+    {
+      "name": "arc034",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "288",
+        "triangles": "881843",
+        "ready": "exterior"
+      },
+      "hash": "430cedbb5fe2d5f48e22ff33c5fcc796b2b1eb9771c74e7e2426e34899a461e9",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -102.17931412894376,
+        -10.06917931756981,
+        5
+      ]
+    },
+    {
+      "name": "arc035",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "285",
+        "triangles": "864385",
+        "ready": "exterior"
+      },
+      "hash": "a2f65f40e31186871bbb3ef2be3274ec2f4bf013d036c8833ad10f85851afd88",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -101.15500685871056,
+        -10.221815833761244,
+        5
+      ]
+    },
+    {
+      "name": "arc036",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "285",
+        "triangles": "864385",
+        "ready": "exterior"
+      },
+      "hash": "b6d051f7499ddc73efa78558214c933deb705f54f8c83db149dcb33ecd1a4e34",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -100.11999999999999,
+        -10.363048544907583,
+        5
+      ]
+    },
+    {
+      "name": "arc037",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "281",
+        "triangles": "861949",
+        "ready": "exterior"
+      },
+      "hash": "ffc829a77e3e28977a591aa86b3a42d64859da038be5e0d6d63e76d33d03e6f5",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -99.07536351165982,
+        -10.491988625663662,
+        5
+      ]
+    },
+    {
+      "name": "arc038",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "279",
+        "triangles": "861302",
+        "ready": "exterior"
+      },
+      "hash": "a9dd7d4297856f4ab7b3c920238cdba254365b0b2c408c3cae98cbf8ff2e1283",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -98.02216735253772,
+        -10.60781470141485,
+        5
+      ]
+    },
+    {
+      "name": "arc039",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "276",
+        "triangles": "858914",
+        "ready": "exterior"
+      },
+      "hash": "b0ffba23dcf281e6cc11b587f97d9c795cadb985f8a696301bee1a06b6925a96",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -96.96148148148148,
+        -10.709780960024851,
+        5
+      ]
+    },
+    {
+      "name": "arc040",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "272",
+        "triangles": "857170",
+        "ready": "exterior"
+      },
+      "hash": "b60bf58aa2c4607d296c946e16f6def709036e4a8eac7341c2e5b591a49fb099",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -95.89437585733882,
+        -10.797224647444157,
+        5
+      ]
+    },
+    {
+      "name": "arc041",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "268",
+        "triangles": "853175",
+        "ready": "exterior"
+      },
+      "hash": "863258fa3ff7c5b1d4a13aec919698f2093f289e2e4bc12ce3527fec3a65b03d",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -94.82192043895748,
+        -10.869572828790709,
+        5
+      ]
+    },
+    {
+      "name": "arc042",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "265",
+        "triangles": "852795",
+        "ready": "exterior"
+      },
+      "hash": "cfadd6394056efef7fb1474fda7693a6c58d52adbdcd2d0a1a29b8db0d9276d2",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -93.74518518518519,
+        -10.9263483068247,
+        5
+      ]
+    },
+    {
+      "name": "arc043",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "263",
+        "triangles": "851899",
+        "ready": "exterior"
+      },
+      "hash": "a201bda625c8d0684b023e20ed5c224af8eadc595f84b4747416afc34d754e5c",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -92.66524005486968,
+        -10.967174602252364,
+        5
+      ]
+    },
+    {
+      "name": "arc044",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "263",
+        "triangles": "851899",
+        "ready": "exterior"
+      },
+      "hash": "420c94b5e901fc18ec052369f7e8229043e85b370d37be1ad92e37d20b0011f5",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -91.58315500685872,
+        -10.991779914778235,
+        5
+      ]
+    },
+    {
+      "name": "arc045",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "264",
+        "triangles": "853915",
+        "ready": "exterior"
+      },
+      "hash": "ef08967da07a8dde907884554dc6933a27327b43148129f06fca37362baa2437",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -90.5,
+        -11,
+        5
+      ]
+    },
+    {
+      "name": "arc046",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "263",
+        "triangles": "853859",
+        "ready": "exterior"
+      },
+      "hash": "d099fcf3aa58edd65f5ea68e1aa23cb5d96fa3019174e37082e9e9a28d39607d",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -89.4168449931413,
+        -10.991779914778235,
+        5
+      ]
+    },
+    {
+      "name": "arc047",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "262",
+        "triangles": "853467",
+        "ready": "exterior"
+      },
+      "hash": "9f161ccda0d2c797587e9132c4428df7dd95fe685535b2c1735f430fafb3a79d",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -88.33475994513032,
+        -10.967174602252364,
+        5
+      ]
+    },
+    {
+      "name": "arc048",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "263",
+        "triangles": "853607",
+        "ready": "exterior"
+      },
+      "hash": "8d0b835f2436a0976eaf5b30a83092a6b969c275572d878c03215a43dadcb3a7",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -87.25481481481481,
+        -10.9263483068247,
+        5
+      ]
+    },
+    {
+      "name": "arc049",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "265",
+        "triangles": "845235",
+        "ready": "exterior"
+      },
+      "hash": "a580e68f745be563940b01d35da4f8f228d91b3c8db003c5508816f38772be97",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -86.17807956104252,
+        -10.869572828790709,
+        5
+      ]
+    },
+    {
+      "name": "arc050",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "267",
+        "triangles": "840843",
+        "ready": "exterior"
+      },
+      "hash": "765eb7ce6347266da1e2041c741bb5da99e2da183d4f4a22e5d701bea6443f47",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -85.10562414266118,
+        -10.797224647444157,
+        5
+      ]
+    },
+    {
+      "name": "arc051",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "271",
+        "triangles": "841313",
+        "ready": "exterior"
+      },
+      "hash": "e74a60a0aad2c5464c66e1ba8e9a4442879d874f0bb4215959c54479648a112d",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -84.03851851851852,
+        -10.709780960024851,
+        5
+      ]
+    },
+    {
+      "name": "arc052",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "269",
+        "triangles": "834769",
+        "ready": "exterior"
+      },
+      "hash": "b7f5b34c20321ef65a7c65bd433bcbb99f28d713976f0f5c7a1528fc9d08bc07",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -82.97783264746228,
+        -10.60781470141485,
+        5
+      ]
+    },
+    {
+      "name": "arc053",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "269",
+        "triangles": "834769",
+        "ready": "exterior"
+      },
+      "hash": "6b6d1350de29661c35fafc80e14c3c9c34f943430fe2a5c46dbfa7aa9ba6b27a",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -81.92463648834018,
+        -10.491988625663662,
+        5
+      ]
+    },
+    {
+      "name": "arc054",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "267",
+        "triangles": "834607",
+        "ready": "exterior"
+      },
+      "hash": "5efd33981516507ba7a0898b110fb66587d2c7d8dbf9cc45267a09c2c4dde3f7",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -80.88,
+        -10.363048544907583,
+        5
+      ]
+    },
+    {
+      "name": "arc055",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "264",
+        "triangles": "828031",
+        "ready": "exterior"
+      },
+      "hash": "c870560c90ef6f899e936cc79e91e6727b2f4b53ddcad2f041ab6355b26102fe",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -79.84499314128944,
+        -10.221815833761244,
+        5
+      ]
+    },
+    {
+      "name": "arc056",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "259",
+        "triangles": "824827",
+        "ready": "exterior"
+      },
+      "hash": "574e082b96bf47ab5eb7fbde1fbd7034423844c12c39a3755e0e991f03a7cb88",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -78.82068587105624,
+        -10.069179317569812,
+        5
+      ]
+    },
+    {
+      "name": "arc057",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "258",
+        "triangles": "824779",
+        "ready": "exterior"
+      },
+      "hash": "4e5e68f5c9518684beae96e3adf1fbaeee0b38dbc028e2498eab8834cddc4131",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -77.80814814814815,
+        -9.906086670844198,
+        5
+      ]
+    },
+    {
+      "name": "arc058",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "256",
+        "triangles": "824069",
+        "ready": "exterior"
+      },
+      "hash": "b56acc0d7f102ea834da5c7e4952ea8a11b3a27fe4cf495f83bd983e14df2a0a",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -76.8084499314129,
+        -9.733535457644754,
+        5
+      ]
+    },
+    {
+      "name": "arc059",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "255",
+        "triangles": "823999",
+        "ready": "exterior"
+      },
+      "hash": "1e58f2a32f085e4079c0bf5b9da8591759015e4ce33de082e11ee6643c157e8b",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -75.82266117969823,
+        -9.552563948578431,
+        5
+      ]
+    },
+    {
+      "name": "arc060",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "253",
+        "triangles": "815956",
+        "ready": "exterior"
+      },
+      "hash": "cd46646648295ec0e8d029ac792ec2a4247ff79ee710df3529ef3bb81f8580f0",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -74.85185185185185,
+        -9.364241849438294,
+        5
+      ]
+    },
+    {
+      "name": "arc061",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "254",
+        "triangles": "816100",
+        "ready": "exterior"
+      },
+      "hash": "ddf3ddcd0795668db9373c94fc9893e26b98d407d4db9b1a30b5d04b0adb8ff4",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -73.89709190672153,
+        -9.169661074409598,
+        5
+      ]
+    },
+    {
+      "name": "arc062",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "254",
+        "triangles": "816100",
+        "ready": "exterior"
+      },
+      "hash": "ef20f664aaafa1dc95c805d4edc2997a8ec238d934c0748dd3afc204373beec7",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -72.959451303155,
+        -8.969926692315036,
+        5
+      ]
+    },
+    {
+      "name": "arc063",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "252",
+        "triangles": "797080",
+        "ready": "exterior"
+      },
+      "hash": "9cb46d3a412163375eed6b116870b630ef6c796147e152f10b04e095eed39407",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -72.04,
+        -8.766148167744205,
+        5
+      ]
+    },
+    {
+      "name": "arc064",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "249",
+        "triangles": "790602",
+        "ready": "exterior"
+      },
+      "hash": "151832c60645344a61c0c398ccac363e1467bf895dbce04ccbbcf88744c957be",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -71.13980795610425,
+        -8.559431010323218,
+        5
+      ]
+    },
+    {
+      "name": "arc065",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "248",
+        "triangles": "790178",
+        "ready": "exterior"
+      },
+      "hash": "4f0a83d6f3c5a2afd3b2edf9337d545b7b589fe9dc8d0deaaea57b49fd1147b4",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -70.2599451303155,
+        -8.350868935077651,
+        5
+      ]
+    },
+    {
+      "name": "arc066",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "247",
+        "triangles": "780210",
+        "ready": "exterior"
+      },
+      "hash": "6858a6b0f1627431c7b11aed13ef429c665fd28f29b37ef30ae80704278f3ab7",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -69.40148148148148,
+        -8.141536625101256,
+        5
+      ]
+    },
+    {
+      "name": "arc067",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "244",
+        "triangles": "779830",
+        "ready": "exterior"
+      },
+      "hash": "ef74e1210404a785aec540ad9e8d2eb8f4c722b2f4a12227891f1284e1c7eaf5",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -68.56548696844993,
+        -7.932483174856281,
+        5
+      ]
+    },
+    {
+      "name": "arc068",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "244",
+        "triangles": "779830",
+        "ready": "exterior"
+      },
+      "hash": "dc89be17fcc66f1698ee86776dd2ce2a0f5a3e5e4efa5d04a1ed64ca00b2db2c",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -67.75303155006858,
+        -7.724726278698835,
+        5
+      ]
+    },
+    {
+      "name": "arc069",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "242",
+        "triangles": "779496",
+        "ready": "exterior"
+      },
+      "hash": "229af380a84bae154bb12edc112c9ba41a1449ffc31985f00f47855949ee9506",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -66.96518518518519,
+        -7.5192472149445395,
+        5
+      ]
+    },
+    {
+      "name": "arc070",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "242",
+        "triangles": "779496",
+        "ready": "exterior"
+      },
+      "hash": "402a50f0c54817888792940b9dfbcdefe6c7c3d5febdc35fabfcdf9acb5e6886",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -66.20301783264746,
+        -7.3169866612549,
+        5
+      ]
+    },
+    {
+      "name": "arc071",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "242",
+        "triangles": "779496",
+        "ready": "exterior"
+      },
+      "hash": "44925a5ea19e436b294aad10f003187e2d4cdbf64a34989cba2dc3f8237c78ef",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -65.46759945130316,
+        -7.118841362605783,
+        5
+      ]
+    },
+    {
+      "name": "arc072",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "241",
+        "triangles": "779476",
+        "ready": "exterior"
+      },
+      "hash": "48343d7706a3ee8b198aef0723416b03589ccb90db0fb40c44a7b494f5632df5",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -64.75999999999999,
+        -6.925661658843255,
+        5
+      ]
+    },
+    {
+      "name": "arc073",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "241",
+        "triangles": "779476",
+        "ready": "exterior"
+      },
+      "hash": "31bee67b6b60752d87fe1a1d9292664ba1d4ac8d537038dbe55951c0d6c00132",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -64.08128943758572,
+        -6.73824986505485,
+        5
+      ]
+    },
+    {
+      "name": "arc074",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "238",
+        "triangles": "778020",
+        "ready": "exterior"
+      },
+      "hash": "e80154f74d4299957d719b582a782ce4dc26aca323a649e2d9023fb9f0cdf363",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -63.432537722908094,
+        -6.55735948486622,
+        5
+      ]
+    },
+    {
+      "name": "arc075",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "237",
+        "triangles": "773784",
+        "ready": "exterior"
+      },
+      "hash": "0332647819391938246d2b3b437b96a8a9b1e9ccd8f58782c736318bfbaca3b8",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -62.81481481481481,
+        -6.383695224454639,
+        5
+      ]
+    },
+    {
+      "name": "arc076",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "234",
+        "triangles": "770471",
+        "ready": "exterior"
+      },
+      "hash": "eddb030d8e8f459ad02a9946570bc3cf4a2b53805856bb10b3e86358aed5a4e3",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -62.22919067215364,
+        -6.21791376364941,
+        5
+      ]
+    },
+    {
+      "name": "arc077",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "232",
+        "triangles": "768051",
+        "ready": "exterior"
+      },
+      "hash": "c0698359739d9f48ef11ed7981fa6a194a79f68cf041b5de6f61fd9f3adf9736",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -61.67673525377229,
+        -6.060625230019702,
+        5
+      ]
+    },
+    {
+      "name": "arc078",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "231",
+        "triangles": "767190",
+        "ready": "exterior"
+      },
+      "hash": "45d24f74884c79b331ee7e297de45c8b0ca2e4de989c4611a5e13727cdf081ae",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -61.15851851851851,
+        -5.912395312343895,
+        5
+      ]
+    },
+    {
+      "name": "arc079",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "231",
+        "triangles": "767190",
+        "ready": "exterior"
+      },
+      "hash": "2284be524723949f9f5f33389f45bc852d1910c857eeff8c20ce930936f5c2c5",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -60.67561042524005,
+        -5.773747941279194,
+        5
+      ]
+    },
+    {
+      "name": "arc080",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "231",
+        "triangles": "767190",
+        "ready": "exterior"
+      },
+      "hash": "3901e036973f165a8cc5aac8e1523fb6079973e5d618dcc03c448c0db52ab5b0",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -60.22908093278464,
+        -5.645168457336407,
+        5
+      ]
+    },
+    {
+      "name": "arc081",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "231",
+        "triangles": "767190",
+        "ready": "exterior"
+      },
+      "hash": "3a209b09f94ed593188c32db0ca5049e9992689dba37a79a7cda16ebb2f53c30",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -59.82,
+        -5.527107179304459,
+        5
+      ]
+    },
+    {
+      "name": "arc082",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "230",
+        "triangles": "767146",
+        "ready": "exterior"
+      },
+      "hash": "ca42b09281c4949ebfe526b806b824ec47118b2b797d4d057b30c95748212469",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -59.44943758573388,
+        -5.419983279924955,
+        5
+      ]
+    },
+    {
+      "name": "arc083",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "229",
+        "triangles": "766042",
+        "ready": "exterior"
+      },
+      "hash": "cbffe8655e0ae1ef23d97b48530a8a3e75f8064b4673e9ddbb8fdc58609625bc",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -59.118463648834016,
+        -5.3241888697240585,
+        5
+      ]
+    },
+    {
+      "name": "arc084",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "229",
+        "triangles": "766042",
+        "ready": "exterior"
+      },
+      "hash": "f93d22d0d33cbb54378643a926cce2ab576c039c5932824e4cbc69fc89d3fdf5",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -58.828148148148145,
+        -5.240093184284466,
+        5
+      ]
+    },
+    {
+      "name": "arc085",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "229",
+        "triangles": "766042",
+        "ready": "exterior"
+      },
+      "hash": "5ff1ab908cfcc943c4d5340806f16d666c1de30ea684eccb219d687782c0579c",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -58.579561042524006,
+        -5.168046764688704,
+        5
+      ]
+    },
+    {
+      "name": "arc086",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "229",
+        "triangles": "766042",
+        "ready": "exterior"
+      },
+      "hash": "5fc4fcb0a6fce14b6999f65c7d7105466c99d92034487ca08bdfe99f01e8cb6d",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -58.37377229080933,
+        -5.1083855151888455,
+        5
+      ]
+    },
+    {
+      "name": "arc087",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "229",
+        "triangles": "766042",
+        "ready": "exterior"
+      },
+      "hash": "868a9d898a37ba7403117f50239cf0065fd2d7c13d28bca1b54d77ce2b5266ae",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -58.21185185185186,
+        -5.061434516165216,
+        5
+      ]
+    },
+    {
+      "name": "arc088",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "229",
+        "triangles": "766042",
+        "ready": "exterior"
+      },
+      "hash": "e9dff2c144eb49b297843a738436a68b841b74f67b4e363a1d42101141d79ca7",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -58.094869684499315,
+        -5.027511463954159,
+        5
+      ]
+    },
+    {
+      "name": "arc089",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "229",
+        "triangles": "766042",
+        "ready": "exterior"
+      },
+      "hash": "d6e07443858a634a74c1b5e2ccb26a844811ce2febda887ffdc9c7a3cad23ac0",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -58.02389574759944,
+        -5.006929602008124,
+        5
+      ]
+    },
+    {
+      "name": "arc090",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "229",
+        "triangles": "766042",
+        "ready": "exterior"
+      },
+      "hash": "ec6f4feda22a420f223c99271a31b6788f03b6415a61f1690c448dad50f2cb15",
+      "pose": [
+        -1.355,
+        0.79,
+        0.629,
+        -58,
+        -5.000000000000001,
+        5
+      ]
+    },
+    {
+      "name": "full",
+      "stats": {
+        "backend": "webgpu",
+        "light": "daylight",
+        "stage": "true",
+        "valve": "0",
+        "calls": "532",
+        "triangles": "1451903",
+        "ready": "exterior"
+      },
+      "hash": "ce7856ec2a432d03f8534c7a5a83938c083b1225ddd9773774eec211ae7a563b"
+    }
+  ],
+  "errors": [],
+  "box": {
+    "x": 30.234375,
+    "y": 99.546875,
+    "width": 1451.53125,
+    "height": 785.859375
+  }
+}

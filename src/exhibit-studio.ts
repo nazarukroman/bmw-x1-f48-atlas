@@ -1,4 +1,23 @@
 import * as T from 'three/webgpu';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+
+import shadowUrl from '../public/inspection/daylight-shadow.webp' with { type: 'file' };
+import daylightUrl from '../public/inspection/daylight.hdr' with { type: 'file' };
+
+interface Daylight {
+  sky: T.DataTexture;
+  shadow: T.Texture;
+}
+
+export function applyDaylight(world: T.Scene, renderer: T.Renderer, fill: T.HemisphereLight, daylight: Daylight) {
+  world.environment = daylight.sky;
+  world.environmentIntensity = 0.85;
+  world.environmentRotation.y = 0.76;
+  renderer.toneMappingExposure = 0.93;
+  fill.color.setHex(0xf2f7ff);
+  fill.groundColor.setHex(0xb9afa5);
+  fill.intensity = 0.78;
+}
 
 interface Panel {
   position: [number, number, number];
@@ -17,7 +36,7 @@ const panels: Panel[] = [
   { position: [-3.2, 1.4, 7.3], target: [-1, 0.1, 0], size: [12.5, 2.7], strength: 0.96, tint: 0xeef3f9 },
 ];
 
-function softboxMap() {
+function softboxMap(soft: boolean) {
   const size = 128;
   const data = new Uint8Array(size * size * 4);
   for (let y = 0; y < size; y++) {
@@ -25,9 +44,10 @@ function softboxMap() {
       const a = Math.abs(((x + 0.5) / size) * 2 - 1);
       const b = Math.abs(((y + 0.5) / size) * 2 - 1);
       const edge = (1 - T.MathUtils.smoothstep(a, 0.57, 1)) * (1 - T.MathUtils.smoothstep(b, 0.55, 1));
-      const white = Math.round(255 * edge);
+      const value = Math.round(255 * edge);
+      const white = soft ? 255 : value;
       const i = (y * size + x) * 4;
-      data.set([white, white, white, 255], i);
+      data.set([white, white, white, soft ? value : 255], i);
     }
   }
   const texture = new T.DataTexture(data, size, size, T.RGBAFormat);
@@ -36,30 +56,34 @@ function softboxMap() {
   return texture;
 }
 
-export function studioReflections(renderer: T.Renderer) {
+function studioProbe(renderer: T.Renderer, soft: boolean) {
   const room = new T.Scene();
   room.background = new T.Color(0.085, 0.083, 0.084);
   const diffuse = new T.Mesh(
     new T.BoxGeometry(26, 20, 22),
-    new T.MeshBasicMaterial({ color: new T.Color(0.077, 0.074, 0.075), side: T.BackSide }),
+    new T.MeshBasicMaterial({
+      color: soft ? new T.Color(0.21, 0.21, 0.21) : new T.Color(0.077, 0.074, 0.075),
+      side: T.BackSide,
+    }),
   );
   diffuse.position.y = 6.5;
   room.add(diffuse);
-  const map = softboxMap();
+  const map = softboxMap(soft);
   const boxes = panels.map(({ position, target, size, strength, tint }) => {
     const material = new T.MeshBasicMaterial({
-      color: new T.Color(tint).multiplyScalar(strength),
+      color: new T.Color(tint).multiplyScalar(soft ? strength * 0.32 : strength),
       map,
+      transparent: soft,
       toneMapped: false,
     });
-    const panel = new T.Mesh(new T.PlaneGeometry(...size), material);
+    const panel = new T.Mesh(new T.PlaneGeometry(size[0], soft ? size[1] * 1.55 : size[1]), material);
     panel.position.set(...position);
     panel.lookAt(...target);
     room.add(panel);
     return panel;
   });
   const generator = new T.PMREMGenerator(renderer);
-  const probe = generator.fromScene(room, 0.018);
+  const probe = generator.fromScene(room, soft ? 0.1 : 0.018);
   generator.dispose();
   map.dispose();
   for (const mesh of [diffuse, ...boxes]) {
@@ -67,6 +91,64 @@ export function studioReflections(renderer: T.Renderer) {
     mesh.geometry.dispose();
   }
   return probe;
+}
+
+export function studioReflections(renderer: T.Renderer) {
+  let soft: T.RenderTarget | undefined;
+  let standard: T.RenderTarget | undefined;
+  let pending: Promise<void> | undefined;
+  let outdoor: Daylight | undefined;
+  let disposed = false;
+
+  async function loadDaylight() {
+    const manager = new T.LoadingManager();
+    const timer = window.setTimeout(() => manager.abort(), 5000);
+    try {
+      const [sky, mask] = await Promise.allSettled([
+        new HDRLoader(manager).loadAsync(daylightUrl),
+        new T.ImageBitmapLoader(manager).setOptions({ imageOrientation: 'flipY' }).loadAsync(shadowUrl),
+      ]);
+      if (sky.status === 'fulfilled' && mask.status === 'fulfilled' && !disposed) {
+        sky.value.mapping = T.EquirectangularReflectionMapping;
+        const shadow = new T.Texture(mask.value);
+        shadow.needsUpdate = true;
+        shadow.addEventListener('dispose', () => mask.value.close());
+        outdoor = { sky: sky.value, shadow };
+        return;
+      }
+      if (sky.status === 'fulfilled') sky.value.dispose();
+      else console.warn('Could not load daylight, using studio lighting', sky.reason);
+      if (mask.status === 'fulfilled') mask.value.close();
+      else console.warn('Could not load ground shadow, using studio lighting', mask.reason);
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
+  return {
+    prepareDaylight() {
+      pending ??= loadDaylight();
+      return pending;
+    },
+    get daylight() {
+      return outdoor;
+    },
+    get soft() {
+      soft ??= studioProbe(renderer, true);
+      return soft.texture;
+    },
+    get standard() {
+      standard ??= studioProbe(renderer, false);
+      return standard.texture;
+    },
+    dispose() {
+      disposed = true;
+      outdoor?.sky.dispose();
+      outdoor?.shadow.dispose();
+      soft?.dispose();
+      standard?.dispose();
+    },
+  };
 }
 
 function floorGrain() {
@@ -159,24 +241,54 @@ export function createExhibitStage(height: number, axleXs: [number, number], whe
     toneMapped: false,
   });
   const footprint = new T.PlaneGeometry();
+  const radialShadows = new T.Group();
+  contactShadows.add(radialShadows);
   function dropShadow(x: number, z: number, length: number, width: number) {
     const decal = new T.Mesh(footprint, shadow);
     decal.rotation.x = -Math.PI / 2;
     decal.position.set(x, height + 0.009, z);
     decal.scale.set(length, width, 1);
-    contactShadows.add(decal);
+    radialShadows.add(decal);
   }
   dropShadow(0.04, 0, 10.7, 5.9);
   for (const x of axleXs) {
     for (const side of [-1, 1]) dropShadow(x, side * wheelTrack, 1.74, 0.97);
   }
 
+  const scale = (axleXs[1] - axleXs[0]) / 2.67;
+  const daylightShadow = new T.Mesh(
+    footprint,
+    new T.MeshBasicMaterial({
+      color: 0x08090c,
+      transparent: true,
+      depthWrite: false,
+      opacity: 0.96,
+      toneMapped: false,
+    }),
+  );
+  daylightShadow.rotation.x = -Math.PI / 2;
+  daylightShadow.position.set(axleXs[0] + 1.355 * scale, height + 0.006, 0);
+  daylightShadow.scale.set(6.4 * scale, 4 * scale, 1);
+  daylightShadow.visible = false;
+  contactShadows.add(daylightShadow);
+
   return {
     group,
     contactShadows,
-    setTheme(dark: boolean) {
-      platform.material.color.setHex(dark ? 0x171719 : 0x666668);
-      floor.material.color.setHex(dark ? 0x2b2928 : 0xb5bbbf);
+    setTheme(theme: 'dark' | 'light' | 'studio', occlusion?: T.Texture) {
+      const dark = theme === 'dark';
+      brushedEdge.material.color.setHex(occlusion && !dark ? 0xb0b0ae : 0x565352);
+      brushedEdge.material.roughness = occlusion ? 0.72 : 0.35;
+      radialShadows.visible = !occlusion;
+      daylightShadow.visible = Boolean(occlusion);
+      if (occlusion) {
+        daylightShadow.material.alphaMap = occlusion;
+        platform.material.color.setHex(dark ? 0x515355 : 0xa7a7a6);
+        floor.material.color.setHex(dark ? 0x535457 : 0xb9b8b6);
+        return;
+      }
+      platform.material.color.setHex(theme === 'light' ? 0x666668 : 0x171719);
+      floor.material.color.setHex(theme === 'studio' ? 0x272625 : dark ? 0x2b2928 : 0xb5bbbf);
     },
   };
 }

@@ -1,0 +1,81 @@
+{
+  "browser": "158.0.8127.108",
+  "stats": {
+    "backend": "webgpu",
+    "stage": "true",
+    "valve": "0",
+    "calls": "280",
+    "triangles": "957475",
+    "ready": "exterior"
+  },
+  "box": {
+    "x": 31.59375,
+    "y": 99.546875,
+    "width": 1516.8125,
+    "height": 799.859375
+  },
+  "model": "5e6d119d87a13445d36e2d7b81f5c559ef750842873f6320e4f06f56c23e2699",
+  "frames": [
+    {
+      "name": "passenger",
+      "h": 0,
+      "v": 1,
+      "count": 3,
+      "cx": -1.05,
+      "cy": 0.842,
+      "cz": 0.975,
+      "sha256": "1602f4f5e36369b67822a6c5e4982d842716fc8a6f17ed43f04c3762aaf2361b"
+    },
+    {
+      "name": "detail",
+      "h": -3,
+      "v": 0,
+      "count": 9,
+      "cx": -1.046,
+      "cy": 0.862,
+      "cz": 0.921,
+      "sha256": "9ec0334bd946bcece26ec8cc8d2812936350745e225f762fda5435b5a992f6a1"
+    },
+    {
+      "name": "side",
+      "h": -6,
+      "v": -1,
+      "count": 2,
+      "cx": -1.1,
+      "cy": 0.827,
+      "cz": 0.874,
+      "sha256": "e60c3ddcdfbd860eba306c193f39791a21d59de75e4032680bf51fa23a026c1a"
+    },
+    {
+      "name": "driver",
+      "h": 12,
+      "v": 1,
+      "count": 3,
+      "cx": -1.034,
+      "cy": -0.842,
+      "cz": 0.968,
+      "sha256": "86919663bc21739f0f925e68a02f5d58bcafc2a481f591a3c4dd02f0dd5f0572"
+    },
+    {
+      "name": "pillar",
+      "h": 0,
+      "v": 3,
+      "count": 9,
+      "cx": -0.881,
+      "cy": 0.773,
+      "cz": 1.071,
+      "sha256": "4da095b69bbb7e3b0bac8e431b0ebf8e0c1718ae398d302e756895fe2fc589f2"
+    },
+    {
+      "name": "body",
+      "h": -3,
+      "v": 0,
+      "count": -3,
+      "cx": -0.56,
+      "cy": 0.827,
+      "cz": 0.834,
+      "sha256": "7ece0245c0aa82731341295297f848570ca226601c0d98a7ab77e3d3f3f3c45f"
+    }
+  ],
+  "errors": []
+}

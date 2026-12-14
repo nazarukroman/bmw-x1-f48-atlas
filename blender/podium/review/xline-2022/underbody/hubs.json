@@ -1,0 +1,165 @@
+{
+  "browser": "158.0.8127.108",
+  "models": {
+    "underfloor": "b465469d39302b3877e6751237d0ba6768dcee7a598ba5f87630c883c28b9c16"
+  },
+  "views": [
+    {
+      "name": "f1",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "66",
+        "triangles": "202466",
+        "ready": "underfloor"
+      },
+      "hash": "ac6342c05221b77503cd0c055c495d2c2b811cb7aadb0fe9d9c054ff1addd210"
+    },
+    {
+      "name": "f2",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "65",
+        "triangles": "202374",
+        "ready": "underfloor"
+      },
+      "hash": "8c70240a77333a6eb6abdaa325a221185ad4e82c0d62b61e0599c641febf3aff"
+    },
+    {
+      "name": "f3",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "65",
+        "triangles": "202374",
+        "ready": "underfloor"
+      },
+      "hash": "e24f8d9b56f8edcef00089f04d78ffba157640883ce2f891ad153b6937e9f6af"
+    },
+    {
+      "name": "f4",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "63",
+        "triangles": "200282",
+        "ready": "underfloor"
+      },
+      "hash": "14b09d531ba7b46822130780a13759a55c1abcd5275161b54c9db32d067fe641"
+    },
+    {
+      "name": "f5",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "64",
+        "triangles": "200566",
+        "ready": "underfloor"
+      },
+      "hash": "b70579e3f58a5b4e1c35c25cb572e6127957190041bf8e0cba9c4ed8f570d741"
+    },
+    {
+      "name": "f6",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "65",
+        "triangles": "202942",
+        "ready": "underfloor"
+      },
+      "hash": "209c61b6ee9ec0a9cf94ea0ae750f17d4825acf39f67b29be58ade905b33c234"
+    },
+    {
+      "name": "r1",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "104",
+        "triangles": "227666",
+        "ready": "underfloor"
+      },
+      "hash": "b2b57b939bd8dcee8e9a328d38f45f4d03cbf0ae733e42a0193f256464590d75"
+    },
+    {
+      "name": "r2",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "101",
+        "triangles": "233462",
+        "ready": "underfloor"
+      },
+      "hash": "5844c94b5d3fb4a7d47b101458c105003fe11a9393690338dd863505b11961e1"
+    },
+    {
+      "name": "r3",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "101",
+        "triangles": "233462",
+        "ready": "underfloor"
+      },
+      "hash": "90c33a71bba0f788c51076b106f47b41f79c79213af3bc4312367206f37738eb"
+    },
+    {
+      "name": "r4",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "103",
+        "triangles": "234034",
+        "ready": "underfloor"
+      },
+      "hash": "cc34ed56bad012185439d17620133cf08bb1e96f5fb561d712b722cf6c671dc4"
+    },
+    {
+      "name": "r5",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "103",
+        "triangles": "234034",
+        "ready": "underfloor"
+      },
+      "hash": "3c164999795024d954cdaaf89e4f6e8cc63f09ea42ec82caa7bdccf7865469ce"
+    },
+    {
+      "name": "r6",
+      "stats": {
+        "backend": "webgpu",
+        "light": "soft",
+        "stage": "false",
+        "valve": "0",
+        "calls": "102",
+        "triangles": "227678",
+        "ready": "underfloor"
+      },
+      "hash": "8c94a1ec02fe3d3c34d17cdd4e0d15c1a1e0ead7826bbfc7b0809fa31ebcc652"
+    }
+  ],
+  "errors": []
+}

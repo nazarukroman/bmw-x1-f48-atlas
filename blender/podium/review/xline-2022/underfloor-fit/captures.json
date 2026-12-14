@@ -1,0 +1,1442 @@
+{
+  "exterior": {
+    "browser": "158.0.8127.108",
+    "backend": "webgpu",
+    "before": {
+      "exterior": "2ed7226073f12a4b112be899682e18290f64651eb42aeb3370d1923ad4349b22",
+      "daylight": "81eedcc52997713a0cca2b69bf8d3101f9473c21928476d4f4c6d04fd812567b"
+    },
+    "after": {
+      "exterior": "82acaa3e3482a46b96c2a9d81f672ca026825722a94aea2d85fa67ab03b6b449",
+      "daylight": "81eedcc52997713a0cca2b69bf8d3101f9473c21928476d4f4c6d04fd812567b"
+    },
+    "canvas": {
+      "x": 30.234375,
+      "y": 99.546875,
+      "width": 1451.53125,
+      "height": 785.859375
+    },
+    "pairs": 21,
+    "frames": [
+      {
+        "frame": "tank",
+        "camera": [
+          0.61,
+          -0.031,
+          0.21,
+          62.5,
+          -71,
+          1
+        ],
+        "light": "daylight",
+        "before": "84f3ba276cfd7e5db3267070e64183e11fece77bde949c0adf558607c5d47baa",
+        "after": "5d1b7a6437caf1fe65aec9abd3e8ed5ead746f8fe9ac0975a18829b78cb59872"
+      },
+      {
+        "frame": "plate",
+        "camera": [
+          1.153,
+          -0.441,
+          0.29,
+          69,
+          -72,
+          6
+        ],
+        "light": "daylight",
+        "before": "88be2abba849d9331593960ac123cb60bc5f86d9287e3e7d117dffbf5de1c628",
+        "after": "67675debf197e80e5334ab4131de41005cf5b6bd36d0e100025d1ae619a10c97"
+      },
+      {
+        "frame": "near",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          69,
+          -71,
+          10
+        ],
+        "light": "daylight",
+        "before": "fed1855c2fb4a0b24f8dd8abd1917543a4438a30595cd9ffee5e2f4cc523555e",
+        "after": "4dd3e6470f7bde9beafc757337e89df079043048b6b25dccfc161c85d117b109"
+      },
+      {
+        "frame": "soft",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          69,
+          -71,
+          10
+        ],
+        "light": "soft",
+        "before": "044a191c45892d4882c2a1c74a977f35badbbf5bcc28c15c0a74fff06e871882",
+        "after": "1a04919ff2f5e111a8d90ec52e6a06436cd2f3d86af33234bcd19b3388c0d2bf"
+      },
+      {
+        "frame": "cover",
+        "camera": [
+          0.625,
+          -0.432,
+          0.2,
+          75,
+          -80,
+          6
+        ],
+        "light": "daylight",
+        "before": "781da53f1e387d1f30e0864973e605eeba55214a72d5dd79d4005016154441db",
+        "after": "c701a7a5ea46cf01c701313109ac3c9decce8a25671fc83dfc345c23c55f346c"
+      },
+      {
+        "frame": "cover-r",
+        "camera": [
+          0.625,
+          0.432,
+          0.2,
+          113,
+          -80,
+          6
+        ],
+        "light": "daylight",
+        "before": "9cd40b0d65719957174c11e6c3ea22c0fa66c4ba6af6f0735486b5ea8d162513",
+        "after": "776ae468d00e6868cfd35720bacd68b9ce71075f0a4e1f151f75a4a41a4d6402"
+      },
+      {
+        "frame": "rear",
+        "camera": [
+          1.215,
+          0,
+          0.23,
+          87,
+          -74,
+          0
+        ],
+        "light": "daylight",
+        "before": "377f710a38907b9c6822201edfc9aac610d480012c43864fcedd84e169c65d83",
+        "after": "836ac3b2fa45dbfe240eeaf8da53f3b7be8288efcf810e51bd90810140c9e012"
+      },
+      {
+        "frame": "user",
+        "camera": [
+          1.15,
+          -0.427,
+          0.299,
+          70,
+          -72,
+          7
+        ],
+        "light": "daylight",
+        "before": "5409ab4dfa2c7690d0d968ad4ff4423abc14ebd35db9cd9b2fa3474dd285a23e",
+        "after": "2bbc80b5efb0c1702a6f0eca4a2a2d076e45c76b8f79cc7962555e8957bb1ca1"
+      },
+      {
+        "frame": "rPlate",
+        "camera": [
+          1.17,
+          0.416,
+          0.344,
+          111,
+          -71,
+          10
+        ],
+        "light": "daylight",
+        "before": "3ce40ed2c62f8001dcfb03aa8e987c7e643bb3be279dec162a1c63bd0e99ad64",
+        "after": "e2d355fee3bb051dda3c4edd6bc1875a76ecb748a66f23d3b1c2c647dc96dd72"
+      },
+      {
+        "frame": "tanks2",
+        "camera": [
+          0.61,
+          0.02,
+          0.2,
+          86,
+          -87,
+          2
+        ],
+        "light": "daylight",
+        "before": "6f76cdec71da8b4d22b74ca22deb8e1f4a75f095a8ab3d299f0046942f697038",
+        "after": "e5d8fbf1c0dbe73a3ee4083d2dc509fe02ad95014ec19656fefb82761f8018a0"
+      },
+      {
+        "frame": "left-angle",
+        "camera": [
+          0.65,
+          -0.42,
+          0.2,
+          47,
+          -49,
+          6
+        ],
+        "light": "daylight",
+        "before": "8b776bdf144487daf479ec3e5d3360ad450359f8bab8798890e03e784a97029b",
+        "after": "8d48aec06e9da7b999a682808430bdc9804c39ff9ac6c823ef58b8f26d974660"
+      },
+      {
+        "frame": "right-angle",
+        "camera": [
+          0.65,
+          0.42,
+          0.2,
+          133,
+          -49,
+          6
+        ],
+        "light": "daylight",
+        "before": "07477d093fd0ee47abfc0108cbc6d5e52d92f6bf763ff62f5c360e453df4ee77",
+        "after": "544196e48b597115a1eb1116f5ede81c26b9976de57af406a1804cdb95cfec82"
+      },
+      {
+        "frame": "tunnel",
+        "camera": [
+          0.92,
+          0,
+          0.21,
+          91,
+          -77,
+          6
+        ],
+        "light": "daylight",
+        "before": "1699579f1c3e015a786b283a28a1484e824fe72c764cb084b5b022548979ef22",
+        "after": "e13c5356ce398e0ac2307f76a83210253516246d4b5958629b62713f255071dc"
+      },
+      {
+        "frame": "joint",
+        "camera": [
+          0.51,
+          -0.66,
+          0.2,
+          60,
+          -65,
+          10
+        ],
+        "light": "daylight",
+        "before": "9f45860afda7eeb7395170d4c92bd5b297dc85631f626d15094e5bc5166b21b5",
+        "after": "40ced22b56772e4b71256302671ef5df00641b8f2a8b5c0b20f7a359ec442d40"
+      },
+      {
+        "frame": "joint-r",
+        "camera": [
+          0.51,
+          0.66,
+          0.2,
+          120,
+          -65,
+          10
+        ],
+        "light": "daylight",
+        "before": "1df5ce4cde95edd01988d5e931284257ae40c935af6b8ca19bd6decdf6b4668c",
+        "after": "fcadd8261671f3ecce4a0de14da85e0e2d54ad5b19df1a2a6c45f62ca112ab0b"
+      },
+      {
+        "frame": "angle-1",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          65,
+          -70.5,
+          10
+        ],
+        "light": "daylight",
+        "before": "d51fb4bf9e9c22e4bc4af8754e2a0b89df08f5a7eecbd09000eb4868594ecc8d",
+        "after": "8589ffea3770efd81994e52f1e07bfb4373d963d546a08cac141dd3f5b73b1a6"
+      },
+      {
+        "frame": "angle-2",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          68,
+          -70.9,
+          10
+        ],
+        "light": "daylight",
+        "before": "47cb1899dc074d4e458ed7d26db92545afad1c5bba2781a65b9498548945cbe1",
+        "after": "3fc6510fcc4f2798caacb08b38884e56f03a67ac70765d66c7b99b4e7a3dd832"
+      },
+      {
+        "frame": "angle-3",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          69.5,
+          -71.05,
+          10
+        ],
+        "light": "daylight",
+        "before": "84721181570815ef43a95c70ef9798499e989828ad9f3ed239428d0ff0e84295",
+        "after": "c6441074cc47b0ee78d7940bcb9013e318e8fcf4fb6bb0ee42cf5ee849d279f7"
+      },
+      {
+        "frame": "angle-4",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          71,
+          -71.2,
+          10
+        ],
+        "light": "daylight",
+        "before": "920d010bbc53922020c52e9fd158de3582f2935261e1fa59c476871b2d47b232",
+        "after": "bb90b5402948bfe8ad7aef1e2f5abfe3081b0c830fc063d4f75790e14db4fbcb"
+      },
+      {
+        "frame": "angle-5",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          75,
+          -71.5,
+          10
+        ],
+        "light": "daylight",
+        "before": "56a9a9ca1f25a180be182facf133bdf02ade5479116a974b58cebdaa9e14ecc4",
+        "after": "c9373cead246763b540dca75786a27f11dfdd809fe4650f7f374b8c0d5d0fb30"
+      },
+      {
+        "frame": "full",
+        "camera": null,
+        "light": "daylight",
+        "before": "4d38acdfa81d1df5610e34fe76c11696166281714bdee2bd40ff608c31fcbacb",
+        "after": "647cd7ed2656f7b8be40ecb74e2e99b3203c88b7a0140f116135aad3e0696de3"
+      }
+    ]
+  },
+  "underfloor": {
+    "browser": "158.0.8127.108",
+    "backend": "webgpu",
+    "before": {
+      "underfloor": "a2330559b93d627c2c97541cdcde87f5fda7a29bf07ea96eb0d286e550c1a7ec"
+    },
+    "after": {
+      "underfloor": "13c01698aae0691f8d0da6689616d35584bd8b231a7b14693c35bce8bdec7af2"
+    },
+    "canvas": {
+      "x": 30.234375,
+      "y": 99.546875,
+      "width": 1451.53125,
+      "height": 785.859375
+    },
+    "pairs": 13,
+    "frames": [
+      {
+        "frame": "tank",
+        "camera": [
+          0.61,
+          -0.031,
+          0.21,
+          62.5,
+          -71,
+          3
+        ],
+        "light": "soft",
+        "before": "a2521afa77439bdd5b27f23f3a8ee49f4380557f8980e837a933e0d356e2b7e0",
+        "after": "48859deff84518307158d99613d266ccffe52520395aa077c3f8f1bdff1a0ded"
+      },
+      {
+        "frame": "plate",
+        "camera": [
+          1.153,
+          -0.441,
+          0.29,
+          69,
+          -72,
+          7
+        ],
+        "light": "soft",
+        "before": "4ef0f9978e2a63cb326c1d81911cec794cb25d3b8bbdfeb87a1b9544ddd1aae5",
+        "after": "8e6eeb131022d6f34a6a467494e9fdfcfadef0ff3f296780ab6ff3bb8d40619a"
+      },
+      {
+        "frame": "plate55",
+        "camera": [
+          1.153,
+          -0.441,
+          0.29,
+          69,
+          -55,
+          7
+        ],
+        "light": "soft",
+        "before": "3b258fc44c7952154389f006b0f729115a708c212161c0e441b84e86b27361df",
+        "after": "9a5e182503a1937beca09daaeef22d82185d157f69acc1a646bdc39868252cc1"
+      },
+      {
+        "frame": "plate88",
+        "camera": [
+          1.153,
+          -0.441,
+          0.29,
+          69,
+          -88,
+          7
+        ],
+        "light": "soft",
+        "before": "f61082ce36257e1b93dd404ce5458e1e858940722ccdc208062063365a49fd67",
+        "after": "c45d30b7b6f97d32cc73d418890b03f8f92433a3b02edb8bc70241d491e9567e"
+      },
+      {
+        "frame": "plate-right",
+        "camera": [
+          1.153,
+          0.441,
+          0.29,
+          111,
+          -72,
+          7
+        ],
+        "light": "soft",
+        "before": "83eb5f1929388d3ed08f49888099d886f3f3b7f76b3750bec0ce09fda22c4f91",
+        "after": "be95b8e8df8a42e2e9153d79a71ff8cda38aa18c20e4cda0b6bb5cffa8239dea"
+      },
+      {
+        "frame": "near",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          69,
+          -71,
+          13
+        ],
+        "light": "soft",
+        "before": "b009ee8f56be619251e3fcb5c879cea423ca182a0f0dc275e6518bb0d0d09979",
+        "after": "456a913985b69dec1829f0837c73cd14ff49fe332760748dca5799c31853e05e"
+      },
+      {
+        "frame": "cover",
+        "camera": [
+          0.625,
+          -0.432,
+          0.2,
+          75,
+          -80,
+          8
+        ],
+        "light": "soft",
+        "before": "614e815b8ccd7ccce26216ee8f1b4cabb33537458fc59e7175ca579d286a0b59",
+        "after": "4763d844614c8f4fff4a5512798ff086668fdde5d39d9e1bcbe07885e967976b"
+      },
+      {
+        "frame": "cover-r",
+        "camera": [
+          0.625,
+          0.432,
+          0.2,
+          113,
+          -80,
+          8
+        ],
+        "light": "soft",
+        "before": "2b72bf6b1766a9b5d38b4ff29bd5f251e102199604ddc48b4918bb334dd0a622",
+        "after": "c69f48c9f4f7dd1d8acc65e0552dde1937b7a0298c7765901b3d5fbfc939b4c2"
+      },
+      {
+        "frame": "near-r",
+        "camera": [
+          1.17,
+          0.416,
+          0.344,
+          111,
+          -71,
+          13
+        ],
+        "light": "soft",
+        "before": "641cc981ec788a8254323e9c25dad1f7393591bf35a9958d9593b084e64d8556",
+        "after": "e3f1b0ad7fc7825591fb4bc543d53714c34543891eda2b5b42f8eba63b347926"
+      },
+      {
+        "frame": "below",
+        "camera": [
+          0.58,
+          0,
+          0.2,
+          88,
+          -89,
+          3
+        ],
+        "light": "soft",
+        "before": "803eb1d8b18b4f32ceff7bdfc73f1e775617e77b29f61e349686704d25ddade0",
+        "after": "d16d84c36622f043c01e4732416892f66831f7c85bb8a2f49e20413cd46ac34b"
+      },
+      {
+        "frame": "oblique",
+        "camera": [
+          0.62,
+          0,
+          0.2,
+          48,
+          -51,
+          2
+        ],
+        "light": "soft",
+        "before": "10096824378b3abc5c030fdc833f3b63b70093ea688e0655245d87ba6d188633",
+        "after": "749d4158f0bb5333987e35653ce9008185801fa3476f02903e9cb1841064467f"
+      },
+      {
+        "frame": "rake",
+        "camera": [
+          0.65,
+          0.436,
+          0.2,
+          102,
+          -72,
+          8
+        ],
+        "light": "raking",
+        "before": "750235a069adf69cfb358736834bbc5c4305d03945860d74e3bc9698d508f9fa",
+        "after": "93b0761f28f5f24f98f522e04036b31acdbd53815dfeb4e2831fd7c9caa6fc68"
+      },
+      {
+        "frame": "full",
+        "camera": null,
+        "light": "soft",
+        "before": "4bb5fd9ffa8dc073af782a0bc294798dba346cdf1ad99ac225bf23e714ffda58",
+        "after": "81184ca8b193c63b7d604958ea9ecfbb0361a0afb2c2f542aa6bf6c93f6c55e3"
+      }
+    ]
+  },
+  "sweep": {
+    "browser": "158.0.8127.108",
+    "backend": "webgpu",
+    "before": {
+      "exterior": "2ed7226073f12a4b112be899682e18290f64651eb42aeb3370d1923ad4349b22",
+      "daylight": "81eedcc52997713a0cca2b69bf8d3101f9473c21928476d4f4c6d04fd812567b"
+    },
+    "after": {
+      "exterior": "82acaa3e3482a46b96c2a9d81f672ca026825722a94aea2d85fa67ab03b6b449",
+      "daylight": "81eedcc52997713a0cca2b69bf8d3101f9473c21928476d4f4c6d04fd812567b"
+    },
+    "canvas": {
+      "x": 30.234375,
+      "y": 99.546875,
+      "width": 1451.53125,
+      "height": 785.859375
+    },
+    "pairs": 66,
+    "frames": [
+      {
+        "frame": "arc000",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          61,
+          -70.2,
+          10
+        ],
+        "light": "daylight",
+        "before": "6f4f0e475c42ab122d4809a0ab54174b0899efdd593d7550794812eb0a4c6e76",
+        "after": "b2d8e4e8e5cf40dd28a5b6b7dada7e5f2e22a042ca292ebdf0eb51c7c14001e6"
+      },
+      {
+        "frame": "arc001",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          61.25,
+          -70.22500000000001,
+          10
+        ],
+        "light": "daylight",
+        "before": "54d42cdbfe53739db4c2ca599f6ff67250644837b02fe4d713b9de6e9a997195",
+        "after": "37dd3caa8c9e0252002e3863e002285c212480db7ad3371008de3f6b890cc40a"
+      },
+      {
+        "frame": "arc002",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          61.5,
+          -70.25,
+          10
+        ],
+        "light": "daylight",
+        "before": "274f9b4d89d62331dd024a65d9d31254e74a885cfafa2a73737b688e83a61ed2",
+        "after": "77d0591505d1df2b27099e27051a79089e5c4d4bf5e03a6d13a0027b60c09bdf"
+      },
+      {
+        "frame": "arc003",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          61.75,
+          -70.275,
+          10
+        ],
+        "light": "daylight",
+        "before": "88ac8d711b3b4e1f2294efa99630da0817f6881ac52b2a25d1fd77a345651005",
+        "after": "e76a5a5beda4518c4fa7ec8af95df05ed5e97e410a5ad7e3777346943025cc7e"
+      },
+      {
+        "frame": "arc004",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          62,
+          -70.3,
+          10
+        ],
+        "light": "daylight",
+        "before": "1291bbe337492d3c5228312c5cbeca178e864bb55fccc6dfed4637da168efa41",
+        "after": "b61c1c0a21da7dbd9a6618db3af6e6adbb64b553c168271b477a57c0d63f5809"
+      },
+      {
+        "frame": "arc005",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          62.25,
+          -70.325,
+          10
+        ],
+        "light": "daylight",
+        "before": "0378c32c264ca34c6efc2a451884f3bab2f37310350d23bc14375abd66c29b07",
+        "after": "6d0d4208d3ebbf53adaa5bfc468614235cdc0fd951caea6684c663d978f4dee6"
+      },
+      {
+        "frame": "arc006",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          62.5,
+          -70.35000000000001,
+          10
+        ],
+        "light": "daylight",
+        "before": "fb46e0ca2081677b1949d8d5ae208737bb82839fd0dd862607bdcbcc8ce43e2e",
+        "after": "2b6643872f893800751d4bddf5565efa49688eec17e02ec66a52ac0f959079b9"
+      },
+      {
+        "frame": "arc007",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          62.75,
+          -70.375,
+          10
+        ],
+        "light": "daylight",
+        "before": "88b5e86013449f2059f1cf1500ecfd57cf24b2a8d0edfdd9acac5c0921873397",
+        "after": "601caadf0abf58c34356deab4ed6331f2e76a63ad32b98604aa8c2f268df7508"
+      },
+      {
+        "frame": "arc008",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          63,
+          -70.4,
+          10
+        ],
+        "light": "daylight",
+        "before": "7057d757222cfb31db8b09e1b4d2219d30b196465d589d79384b835748fc9498",
+        "after": "88872beb16e8638be7034321cc3a7e90bd70af4b7dacb3b9fb012384aa10df6b"
+      },
+      {
+        "frame": "arc009",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          63.25,
+          -70.425,
+          10
+        ],
+        "light": "daylight",
+        "before": "417e5d34c8cb736041c9bd700cb0ab72bee4eb426545c084d4246945c2c22c6c",
+        "after": "22fb5414d16cbc10f5aa5a8f7309b0d0fca3b0dcb33e573dc97a6223b7ab4b0f"
+      },
+      {
+        "frame": "arc010",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          63.5,
+          -70.45,
+          10
+        ],
+        "light": "daylight",
+        "before": "68babef92be7458f13bef389d268c75dbde81b0dbeb06841fe8fc0f0bd18780f",
+        "after": "a5797ce590ade8a93bad6d7fe81483a911d141b27cae725fed77209e71379c22"
+      },
+      {
+        "frame": "arc011",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          63.75,
+          -70.47500000000001,
+          10
+        ],
+        "light": "daylight",
+        "before": "a287dac04c607e43c6b192feea49877e73f9f47c022e0ac1c027309db7e1ca69",
+        "after": "ee1f0a579991c5357fa15f834b891fbfc277935537ae7d06cfb972a3a4657960"
+      },
+      {
+        "frame": "arc012",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          64,
+          -70.5,
+          10
+        ],
+        "light": "daylight",
+        "before": "a6913072e22ef76d82f5ece96b2c364032e70e352428b5b4b0690449fcc3cde2",
+        "after": "425d469f90047624cd318c49b5700d1c67e4c162bd56f3c94e870b5b96c0d9b7"
+      },
+      {
+        "frame": "arc013",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          64.25,
+          -70.525,
+          10
+        ],
+        "light": "daylight",
+        "before": "b272a4805774de7260a84baf65a94a2fd616f9bdeedfced64046ac26fe2db8e1",
+        "after": "847841cedbe220f0afe5105adac72f9a858753a2935db38ea1ce945b61d06a31"
+      },
+      {
+        "frame": "arc014",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          64.5,
+          -70.55,
+          10
+        ],
+        "light": "daylight",
+        "before": "d19a383ef1c3699a4119c9bd4a66da41d67d4b09a8ef1ed2e24c52fcd224f322",
+        "after": "e6a845f944a96122e12f2724e93d58b14b33c07d2d47901adb9d83bf76889625"
+      },
+      {
+        "frame": "arc015",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          64.75,
+          -70.575,
+          10
+        ],
+        "light": "daylight",
+        "before": "098365ab799790d6b343c4c27bb523d60b759444f2413d98b1f820dd53ebf3dd",
+        "after": "ecafca95d8bf940016c08495f665ff077c99701483c574d9e4519073e832d9ec"
+      },
+      {
+        "frame": "arc016",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          65,
+          -70.60000000000001,
+          10
+        ],
+        "light": "daylight",
+        "before": "98521ce0578f78845c26fd71f2e9e9fa3b5680843ced5209ecad5c41832665da",
+        "after": "8ca86471bbaef7c1ac070eb0bab729e66bdb83c8e73ff03c94290d9d1e8f9c99"
+      },
+      {
+        "frame": "arc017",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          65.25,
+          -70.625,
+          10
+        ],
+        "light": "daylight",
+        "before": "49c1dcca2f0701890359b0edbd6a6ab868782c4e5826549ba1456dde6c41e053",
+        "after": "1ec98a46ab8703d9e989a3c162684322fda83fb38bf597947315a3b3e3832a87"
+      },
+      {
+        "frame": "arc018",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          65.5,
+          -70.65,
+          10
+        ],
+        "light": "daylight",
+        "before": "ba39bf6dd35889cb7d55c91bb6ff76eabb10ed4b56bfa14efc7882b7f5c7eca8",
+        "after": "8c12ffb8af93b8eddcc16bdf14a3167bbc28e0ed4a60b7ba6a2e74bd094cc1dc"
+      },
+      {
+        "frame": "arc019",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          65.75,
+          -70.675,
+          10
+        ],
+        "light": "daylight",
+        "before": "207994dd6056c776c8c7d37a9471a05f1eea5e332c965784fb4dee1c5c975b32",
+        "after": "77d51f6cb1da236975a6c98ffe5c175269e97bcc435636e3e52857731d9b226e"
+      },
+      {
+        "frame": "arc020",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          66,
+          -70.7,
+          10
+        ],
+        "light": "daylight",
+        "before": "d0e69ff000f697e2bab08f5fe8408a2f7bd60791aaf788524aeaf8f7a6d3f794",
+        "after": "ab706806f5922bb625f7d78c3e944e44dbe543babe5bc0ddf542658ed0bf2ff9"
+      },
+      {
+        "frame": "arc021",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          66.25,
+          -70.72500000000001,
+          10
+        ],
+        "light": "daylight",
+        "before": "040b824e650c091c9ed17c01462cd4f611d0c3f2688411469e036efa0950868c",
+        "after": "d9bec2a530138ca813bdbd14b83e9235dfb4fff195a802d756995ebe414bfc90"
+      },
+      {
+        "frame": "arc022",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          66.5,
+          -70.75,
+          10
+        ],
+        "light": "daylight",
+        "before": "5e5b384d82be56a2082d2e55c993916d3e2c75addd47360f7cd5ec4007be8090",
+        "after": "d433632334c977ae5414c9b0952b1f1d664b782b1be9398cccdfea4089c744f6"
+      },
+      {
+        "frame": "arc023",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          66.75,
+          -70.775,
+          10
+        ],
+        "light": "daylight",
+        "before": "1dfaf572b270d4babc452d3c7cec7968b1d26d08004db15c6fcdfce284e20a01",
+        "after": "dbba5eb47e3285a05368f41efd4c83fc5441c1cdcb01c39340f84ec16be99cc7"
+      },
+      {
+        "frame": "arc024",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          67,
+          -70.8,
+          10
+        ],
+        "light": "daylight",
+        "before": "41940a8e5fc4ebd39a5770f9e3f521b039e89a415155ee2abd6e7486729750cf",
+        "after": "2ebd6d42910339f12190dcd72254d0c9c317530e16c6bc3f39b31a37bdf903b6"
+      },
+      {
+        "frame": "arc025",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          67.25,
+          -70.825,
+          10
+        ],
+        "light": "daylight",
+        "before": "0dfdea564760d07085f3b5027fb347c5e37cb1d2ca71a4873615d5d339274086",
+        "after": "979fd508e61e23a70b7062bdd3dec9aa1a34b8c6f40c96deef86102df6e92090"
+      },
+      {
+        "frame": "arc026",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          67.5,
+          -70.85000000000001,
+          10
+        ],
+        "light": "daylight",
+        "before": "a7493bcab3e69500c984d8bc5967d0297eab4f8807f7bef404149f9a536162c2",
+        "after": "a4a21889a382abb9302a26f77a10e8e16eae8afd547611af3c48feb49df7b6c4"
+      },
+      {
+        "frame": "arc027",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          67.75,
+          -70.875,
+          10
+        ],
+        "light": "daylight",
+        "before": "f037da0ef5b4163e116a22df79bcee6c6054dda4b2687c390dec3c753c6c4c59",
+        "after": "1d222a53cfb39f41a2f0fb3af492240d6d878871a0868bef601687191a23b577"
+      },
+      {
+        "frame": "arc028",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          68,
+          -70.9,
+          10
+        ],
+        "light": "daylight",
+        "before": "47cb1899dc074d4e458ed7d26db92545afad1c5bba2781a65b9498548945cbe1",
+        "after": "22be17e2d69de5733e2ee931304e91fedba337a90981fd677bf6fe6ce07b47fa"
+      },
+      {
+        "frame": "arc029",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          68.25,
+          -70.925,
+          10
+        ],
+        "light": "daylight",
+        "before": "c5644a43b8fc7702f4c093dbf8f01d30f9678d624149142cc866d7b246f87bb1",
+        "after": "bac20a32b3757914092023c134a512d072a31544fe466be361c01fff5d59dfe8"
+      },
+      {
+        "frame": "arc030",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          68.5,
+          -70.95,
+          10
+        ],
+        "light": "daylight",
+        "before": "61749104b7244aeed2f0b811a11ef1d74b164b9f22e98c1a7df261f3aff1a8e2",
+        "after": "d7511d1b67cd2fef01812fe551de69f0d917bfef5dc6c6423831a72792803833"
+      },
+      {
+        "frame": "arc031",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          68.75,
+          -70.97500000000001,
+          10
+        ],
+        "light": "daylight",
+        "before": "395f430ca7c737fb7c025b638dc90f83abe41408c2da437cc5b737af613d74d8",
+        "after": "7af170b44b921cbfa1a86ee80e356ead16895ca23514b92d4f20e24e6d5c6173"
+      },
+      {
+        "frame": "arc032",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          69,
+          -71,
+          10
+        ],
+        "light": "daylight",
+        "before": "97d23146189ea6154b9f598e6dd2eb12580e04ab8c3262d71edb1cbdcf8bdceb",
+        "after": "44cfd52abddaba687bc54beafe497381a5600e88d59f054d10e3993a922de761"
+      },
+      {
+        "frame": "arc033",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          69.25,
+          -71.025,
+          10
+        ],
+        "light": "daylight",
+        "before": "ce384f1f38fd18f354bd1a41f65c507ba8e2ebdced26c5435969fe5fcf112cd1",
+        "after": "dceb27da168031ff1e6adf726ce8d8755c8d3107a64a0610f0db92aca3330430"
+      },
+      {
+        "frame": "arc034",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          69.5,
+          -71.05,
+          10
+        ],
+        "light": "daylight",
+        "before": "84721181570815ef43a95c70ef9798499e989828ad9f3ed239428d0ff0e84295",
+        "after": "c6441074cc47b0ee78d7940bcb9013e318e8fcf4fb6bb0ee42cf5ee849d279f7"
+      },
+      {
+        "frame": "arc035",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          69.75,
+          -71.075,
+          10
+        ],
+        "light": "daylight",
+        "before": "fc3a935cb181306058f7ac0ff995cae449eb0800f09b78386f146ac32376826f",
+        "after": "0f7c2a4945d00a8e780a5e0d80b2b9795c6d0d326e6a20c818b972b7c4a5ec58"
+      },
+      {
+        "frame": "arc036",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          70,
+          -71.10000000000001,
+          10
+        ],
+        "light": "daylight",
+        "before": "64000d05823b9b106d2b9bd152039a4ff251042c3d684e5ae09b0ef9713807ec",
+        "after": "6b94a05b3adade949fbd678bdb17d001de83935401d93b854351d8325262f4df"
+      },
+      {
+        "frame": "arc037",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          70.25,
+          -71.125,
+          10
+        ],
+        "light": "daylight",
+        "before": "4989f11fcf40a4a5495f0211e0544f61e41f6eb3b4acc7c7525245b3392dd717",
+        "after": "e07611c3d940eb7b20ab80f566fa8a00783820c3c425b64d1dcb78b268854b85"
+      },
+      {
+        "frame": "arc038",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          70.5,
+          -71.15,
+          10
+        ],
+        "light": "daylight",
+        "before": "61a156d72271d789848af9cc2ac2abbedb9db72d622f8054433f71e94d3a274b",
+        "after": "e5d0006ab09c5962518beef8812ae8572d59b25dab51966cef6df097efbab0f2"
+      },
+      {
+        "frame": "arc039",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          70.75,
+          -71.175,
+          10
+        ],
+        "light": "daylight",
+        "before": "ea30c58ddecb18e79c22b7d5424f08f2d1f39761ef77c0404cae0b1dd0fbf1ee",
+        "after": "73cdcfcd861ec3437f29fb4846450d53e96019acdebba8a6ae7a01c720c9e738"
+      },
+      {
+        "frame": "arc040",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          71,
+          -71.2,
+          10
+        ],
+        "light": "daylight",
+        "before": "920d010bbc53922020c52e9fd158de3582f2935261e1fa59c476871b2d47b232",
+        "after": "bb90b5402948bfe8ad7aef1e2f5abfe3081b0c830fc063d4f75790e14db4fbcb"
+      },
+      {
+        "frame": "arc041",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          71.25,
+          -71.22500000000001,
+          10
+        ],
+        "light": "daylight",
+        "before": "eb95508fe7a41df3ef457ca30800ee322dffc50bf757fc2b736a2385a81b3d6a",
+        "after": "523260d687953e3769c09f5cd822294972d49768cc15512053a8e11467c26cca"
+      },
+      {
+        "frame": "arc042",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          71.5,
+          -71.25,
+          10
+        ],
+        "light": "daylight",
+        "before": "3c2f68baacf11227c437ec26f2e975d8adb33c305927b2cd4520bb88c76f524b",
+        "after": "bde73deee97dfabc6ab680b43ec8b1398475fbd6f351999254812242183c4144"
+      },
+      {
+        "frame": "arc043",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          71.75,
+          -71.275,
+          10
+        ],
+        "light": "daylight",
+        "before": "a400bd3be462cae4336028da1100694deef51cf9e32be72ac045a6ee8944546e",
+        "after": "6a8354f3f4715445e4675a7707a1cfd716ee1e02777d303e876b32df28430d61"
+      },
+      {
+        "frame": "arc044",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          72,
+          -71.3,
+          10
+        ],
+        "light": "daylight",
+        "before": "1e19bb3febafc12c53a057d6c5d66d206b6395382c8e0708c9c8b9a7b1666b04",
+        "after": "c16104c397132c654ef44216b0a1663e859962750cfc44e9f640517d1d582958"
+      },
+      {
+        "frame": "arc045",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          72.25,
+          -71.325,
+          10
+        ],
+        "light": "daylight",
+        "before": "6f63e38a2b1d6b7313de3f6a784959b4863326ac30bc6ea6cc981586b343bf78",
+        "after": "e6a6ee264735541ba53f18ca1c575d5c0d3df5a64ec3b755c17d3a104dcbba89"
+      },
+      {
+        "frame": "arc046",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          72.5,
+          -71.35000000000001,
+          10
+        ],
+        "light": "daylight",
+        "before": "412970979d3fb67f7bb425dbd116ab0afe62d5ecffe33e8b2eead309ccb3a3b1",
+        "after": "8e3e413b331e197a61ab5b2dfcaddb5c579097ae5af00757a7e582fcc128c8cc"
+      },
+      {
+        "frame": "arc047",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          72.75,
+          -71.375,
+          10
+        ],
+        "light": "daylight",
+        "before": "fc3061c4234d2877fd0f79c22e95ae08e762b41a61c4dbd239c73ae9bf04a3e5",
+        "after": "c6ccac657ebc8e06be85b45daf43c09e63a3d6fa78a65aae46dc9ffce3289c7e"
+      },
+      {
+        "frame": "arc048",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          73,
+          -71.4,
+          10
+        ],
+        "light": "daylight",
+        "before": "f518eb91d3f486e23daa6da18a77d7fbd1939f590b75e94b4ccc725a41bef893",
+        "after": "c5a72d59b2eedd1a7439df95ebb27ddc86cb011d806515f4fbf0273d5b3f115d"
+      },
+      {
+        "frame": "arc049",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          73.25,
+          -71.425,
+          10
+        ],
+        "light": "daylight",
+        "before": "d5653e4da3222cd629a1808e5f41f3de13c3517ed64d1e852062db6b7bed3f8e",
+        "after": "fe8ac2790cc0a7cd1fe3944062e2dbf884254be89baf2f77bffc8eed42e89c98"
+      },
+      {
+        "frame": "arc050",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          73.5,
+          -71.45,
+          10
+        ],
+        "light": "daylight",
+        "before": "b409e606e84c049abe5a34c88a46ea84ffa785c2f7f04ee4af5067ef1d976259",
+        "after": "6294312751e32101b694e5e89e2f7e6fcb4bda61b85e51e7607a09d22e610011"
+      },
+      {
+        "frame": "arc051",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          73.75,
+          -71.47500000000001,
+          10
+        ],
+        "light": "daylight",
+        "before": "56e03dbd47dd9ad4c399e09e3034f40d593fbbe1f15b8deab96715c01de7e4a6",
+        "after": "bee4c1f49fad0307c2c63a8b9485cd5f016f90469995813d36405d9d69b9ef21"
+      },
+      {
+        "frame": "arc052",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          74,
+          -71.5,
+          10
+        ],
+        "light": "daylight",
+        "before": "a1e3944d2e4102a70d1fc2b476fa75aa25c2dbccf3a02d403e2df22f2d5093dc",
+        "after": "63671ab7034211766873d52d6237d566a673ccfcfd49b9edfe0e6771210c9605"
+      },
+      {
+        "frame": "arc053",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          74.25,
+          -71.525,
+          10
+        ],
+        "light": "daylight",
+        "before": "04a66562401ea2519aac9e88622c84834342b932b63fcf1ef1227b6db7b7162c",
+        "after": "28a1875a336f1efee775948e5f3284d5dd64b308fcf919437e37514e88675f3b"
+      },
+      {
+        "frame": "arc054",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          74.5,
+          -71.55,
+          10
+        ],
+        "light": "daylight",
+        "before": "ea008ca4a7a95436faee4aa060dc6d83b6cac6b77ce5654102f0ff68c8e8383f",
+        "after": "4c978be57fc40883e4cebd9888d4b486788a49fac8fb58f5cc8d00789f9fdd6d"
+      },
+      {
+        "frame": "arc055",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          74.75,
+          -71.575,
+          10
+        ],
+        "light": "daylight",
+        "before": "7f17b45a1225d1d057268fdd5df42370083272c849c27e486e521f0e114bea11",
+        "after": "41c618e54818c1888340214ffbc0e564ba5919098e7bcad6e71b5d9aa380e50c"
+      },
+      {
+        "frame": "arc056",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          75,
+          -71.60000000000001,
+          10
+        ],
+        "light": "daylight",
+        "before": "ca2c9b53c751017fc524f0fc20f85859e4304c88fd0d6dc16b7fc7dca3b7c448",
+        "after": "620428f01154391d0aaac48ce84693a3e06bdc9692192a4112e93a950b91ac85"
+      },
+      {
+        "frame": "arc057",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          75.25,
+          -71.625,
+          10
+        ],
+        "light": "daylight",
+        "before": "ceff6abefaa9ee65a8793a4d33a143e45cc1736b74a9aae7d07421be649c6827",
+        "after": "6bbdea47523b7362dce9fcf8820ddd3f7eedeb789a24793c3fbe42cb20160c61"
+      },
+      {
+        "frame": "arc058",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          75.5,
+          -71.65,
+          10
+        ],
+        "light": "daylight",
+        "before": "5727077311af144c9d52ca0e5da824ab7d6c48e6d14b6dbaa195b16fa9c60942",
+        "after": "ddfb4d8fe007ab67988c4d0a6c4174a01c6e2f79e27fcf4ba915f5d7554869c0"
+      },
+      {
+        "frame": "arc059",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          75.75,
+          -71.675,
+          10
+        ],
+        "light": "daylight",
+        "before": "3f79fa942d374b64cf78c44fb4dd49bdf650f238ec683cb57213620ca4a32d37",
+        "after": "6e300645d8f0dce7f6a63330b36913510fc293a3d258245d444beb2a52a25df0"
+      },
+      {
+        "frame": "arc060",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          76,
+          -71.7,
+          10
+        ],
+        "light": "daylight",
+        "before": "222f918073599e597b9b5895b549f12589d3bdd98947f0a2cef5451d8532e6f1",
+        "after": "398ffb59c03c5eefcad36dadbcd25f4e025a87f10a60d3c12b8e5cfb8a136f28"
+      },
+      {
+        "frame": "arc061",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          76.25,
+          -71.72500000000001,
+          10
+        ],
+        "light": "daylight",
+        "before": "82b579d8ce96efac21b73bc3029f881c51be88bb38a0d9c80ba1f27fd10c4bf0",
+        "after": "17af82952bd6e36ee5006bf1bdf31178895e02ee144675120087f5dae47672b6"
+      },
+      {
+        "frame": "arc062",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          76.5,
+          -71.75,
+          10
+        ],
+        "light": "daylight",
+        "before": "8cb7c59f97adb3f15491df0972586e5f281b21a20a4a8a6300e674a822e6e427",
+        "after": "4a9456497506557a9a1b61d5e676b45aa89b1916696a3538cb26e9279c40d141"
+      },
+      {
+        "frame": "arc063",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          76.75,
+          -71.775,
+          10
+        ],
+        "light": "daylight",
+        "before": "a2d5f2b8e22f9c62b03ef9c09091f02de9213cae2e94b78c856df1d330759df4",
+        "after": "85e7181a88dc2cc3ae21163d4dfee0786aa7810a488d0fccb02da5873c5c3e5b"
+      },
+      {
+        "frame": "arc064",
+        "camera": [
+          1.17,
+          -0.416,
+          0.344,
+          77,
+          -71.8,
+          10
+        ],
+        "light": "daylight",
+        "before": "e51b88da4a731d9b54c208b516891cfadd028edb4fa48861380b3efbc79f3a90",
+        "after": "12f3d7185c89025f77c918ea087c6409acd114670415ab4e3adff87471e1106f"
+      },
+      {
+        "frame": "full",
+        "camera": null,
+        "light": "daylight",
+        "before": "4f52af294a918737d6f911da672eadfb960883abac631e1ae7da1e179c90cf20",
+        "after": "05a8c6fbb569377151567f01483bbec6dcb2b66dd76e1fb6f9865f0834e28b07"
+      }
+    ]
+  }
+}
