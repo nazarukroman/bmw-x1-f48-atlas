@@ -8,3 +8,5 @@ dist/
 .npmrc
 *.key
 *.pem
+!/AGENTS.md
+!/CLAUDE.md
