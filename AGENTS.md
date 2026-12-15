@@ -19,7 +19,7 @@ Use this repository as the starting point for the vehicle, the inspection site a
 
 ## Local workflow
 
-Use Bun from [.bun-version](.bun-version), pnpm from [package.json](package.json), Node.js for inspection scripts and Chrome for browser tests. Run at the repository root.
+Use Bun from [.bun-version](.bun-version), pnpm from [package.json](package.json), Node.js 22+ for inspection scripts (tested with 24) and Chrome for browser tests. Run at the repository root.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -49,7 +49,7 @@ echo "$report_dir"
 (cd "$report_dir" && node "$repo/qa/inspection-browser.mjs")
 ```
 
-- [Build](scripts/build.ts) runs after type checking and replaces `dist/`. [Browser smoke tests](qa/browser.mjs) write to `qa/screenshots/`. [Inspection tests](qa/inspection-browser.mjs) exercise WebGPU, device loss, camera motion and posters. Check the actual screenshots for visual regressions.
+- [Build](scripts/build.ts) runs after type checking and replaces `dist/`. [Browser smoke tests](qa/browser.mjs) write to `qa/screenshots/`. [Inspection tests](qa/inspection-browser.mjs) exercise WebGPU, device loss, camera motion, switching models during a pending redraw and posters. Check the actual screenshots for visual regressions.
 - Keep the WebGPU path and usable static fallback. Check desktop, touch emulation and keyboard access to changed controls. Distinguish emulation from physical-device testing.
 - For model changes deliver the editable master, affected packed exports, sizes, matched views and a browser capture. Preserve names, pivots, layers and independent simulator behavior. Keep unresolved visual discrepancies visible in the handoff.
 - For documentation changes validate links, commands and the staged diff. Do not regenerate binary assets to update documentation.

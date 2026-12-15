@@ -331,6 +331,7 @@ function invalidate() {
   if (pendingFrame || !renderer || gpuFailed || error || !active || document.hidden) return;
   pendingFrame = requestAnimationFrame((time) => {
     pendingFrame = 0;
+    if (!active) return;
     controls.update();
     stage.group.visible = mode === 'exterior' && camera.position.y > 0;
     inspectionLight.intensity = mode === 'exterior' ? 2.45 * T.MathUtils.smoothstep(-camera.position.y, 0, 1.1) : 0;

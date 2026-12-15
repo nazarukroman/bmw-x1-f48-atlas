@@ -48,6 +48,9 @@ body:has(.study) {
   display: block;
   touch-action: none;
 }
+.study-view:not([data-ready]) canvas {
+  visibility: hidden;
+}
 .study-tools {
   padding: 14px clamp(16px, 4vw, 60px) max(12px, env(safe-area-inset-bottom));
 }

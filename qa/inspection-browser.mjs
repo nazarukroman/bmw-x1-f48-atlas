@@ -69,6 +69,33 @@ async function audit(page, route, scenario) {
   observations.push({ route, scenario, contexts: [...new Set(requests)], webglRequests: webgl.length });
 }
 
+async function switchToExteriorDuringRedraw(page) {
+  const load = Promise.withResolvers();
+  await page.route(
+    '**/exterior*.glb',
+    async (route) => {
+      await load.promise;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  try {
+    await page.evaluate(async () => {
+      const light = document.querySelector('select[aria-label="Свет"]');
+      const part = document.querySelector('select[aria-label="Узел"]');
+      light.value = 'daylight';
+      light.dispatchEvent(new Event('change', { bubbles: true }));
+      part.value = 'exterior';
+      part.dispatchEvent(new Event('change', { bubbles: true }));
+      await new Promise(requestAnimationFrame);
+    });
+    assert.equal(await page.locator('.study-view').getAttribute('data-ready'), null);
+    assert.equal(await page.locator('.study-view canvas').isVisible(), false);
+  } finally {
+    load.resolve();
+  }
+}
+
 async function usableImage(image) {
   await image.waitFor({ state: 'visible', timeout: 9000 });
   assert.ok(
@@ -221,7 +248,6 @@ try {
     () => getComputedStyle(document.querySelector('.photo-overlay img:last-child')).opacity === '1',
   );
   await page.keyboard.press('Escape');
-  await light.selectOption('daylight');
   const bodyFrames = [];
   const underfloorFrames = [];
   const tyreFrames = [];
@@ -238,7 +264,8 @@ try {
     'tyre',
     'underfloor',
   ]) {
-    await page.getByLabel('Узел', { exact: true }).selectOption(mode);
+    if (mode === 'exterior') await switchToExteriorDuringRedraw(page);
+    else await page.getByLabel('Узел', { exact: true }).selectOption(mode);
     await page.locator('.study-view[data-ready="' + mode + '"]').waitFor();
     assert.equal(await light.inputValue(), mode === 'exterior' ? 'daylight' : 'soft');
     if (['cabin', 'exhaust', 'exterior'].includes(mode))
