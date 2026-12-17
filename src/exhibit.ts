@@ -784,7 +784,7 @@ class AtlasExhibit extends LitElement {
       ${
         textOnly
           ? html`<div class="exhibit-graphics exhibit-error" role="status">
-              <p>WebGPU недоступен. Показан статичный вид автомобиля.</p>
+              <p>3D недоступно. Показан статичный вид автомобиля.</p>
               <button @click=${this.mountScene}>Повторить загрузку</button>
               <button
                 @click=${() => {

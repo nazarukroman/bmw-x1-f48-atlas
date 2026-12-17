@@ -20,6 +20,19 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Smoke test WebGL 2 fallback in Chrome
+        timeout-minutes: 4
+        run: |
+          npm install --prefix "$RUNNER_TEMP/atlas" "bun@$(cat .bun-version)" "$(node -p 'require("./package.json").packageManager')"
+          export PATH="$RUNNER_TEMP/atlas/node_modules/.bin:$PATH"
+          pnpm install --frozen-lockfile
+          bun --no-env-file scripts/build.ts
+          PORT=4198 bun --no-env-file scripts/preview.ts &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4198/ -o /dev/null
+          node qa/webgl-smoke.mjs
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
 

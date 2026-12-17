@@ -1,10 +1,16 @@
-import { Renderer, StandardNodeLibrary, WebGPUBackend } from 'three/webgpu';
+import { WebGPUCoordinateSystem, WebGPURenderer, type Renderer } from 'three/webgpu';
 
-export async function createWebGPURenderer(alpha: boolean) {
-  if (!navigator.gpu) throw new Error('WebGPU is unavailable');
-  const backend = new WebGPUBackend({ alpha, powerPreference: 'high-performance' });
-  const renderer = new Renderer(backend, { alpha, antialias: true });
-  renderer.library = new StandardNodeLibrary();
+export function rendererBackend(renderer: Renderer) {
+  return renderer.coordinateSystem === WebGPUCoordinateSystem ? 'webgpu' : 'webgl2';
+}
+
+export async function createRenderer(alpha: boolean) {
+  const renderer = new WebGPURenderer({
+    alpha,
+    antialias: true,
+    powerPreference: 'high-performance',
+    forceWebGL: !navigator.gpu,
+  });
   let lostDuringInit = false;
   renderer.onDeviceLost = () => {
     lostDuringInit = true;
@@ -12,7 +18,7 @@ export async function createWebGPURenderer(alpha: boolean) {
   await renderer.init();
   if (lostDuringInit) {
     renderer.dispose();
-    throw new Error('WebGPU device lost during initialization');
+    throw new Error('Graphics device lost during initialization');
   }
   return renderer;
 }

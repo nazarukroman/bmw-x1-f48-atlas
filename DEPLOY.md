@@ -6,7 +6,7 @@
 
 В чистом worktree проверьте нужный коммит, [локальную сборку и браузер](AGENTS.md#local-workflow). Новые материалы из каталогов вне `public/` могут требовать изменений в [.dockerignore](.dockerignore) и [Dockerfile](Dockerfile). Проверьте, что в сборку вошли все импортируемые ресурсы и только предназначенные для публикации данные.
 
-Пуш в `master` запускает [GitHub Actions](.github/workflows/container.yml). Внутри сборки запускаются тесты и сборка с проверкой типов. После успеха GHCR получает образы для `linux/amd64` и `linux/arm64`. Смена версии на серверах выполняется отдельным шагом. Пуш рабочей ветки образ для выпуска не публикует.
+Пуш в `master` запускает [GitHub Actions](.github/workflows/container.yml). Перед публикацией CI один раз [проверяет запуск гаража через WebGL 2](qa/webgl-smoke.mjs). Внутри сборки запускаются тесты и проверка типов. После успеха GHCR получает образы для `linux/amd64` и `linux/arm64`. Смена версии на серверах выполняется отдельным шагом. Пуш рабочей ветки образ для выпуска не публикует.
 
 ## 2. Выбрать один образ
 
@@ -31,7 +31,7 @@ docker buildx imagetools inspect "$image"
 В каталоге проверенной сборки получите список имён и SHA-256. Bun добавляет хеши в имена файлов. Используйте имена текущего выпуска. Если сборочная среда отличается, источником ожидаемых байтов служит опубликованный образ.
 
 ```sh
-(cd dist && shasum -a 256 index.html exterior-*.glb cabin-*.glb underfloor-*.glb tyre-*.glb daylight-*.hdr)
+(cd dist && shasum -a 256 index.html exterior-*.glb cabin-*.glb underfloor-*.glb tyre-*.glb daylight-*.hdr garage-*.hdr)
 ```
 
 Для каждого домена задайте `ATLAS_URL` равным его HTTPS-адресу без завершающего слеша. В том же терминале выполните
@@ -42,7 +42,7 @@ export ATLAS_URL
 repo="$PWD"
 report_dir=$(mktemp -d)
 echo "$report_dir"
-(cd dist && shasum -a 256 index.html exterior-*.glb cabin-*.glb underfloor-*.glb tyre-*.glb daylight-*.hdr) > "$report_dir/SHA256SUMS"
+(cd dist && shasum -a 256 index.html exterior-*.glb cabin-*.glb underfloor-*.glb tyre-*.glb daylight-*.hdr garage-*.hdr) > "$report_dir/SHA256SUMS"
 (
   set -e
   cd "$report_dir"

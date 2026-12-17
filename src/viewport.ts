@@ -172,7 +172,7 @@ export class AtlasViewport extends LitElement {
           this.initializationFailed
             ? html`<img class="atlas-poster" src=${exteriorPoster} alt="BMW X1 F48 xDrive20i" />
                 <p class="graphics-status" role="status">
-                  WebGPU недоступен. Описания деталей и сценарии доступны в панелях.
+                  3D недоступно. Описания деталей и сценарии доступны в панелях.
                 </p>`
             : nothing
         }

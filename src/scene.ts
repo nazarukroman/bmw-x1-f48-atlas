@@ -1,4 +1,4 @@
-import { createWebGPURenderer } from './webgpu';
+import { createRenderer, rendererBackend } from './webgpu';
 import * as T from 'three/webgpu';
 import { color, float, fwidth, mix, positionWorld, smoothstep } from 'three/tsl';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -152,8 +152,8 @@ export async function createAtlasScene(
   status.setAttribute('role', 'status');
   status.textContent = 'Загружается 3D-модель…';
   container.append(status);
-  const renderer = await createWebGPURenderer(false);
-  container.dataset.renderer = 'webgpu';
+  const renderer = await createRenderer(false);
+  container.dataset.renderer = rendererBackend(renderer);
   const world = new T.Scene();
   world.background = new T.Color(0x101a29);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));

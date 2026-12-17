@@ -5,7 +5,7 @@
 ## Уже доступно
 
 - [Кузов, салон и осмотр снизу](MODEL.md), [дневное освещение](blender/podium/review/xline-2022/daylight/focus.jpg), [зазоры](blender/podium/review/xline-2022/gaps/details.jpg), [подкрылки](blender/podium/review/xline-2022/wheelhouses/details.jpg), [днище](blender/podium/review/xline-2022/underfloor-fit/views.jpg) и [протектор](blender/podium/review/xline-2022/tyres/details.jpg).
-- [Подиум, отдельные режимы осмотра и тренажёр](DESIGN.md), управление мышью, клавиатурой и касанием, статичные постеры без WebGPU.
+- [Подиум, отдельные режимы осмотра и тренажёр](DESIGN.md), управление мышью, клавиатурой и касанием, автоматический переход с WebGPU на WebGL 2 при запуске и постеры без 3D.
 - [Проверки геометрии и браузера](AGENTS.md#local-workflow). Для сравнения доступны [запись камеры над задней пластиной](blender/podium/review/xline-2022/underfloor-fit/plate-webgpu.mp4) и [протокол осмотра](blender/podium/review/xline-2022/underfloor-fit/browser.json).
 
 ## Предлагаемые задачи

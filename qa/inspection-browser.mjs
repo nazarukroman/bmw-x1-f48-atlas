@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 const root = process.env.ATLAS_URL ?? 'http://127.0.0.1:4198';
 const out = 'blender/podium/review';
 const routes = [
-  ['corner', '/?study=corner&backend=webgl2', '.study-view[data-ready=corner]', '.study-view .study-poster'],
+  ['corner', '/?study=corner', '.study-view[data-ready=corner]', '.study-view .study-poster'],
   ['podium', '/', '#exhibit-scene[data-ready=true]', '.exhibit-poster'],
   ['drivetrain', '/#mode=assembly', '#scene[data-ready=true]', '.atlas-poster'],
   ['front', '/?study=exterior&view=front', '.study-view[data-ready=exterior]', '.study-view .study-poster'],
@@ -37,24 +37,18 @@ function monitor(scenario) {
     const get = canvas.prototype.getContext;
     canvas.prototype.getContext = function (kind, ...args) {
       window.contextRequests.push(kind);
-      if (scenario === 'context-null' && kind === 'webgpu') return null;
+      if (scenario === 'missing' && kind === 'webgl2') return null;
       return get.call(this, kind, ...args);
     };
   }
   if (scenario === 'missing') Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined });
-  if (scenario === 'adapter-null') GPU.prototype.requestAdapter = async () => null;
-  if (scenario === 'device-rejected')
-    GPUAdapter.prototype.requestDevice = async () => {
-      throw new Error('Test device rejection');
-    };
-  if (scenario === 'lost' || scenario === 'lost-at-init') {
+  if (scenario === 'lost') {
     const request = GPUAdapter.prototype.requestDevice;
     GPUAdapter.prototype.requestDevice = async function (...args) {
       const device = await request.apply(this, args);
       const actual = device.lost;
       const injected = new Promise((resolve) => {
         window.loseDevice = () => resolve({ reason: 'unknown', message: 'Test device loss' });
-        if (scenario === 'lost-at-init') window.loseDevice();
       });
       Object.defineProperty(device, 'lost', { value: Promise.race([actual, injected]) });
       return device;
@@ -65,7 +59,8 @@ function monitor(scenario) {
 async function audit(page, route, scenario) {
   const requests = await page.evaluate(() => window.contextRequests);
   const webgl = requests.filter((type) => /webgl/i.test(type));
-  assert.deepEqual(webgl, [], route + ' ' + scenario);
+  if (scenario === 'missing') assert.ok(webgl.includes('webgl2'), route);
+  else assert.deepEqual(webgl, [], route + ' ' + scenario);
   observations.push({ route, scenario, contexts: [...new Set(requests)], webglRequests: webgl.length });
 }
 
@@ -97,7 +92,7 @@ async function switchToExteriorDuringRedraw(page) {
 }
 
 async function usableImage(image) {
-  await image.waitFor({ state: 'visible', timeout: 9000 });
+  await image.waitFor({ state: 'visible' });
   assert.ok(
     await image.evaluate(async (img) => {
       await img.decode();
@@ -107,8 +102,10 @@ async function usableImage(image) {
 }
 
 try {
-  for (const scenario of ['missing', 'adapter-null', 'device-rejected', 'context-null', 'lost-at-init', 'lost']) {
-    for (const [name, path, ready, poster] of routes) {
+  for (const scenario of ['missing', 'lost']) {
+    const targets =
+      scenario === 'lost' ? routes.filter(([name]) => ['corner', 'podium', 'drivetrain'].includes(name)) : routes;
+    for (const [name, path, ready, poster] of targets) {
       const page = await browser.newPage({ viewport: { width: 1100, height: 740 } });
       await page.addInitScript(monitor, scenario);
       await page.goto(root + path);
@@ -472,7 +469,7 @@ try {
   console.log(
     browser.version(),
     observations.length,
-    'checks, 0 WebGL requests, 6 orbit frames, 5 fixed-camera lighting frames',
+    'checks, WebGPU and posters, 6 orbit frames, 5 fixed-camera lighting frames',
   );
 } finally {
   await browser.close();

@@ -1,4 +1,4 @@
-import { createWebGPURenderer } from './webgpu';
+import { createRenderer, rendererBackend } from './webgpu';
 import * as T from 'three/webgpu';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { buildBody } from './geometry/body';
@@ -75,7 +75,7 @@ export async function createExhibitScene(
   onDeviceLost: () => void,
   onProgress?: (event: ProgressEvent) => void,
 ) {
-  const renderer = await createWebGPURenderer(true);
+  const renderer = await createRenderer(true);
   let disposed = false;
   let deviceLost = false;
   renderer.onDeviceLost = () => {
@@ -102,13 +102,13 @@ export async function createExhibitScene(
     if (detailedBody) disposeScene(detailedBody.root);
     probe.dispose();
     renderer.dispose();
-    throw new Error(deviceLost ? 'WebGPU device lost while loading the vehicle' : 'Detailed F48 body unavailable');
+    throw new Error(deviceLost ? 'Graphics device lost while loading the vehicle' : 'Detailed F48 body unavailable');
   }
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
   canvas.setAttribute('aria-label', 'Модель BMW X1. Стрелки вращают камеру, плюс и минус меняют масштаб.');
   host.append(canvas);
-  host.dataset.renderer = 'webgpu';
+  host.dataset.renderer = rendererBackend(renderer);
   host.dataset.environment = garage ? 'garage' : 'studio';
   renderer.setClearAlpha(0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));

@@ -50,7 +50,7 @@ echo "$report_dir"
 ```
 
 - [Build](scripts/build.ts) runs after type checking and replaces `dist/`. [Browser smoke tests](qa/browser.mjs) write to `qa/screenshots/`. [Inspection tests](qa/inspection-browser.mjs) exercise WebGPU, device loss, camera motion, switching models during a pending redraw and posters. Check the actual screenshots for visual regressions.
-- Keep the WebGPU path and usable static fallback. Check desktop, touch emulation and keyboard access to changed controls. Distinguish emulation from physical-device testing.
+- Use WebGPU for visual reviews. Three.js automatically tries WebGL 2 at startup if WebGPU fails. CI runs [one WebGL 2 smoke test](qa/webgl-smoke.mjs) before publication. Skip duplicate visual or per-host WebGL checks. Keep posters usable when neither API works or a running device is lost. Check desktop, touch emulation and keyboard access to changed controls. Distinguish emulation from physical-device testing.
 - For model changes deliver the editable master, affected packed exports, sizes, matched views and a browser capture. Preserve names, pivots, layers and independent simulator behavior. Keep unresolved visual discrepancies visible in the handoff.
 - For documentation changes validate links, commands and the staged diff. Do not regenerate binary assets to update documentation.
 

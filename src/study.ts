@@ -2,7 +2,7 @@ import './study.css';
 import { html, render } from 'lit';
 import * as T from 'three/webgpu';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createWebGPURenderer } from './webgpu';
+import { createRenderer, rendererBackend } from './webgpu';
 import { disposeScene } from './geometry/dispose-scene';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { openBodyOverlays } from './inspection-overlays';
@@ -251,7 +251,7 @@ const host = document.createElement('main');
 host.className = 'study';
 document.querySelector('#app')!.replaceChildren(host);
 host.innerHTML =
-  '<header><a href="./">← Атлас автомобиля</a><h1>BMW X1 <span>F48 LCI</span></h1></header><div class="study-stage"><aside class="study-references" aria-label="Контроль переднего узла"></aside><section class="study-live"><h2>Three.js · WebGPU</h2><div class="study-view"></div></section></div><section class="study-tools" aria-label="Осмотр модели"></section>';
+  '<header><a href="./">← Атлас автомобиля</a><h1>BMW X1 <span>F48 LCI</span></h1></header><div class="study-stage"><aside class="study-references" aria-label="Контроль переднего узла"></aside><section class="study-live"><h2>Three.js</h2><div class="study-view"></div></section></div><section class="study-tools" aria-label="Осмотр модели"></section>';
 const viewport = host.querySelector<HTMLElement>('.study-view')!;
 const tools = host.querySelector<HTMLElement>('.study-tools')!;
 let pendingFrame = 0;
@@ -301,7 +301,7 @@ function rendererFailed() {
   generation++;
   controls?.dispose();
   reflections?.dispose();
-  showPoster('WebGPU недоступен. Показан статичный вид.');
+  showPoster('3D недоступно. Показан статичный вид.');
 }
 
 function toggleSweep() {
@@ -725,7 +725,7 @@ async function select(next: Mode) {
     active = undefined;
   }
   if (gpuFailed) {
-    showPoster('WebGPU недоступен. Показан статичный вид.');
+    showPoster('3D недоступно. Показан статичный вид.');
     return;
   }
   if (!renderer) {
@@ -733,8 +733,9 @@ async function select(next: Mode) {
     return;
   }
   viewport.replaceChildren(renderer.domElement);
-  viewport.dataset.backend = 'webgpu';
-  host.querySelector('.study-live h2')!.textContent = 'Three.js · WebGPU';
+  const backend = rendererBackend(renderer);
+  viewport.dataset.backend = backend;
+  host.querySelector('.study-live h2')!.textContent = backend === 'webgpu' ? 'Three.js · WebGPU' : 'Three.js · WebGL 2';
   toolsView();
   try {
     const [asset, tyreAsset] = await Promise.all([
@@ -787,10 +788,9 @@ async function select(next: Mode) {
 }
 
 async function init() {
-  renderer = await createWebGPURenderer(true);
+  renderer = await createRenderer(true);
   renderer.onDeviceLost = rendererFailed;
   renderer.setClearColor(0x000000, 0);
-  viewport.dataset.backend = 'webgpu';
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1;
