@@ -1,0 +1,273 @@
+{
+  "date": "2026-12-17",
+  "baseRevision": "ea370fa",
+  "chrome": "159.0.8154.59",
+  "adapter": "Apple M4 Pro",
+  "renderer": "WebGPU",
+  "development": {
+    "input": "ArrowLeft",
+    "idleWindowMs": 400,
+    "gpuTiming": {
+      "method": "timestamp-query",
+      "frames": 128,
+      "discarded": 6
+    },
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900,
+        "devicePixelRatio": 1,
+        "mobileEmulation": false,
+        "before": {
+          "canvasPixels": [
+            1440,
+            900
+          ],
+          "frames": 132,
+          "durationMs": 2203,
+          "fps": 60,
+          "frameIntervalMs": {
+            "median": 16.7,
+            "p95": 16.8,
+            "max": 17
+          },
+          "drawCalls": 953,
+          "triangles": 2892723,
+          "passes": 3,
+          "submitsPerFrame": 3,
+          "idleSubmits": 0,
+          "gpuPassSumMs": {
+            "n": 122,
+            "median": 5.243,
+            "p95": 8.716,
+            "max": 11.6
+          }
+        },
+        "after": {
+          "canvasPixels": [
+            1440,
+            900
+          ],
+          "frames": 132,
+          "durationMs": 2207,
+          "fps": 60,
+          "frameIntervalMs": {
+            "median": 16.7,
+            "p95": 16.8,
+            "max": 17
+          },
+          "drawCalls": 493,
+          "triangles": 1651135,
+          "passes": 2,
+          "submitsPerFrame": 2,
+          "idleSubmits": 0,
+          "gpuPassSumMs": {
+            "n": 122,
+            "median": 5.505,
+            "p95": 6.947,
+            "max": 7.143
+          }
+        }
+      },
+      {
+        "width": 1855,
+        "height": 920,
+        "devicePixelRatio": 2,
+        "mobileEmulation": false,
+        "before": {
+          "canvasPixels": [
+            2782,
+            1380
+          ],
+          "frames": 132,
+          "durationMs": 2212,
+          "fps": 60,
+          "frameIntervalMs": {
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 17
+          },
+          "drawCalls": 953,
+          "triangles": 2892737,
+          "passes": 3,
+          "submitsPerFrame": 3,
+          "idleSubmits": 0,
+          "gpuPassSumMs": {
+            "n": 122,
+            "median": 6.554,
+            "p95": 8.716,
+            "max": 10.42
+          }
+        },
+        "after": {
+          "canvasPixels": [
+            2782,
+            1380
+          ],
+          "frames": 132,
+          "durationMs": 2205,
+          "fps": 60,
+          "frameIntervalMs": {
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 17
+          },
+          "drawCalls": 493,
+          "triangles": 1651135,
+          "passes": 2,
+          "submitsPerFrame": 2,
+          "idleSubmits": 0,
+          "gpuPassSumMs": {
+            "n": 122,
+            "median": 6.488,
+            "p95": 8.585,
+            "max": 10.813
+          }
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 2,
+        "mobileEmulation": true,
+        "before": {
+          "canvasPixels": [
+            585,
+            1266
+          ],
+          "frames": 132,
+          "durationMs": 2207,
+          "fps": 60,
+          "frameIntervalMs": {
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 17
+          },
+          "drawCalls": 936,
+          "triangles": 2881641,
+          "passes": 3,
+          "submitsPerFrame": 3,
+          "idleSubmits": 0,
+          "gpuPassSumMs": {
+            "n": 122,
+            "median": 5.112,
+            "p95": 8.061,
+            "max": 12.911
+          }
+        },
+        "after": {
+          "canvasPixels": [
+            585,
+            1266
+          ],
+          "frames": 132,
+          "durationMs": 2207,
+          "fps": 60,
+          "frameIntervalMs": {
+            "median": 16.7,
+            "p95": 16.7,
+            "max": 17
+          },
+          "drawCalls": 493,
+          "triangles": 1651135,
+          "passes": 2,
+          "submitsPerFrame": 2,
+          "idleSubmits": 0,
+          "gpuPassSumMs": {
+            "n": 122,
+            "median": 4.719,
+            "p95": 5.177,
+            "max": 5.636
+          }
+        }
+      }
+    ]
+  },
+  "production": {
+    "network": "localhost",
+    "home": [
+      {
+        "width": 1440,
+        "run": "cold",
+        "readyMs": 471.7,
+        "poster": "landscape-vbk74rz1.webp",
+        "posterRequests": 1,
+        "resourceBytes": 20044672,
+        "transferBytes": 20051272
+      },
+      {
+        "width": 1440,
+        "run": "warm",
+        "readyMs": 291.8,
+        "poster": "landscape-vbk74rz1.webp",
+        "posterRequests": 1,
+        "resourceBytes": 20044672,
+        "transferBytes": 13085504
+      },
+      {
+        "width": 390,
+        "run": "cold",
+        "readyMs": 468.6,
+        "poster": "portrait-emxfgvzw.webp",
+        "posterRequests": 1,
+        "resourceBytes": 19951484,
+        "transferBytes": 19958084
+      },
+      {
+        "width": 390,
+        "run": "warm",
+        "readyMs": 330.4,
+        "poster": "portrait-emxfgvzw.webp",
+        "posterRequests": 1,
+        "resourceBytes": 19951484,
+        "transferBytes": 13085504
+      }
+    ],
+    "controlsCabin": [
+      {
+        "width": 1440,
+        "run": "first",
+        "durationMs": 1154,
+        "frameIntervalMs": {
+          "n": 60,
+          "median": 16.7,
+          "p95": 16.8,
+          "max": 100.1
+        }
+      },
+      {
+        "width": 1440,
+        "run": "repeat",
+        "durationMs": 1194,
+        "frameIntervalMs": {
+          "n": 67,
+          "median": 16.7,
+          "p95": 16.8,
+          "max": 100
+        }
+      },
+      {
+        "width": 390,
+        "run": "first",
+        "durationMs": 1172,
+        "frameIntervalMs": {
+          "n": 63,
+          "median": 16.7,
+          "p95": 16.7,
+          "max": 100
+        }
+      },
+      {
+        "width": 390,
+        "run": "repeat",
+        "durationMs": 1194,
+        "frameIntervalMs": {
+          "n": 67,
+          "median": 16.7,
+          "p95": 16.8,
+          "max": 100
+        }
+      }
+    ]
+  }
+}

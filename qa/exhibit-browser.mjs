@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 
 const cases = [
-  { name: 'desktop', width: 1440, height: 900, touch: false, door: [943, 468], discs: [625, 430] },
-  { name: 'mobile', width: 390, height: 844, touch: true, door: [244, 459], discs: [240, 287] },
+  { name: 'desktop', width: 1440, height: 900, touch: false, door: [943, 468], wheel: [1160, 495], discs: [625, 430] },
+  { name: 'mobile', width: 390, height: 844, touch: true, door: [259, 459], wheel: [352, 450], discs: [240, 287] },
 ];
 
 async function frameSample(page, action) {
@@ -42,6 +42,24 @@ async function swipe(page, from, to) {
   } finally {
     await cdp.detach();
   }
+}
+
+async function expectViewer(page) {
+  assert.equal(await page.locator('main').innerText(), '');
+  assert.equal(
+    await page.locator('main :is(button, a, input, dialog, header, footer, aside, #rear-marker)').count(),
+    0,
+  );
+  assert.equal(await page.locator('main').getAttribute('data-level'), 'podium');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight), true);
+}
+
+async function mountWithControls(page) {
+  await page.evaluate(() => {
+    const exhibit = document.createElement('atlas-exhibit');
+    exhibit.setAttribute('controls', '');
+    document.querySelector('atlas-exhibit').replaceWith(exhibit);
+  });
 }
 
 async function inspectUnderbody(page, touch, shot) {
@@ -96,11 +114,11 @@ async function geometryRoutes(browser, address, directory, expectedRenderer, set
     await page.locator('#exhibit-scene[data-ready=true]').waitFor({ timeout: 60000 });
     assert.equal(await scene.getAttribute('data-renderer'), expectedRenderer);
     assert.equal(await scene.getAttribute('data-appearance'), 'detailed');
-    await page.evaluate(() => document.fonts.ready);
-    assert.equal(await heading.textContent(), 'BMW X1');
-    assert.match(await page.locator('.exhibit-identity p').textContent(), /F48 LCI · xDrive20i · 2022/);
-    await shot('01-car');
-    const initialRequests = requests.length;
+    assert.equal(await scene.getAttribute('data-environment'), 'garage');
+    await page.locator('.exhibit-cover').waitFor({ state: 'hidden' });
+    assert.equal(await page.getByRole('progressbar').count(), 0);
+    await expectViewer(page);
+    await shot('viewer');
     const initialBytes = await page.evaluate(() =>
       performance
         .getEntriesByType('resource')
@@ -110,6 +128,48 @@ async function geometryRoutes(browser, address, directory, expectedRenderer, set
           performance.getEntriesByType('navigation')[0].encodedBodySize,
         ),
     );
+    const canvas = page.locator('#exhibit-scene canvas');
+    await page.keyboard.press('Tab');
+    assert.equal(await canvas.evaluate((el) => el === document.activeElement), true);
+    await page.keyboard.press('/');
+    const beforeZoom = await canvas.screenshot();
+    await canvas.press('+');
+    assert.notDeepEqual(await canvas.screenshot(), beforeZoom);
+    await canvas.press('Home');
+    await settled();
+    for (const point of [door, setup.wheel]) {
+      if (!touch) await page.mouse.move(...point);
+      assert.equal(await canvas.evaluate((el) => getComputedStyle(el).cursor), 'grab');
+      await click(...point);
+      assert.equal(await scene.getAttribute('data-door'), 'closed');
+      await expectViewer(page);
+    }
+    if (touch) {
+      await swipe(page, { x: 170, y: 520 }, { x: 170, y: 290 });
+    } else {
+      await page.mouse.move(700, 550);
+      await page.mouse.down();
+      await page.mouse.move(700, 320, { steps: 8 });
+      await page.mouse.up();
+    }
+    await page.locator('#exhibit-scene[data-stage=false]').waitFor({ timeout: 5000 });
+    await canvas.press('Home');
+    await page.locator('#exhibit-scene[data-stage=true][data-camera=settled]').waitFor({ timeout: 5000 });
+    if (touch) {
+      await page.setViewportSize({ width: height, height: width });
+      await expectViewer(page);
+      await shot('viewer-landscape');
+      await page.setViewportSize({ width, height });
+    }
+    await mountWithControls(page);
+    await page.locator('#exhibit-scene[data-ready=true]').waitFor();
+    assert.equal(await scene.getAttribute('data-environment'), 'studio');
+    assert.equal(await page.locator('.exhibit-cover').count(), 0);
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await heading.textContent(), 'BMW X1');
+    assert.match(await page.locator('.exhibit-identity p').textContent(), /F48 LCI · xDrive20i · 2022/);
+    await shot('01-car');
+    const initialRequests = requests.length;
     const originalWheel = await page.locator('#rear-marker').boundingBox();
     assert.ok(originalWheel);
     const measurements = await frameSample(page, async () => {
@@ -240,7 +300,9 @@ async function geometryRoutes(browser, address, directory, expectedRenderer, set
     await page.getByRole('link', { name: 'Симуляция xDrive' }).click();
     await page.locator('atlas-app #scene[data-ready=true]').waitFor();
     await page.getByRole('link', { name: 'Подиум' }).click();
-    await page.locator('main[data-level=podium]').waitFor();
+    await page.locator('#exhibit-scene[data-ready=true][data-environment=garage]').waitFor();
+    await page.locator('.exhibit-cover').waitFor({ state: 'hidden' });
+    await expectViewer(page);
     assert.deepEqual(errors, []);
     assert.ok(requests.every((url) => new URL(url).origin === new URL(address).origin));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
@@ -254,6 +316,43 @@ async function geometryRoutes(browser, address, directory, expectedRenderer, set
 
 export async function testExhibit(browser, address, directory, expectedRenderer) {
   for (const setup of cases) await geometryRoutes(browser, address, directory, expectedRenderer, setup);
+  const missingLight = await browser.newPage({ reducedMotion: 'reduce' });
+  try {
+    await missingLight.route('**/garage-*.hdr', (route) => route.abort());
+    await missingLight.goto(address);
+    const viewer = missingLight.locator('#exhibit-scene[data-ready=true]');
+    await viewer.waitFor();
+    assert.equal(await viewer.getAttribute('data-environment'), 'studio');
+    assert.equal(await viewer.getAttribute('data-appearance'), 'detailed');
+    await expectViewer(missingLight);
+  } finally {
+    await missingLight.close();
+  }
+  const missingBody = await browser.newPage();
+  try {
+    let release;
+    const held = new Promise((resolve) => {
+      release = resolve;
+    });
+    await missingBody.route('**/exterior-*.glb', async (route) => {
+      await held;
+      await route.abort();
+    });
+    await missingBody.goto(address);
+    const preview = missingBody.locator('.exhibit-preview');
+    await preview.evaluate((image) => image.decode());
+    assert.ok(await preview.isVisible());
+    const progress = missingBody.getByRole('progressbar', { name: 'Загрузка модели BMW X1' });
+    assert.ok(await progress.isVisible());
+    release();
+    await missingBody.locator('#exhibit-scene[data-ready=unavailable]').waitFor();
+    await missingBody.locator('.exhibit-poster').evaluate((image) => image.decode());
+    assert.equal(await progress.count(), 0);
+    assert.equal(await missingBody.locator('canvas').count(), 0);
+    await expectViewer(missingBody);
+  } finally {
+    await missingBody.close();
+  }
   const text = await browser.newPage();
   try {
     await text.addInitScript(() => {
@@ -266,6 +365,11 @@ export async function testExhibit(browser, address, directory, expectedRenderer)
     await text.goto(address);
     await text.locator('#exhibit-scene[data-ready=unavailable]').waitFor();
     assert.ok(await text.locator('.exhibit-poster').isVisible());
+    await text.locator('.exhibit-poster').evaluate((image) => image.decode());
+    assert.equal(await text.locator('canvas').count(), 0);
+    await expectViewer(text);
+    await mountWithControls(text);
+    await text.locator('#exhibit-scene[data-ready=unavailable]').waitFor();
     assert.equal(await text.getByRole('button', { name: 'Снизу' }).count(), 0);
     await text.getByRole('button', { name: 'Повторить загрузку' }).click();
     await text.locator('#exhibit-scene[data-ready=unavailable]').waitFor();

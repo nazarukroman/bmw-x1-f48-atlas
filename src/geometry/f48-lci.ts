@@ -5,10 +5,12 @@ import { frontAxleX, rearAxleX } from './vehicle';
 import exterior from '../../public/models/inspection/exterior.glb' with { type: 'file' };
 
 const wheelNames = ['WheelFrontLeft', 'WheelFrontRight', 'WheelRearLeft', 'WheelRearRight'] as const;
+export const unitsPerMetre = (rearAxleX - frontAxleX) / 2.67;
+export const f48Origin = new T.Vector3(frontAxleX + 1.355 * unitsPerMetre, -0.16 - 0.34 * unitsPerMetre, 0);
 
-export async function loadF48Body() {
+export async function loadF48Body(onProgress?: (event: ProgressEvent) => void) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const { scene: root } = await loader.loadAsync(exterior);
+  const { scene: root } = await loader.loadAsync(exterior, onProgress);
   const part = (name: string) => {
     const node = root.getObjectByName(name);
     if (!node) throw new Error(`Missing F48 part: ${name}`);
@@ -24,9 +26,8 @@ export async function loadF48Body() {
   door.userData.exhibitPick = 'door';
   interior.userData.exhibitPick = 'interior';
   brakes.userData.exhibitPick = 'wheels';
-  const scale = (rearAxleX - frontAxleX) / 2.67;
-  root.scale.setScalar(scale);
-  root.position.set(frontAxleX + 1.355 * scale, -0.16 - 0.34 * scale, 0);
+  root.scale.setScalar(unitsPerMetre);
+  root.position.copy(f48Origin);
   root.traverse((object) => {
     if (!(object instanceof T.Mesh)) return;
     object.castShadow = ![object.material].flat().some((mat) => mat.transparent);

@@ -392,6 +392,7 @@ try {
   await page.goto(root + '/');
   await page.locator(routes[1][2]).waitFor();
   assert.equal(await page.locator('#exhibit-scene').getAttribute('data-appearance'), 'detailed');
+  await page.locator('.exhibit-cover').waitFor({ state: 'hidden' });
   await page.screenshot({ path: out + '/podium.jpg', quality: 92 });
   await audit(page, 'podium', 'available');
   const mobile = await browser.newPage({

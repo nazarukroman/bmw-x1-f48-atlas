@@ -2,9 +2,12 @@ import { createWebGPURenderer } from './webgpu';
 import * as T from 'three/webgpu';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { buildBody } from './geometry/body';
-import { loadF48Body } from './geometry/f48-lci';
+import { disposeScene } from './geometry/dispose-scene';
+import { f48Origin, loadF48Body, unitsPerMetre } from './geometry/f48-lci';
 import { buildVehicle, frontAxleX, rearAxleX, wheelTrack } from './geometry/vehicle';
-import { materials, v, type Mechanism } from './geometry/primitives';
+import { materials, mechanism, v, type Mechanism } from './geometry/primitives';
+import { createGarage } from './garage';
+import { refineExteriorMaterials } from './exterior-materials';
 import { initialFrame, type SimFrame } from './simulation';
 import { applyDaylight, createExhibitStage, studioReflections } from './exhibit-studio';
 import { clutchSteps, exhibitStart, rearLevels, type ExhibitState } from './exhibit-state';
@@ -37,14 +40,40 @@ const clutchPieces = new Set([
 ]);
 const discs = new Set(['clutch-pack', 'friction-disc', 'steel-disc']);
 const carBounds = new T.Box3(v([-5.22, -0.9, -2.26]), v([5.12, 2.94, 2.26]));
+const carCentre = carBounds.getCenter(new T.Vector3());
+const carRadius = carBounds.getBoundingSphere(new T.Sphere()).radius + 0.25;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function exteriorHalfHeight(aspect: number) {
+  return Math.max(3.56, 6.85 / aspect);
+}
+
+function exteriorLens(camera: T.PerspectiveCamera, target: T.Vector3, lens: T.PerspectiveCamera, bounds?: T.Box3) {
+  const direction = camera.position.clone().sub(target);
+  const distance = direction.length();
+  direction.normalize();
+  const offset = target.clone().sub(carCentre);
+  const projection = offset.dot(direction);
+  const clearance = Math.sqrt(carRadius ** 2 - offset.lengthSq() + projection ** 2) - projection;
+  lens.copy(camera, false);
+  const wall = bounds && new T.Ray(target, direction).intersectBox(bounds, offset);
+  const eyeDistance = T.MathUtils.clamp(distance, clearance, wall ? wall.distanceTo(target) : Infinity);
+  lens.position.copy(target).addScaledVector(direction, eyeDistance);
+  lens.zoom *= eyeDistance / distance;
+  const elevation = T.MathUtils.smoothstep(Math.abs(direction.y), 0.025, 0.84);
+  const halfHeight = exteriorHalfHeight(camera.aspect);
+  lens.zoom /= 1 + elevation * Math.max(0, 8.05 / halfHeight - 1);
+  lens.updateProjectionMatrix();
+  return lens;
+}
 
 export async function createExhibitScene(
   host: HTMLElement,
-  onSelect: (id: string) => void,
+  onSelect: ((id: string) => void) | undefined,
   onMarker: (x: number, y: number, visible: boolean) => void,
   onStageVisibility: (visible: boolean) => void,
   onDeviceLost: () => void,
+  onProgress?: (event: ProgressEvent) => void,
 ) {
   const renderer = await createWebGPURenderer(true);
   let disposed = false;
@@ -54,34 +83,44 @@ export async function createExhibitScene(
     if (!disposed) onDeviceLost();
   };
   const probe = studioReflections(renderer);
-  const [detailedBody] = await Promise.all([
-    loadF48Body().catch((error) => {
+  const groundY = f48Origin.y;
+  const [detailedBody, garage] = await Promise.all([
+    loadF48Body(onProgress).catch((error) => {
       console.warn('Atlas could not load the detailed F48 body', error);
       return null;
     }),
-    probe.prepareDaylight(),
+    onSelect
+      ? probe.prepareDaylight().then(() => null)
+      : createGarage(unitsPerMetre, f48Origin).catch(async (error) => {
+          console.warn('Garage unavailable, using studio lighting', error);
+          await probe.prepareDaylight();
+          return null;
+        }),
   ]);
-  if (deviceLost) {
+  if (deviceLost || (!onSelect && !detailedBody)) {
+    if (garage) disposeScene(garage.group, [], garage.textures);
+    if (detailedBody) disposeScene(detailedBody.root);
     probe.dispose();
     renderer.dispose();
-    throw new Error('WebGPU device lost while loading the vehicle');
+    throw new Error(deviceLost ? 'WebGPU device lost while loading the vehicle' : 'Detailed F48 body unavailable');
   }
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
   canvas.setAttribute('aria-label', 'Модель BMW X1. Стрелки вращают камеру, плюс и минус меняют масштаб.');
   host.append(canvas);
   host.dataset.renderer = 'webgpu';
+  host.dataset.environment = garage ? 'garage' : 'studio';
   renderer.setClearAlpha(0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = Boolean(onSelect);
   renderer.shadowMap.type = T.PCFShadowMap;
 
   const world = new T.Scene();
 
   const light = new T.DirectionalLight(0xfff5eb);
   light.position.set(-4, 8, 5);
-  light.castShadow = true;
+  light.castShadow = renderer.shadowMap.enabled;
   light.shadow.mapSize.set(1024, 1024);
   Object.assign(light.shadow.camera, { left: -8, right: 8, top: 7, bottom: -7, far: 27 });
   light.shadow.bias = -0.00025;
@@ -99,19 +138,18 @@ export async function createExhibitScene(
   passengerFill.position.set(0.18, 2.05, -0.8);
   passengerFill.visible = false;
   const sky = new T.HemisphereLight();
-  world.add(light, fill, face, inspectionLight, cabinFill, passengerFill, sky);
+  if (!garage) world.add(light, fill, face, cabinFill, passengerFill);
+  world.add(inspectionLight, sky);
 
-  const podiumHeight = detailedBody ? -0.974 : -0.9;
-  const {
-    group: stage,
-    contactShadows,
-    setTheme: setStageTheme,
-  } = createExhibitStage(podiumHeight, [frontAxleX, rearAxleX], wheelTrack);
+  const podiumHeight = garage ? groundY : detailedBody ? -0.974 : -0.9;
+  const studio = garage ? null : createExhibitStage(podiumHeight, [frontAxleX, rearAxleX], wheelTrack);
+  const stage = garage?.group ?? studio!.group;
   world.add(stage);
 
-  const palette = materials();
-  const vehicle = buildVehicle(palette);
+  const palette = onSelect ? materials() : null;
+  const vehicle = palette ? buildVehicle(palette) : mechanism();
   const body = detailedBody ?? buildBody();
+  if (garage && detailedBody) refineExteriorMaterials(detailedBody.root);
   const underfloor = detailedBody?.shell.getObjectByName('Underfloor_study');
   host.dataset.appearance = detailedBody ? 'detailed' : 'schematic';
   const glassGhosts = new Map<T.Material, T.MeshStandardMaterial>();
@@ -131,13 +169,19 @@ export async function createExhibitScene(
     shellMeshes.push(item);
   });
   world.add(vehicle.root, body.root);
-  const camera = new T.PerspectiveCamera(37, 1, 0.025, 100);
+  const camera = new T.PerspectiveCamera(37, 1, 0.025, garage ? 200 : 100);
+  const lens = new T.PerspectiveCamera();
   const controls = new OrbitControls(camera, canvas);
+  controls.cursorStyle = 'grab';
   controls.enableDamping = !reducedMotion.matches;
   controls.dampingFactor = 0.16;
   controls.rotateSpeed = 0.68;
   controls.minDistance = 1;
-  controls.maxDistance = 48;
+  controls.maxDistance = garage ? 24 : 48;
+  if (!onSelect) {
+    controls.cursor.copy(carCentre);
+    controls.maxTargetRadius = 4;
+  }
 
   let state: ExhibitState = { ...exhibitStart };
   let frame = initialFrame();
@@ -145,7 +189,6 @@ export async function createExhibitScene(
   let detailLoading: Promise<void> | undefined;
   let width = 1;
   let height = 1;
-  let invalid = true;
   let onscreen = true;
   let ready = false;
   let frameId = 0;
@@ -153,6 +196,10 @@ export async function createExhibitScene(
   let lastTime = performance.now();
   let transit: { from: ExhibitCamera; to: ExhibitCamera; elapsed: number; entering: boolean; exiting: boolean } | null =
     null;
+
+  function invalidate() {
+    if (!disposed && !frameId && onscreen && !document.hidden) frameId = requestAnimationFrame(draw);
+  }
 
   function capture(): ExhibitCamera {
     return { position: camera.position.clone(), target: controls.target.clone(), zoom: camera.zoom };
@@ -164,7 +211,7 @@ export async function createExhibitScene(
     camera.zoom = pose.zoom;
     camera.updateProjectionMatrix();
     camera.lookAt(controls.target);
-    invalid = true;
+    invalidate();
   }
 
   function fit(
@@ -220,6 +267,17 @@ export async function createExhibitScene(
       };
     }
     if (state.level === 'podium') {
+      if (garage) {
+        const vertical = Math.tan(T.MathUtils.degToRad(camera.fov / 2));
+        const distance = exteriorHalfHeight(camera.aspect) / vertical;
+        const target = v([0, 1.08, 0]);
+        const axis = v([-0.816, 0, 0.903]).normalize();
+        const right = new T.Vector3().crossVectors(T.Object3D.DEFAULT_UP, axis);
+        target.addScaledVector(right, -0.43);
+        const position = target.clone().addScaledVector(axis, distance);
+        position.y = groundY + 1.32 * unitsPerMetre;
+        return { position, target, zoom: 1 };
+      }
       if (state.angle === 'underside' && detailedBody) {
         const direction = camera.aspect < 1 ? v([-0.28, -1, 0.02]) : v([-0.02, -1, 0.28]);
         return fit(carBounds, direction, 0.9, wide || height > 760 ? 0.68 : 0.56, v([0, -0.16, 0]));
@@ -236,13 +294,16 @@ export async function createExhibitScene(
         wide ? 0.81 : 0.58,
         v([wide ? 0 : -0.28, wide ? 0.69 : 0.94, 0]),
       );
-      if (detailedBody && wide && state.angle === 'three-quarter') {
-        framing.zoom = 1.15;
+      if (detailedBody && state.angle === 'three-quarter') {
         const right = new T.Vector3().crossVectors(T.Object3D.DEFAULT_UP, direction).normalize();
-        framing.position.addScaledVector(right, -0.55);
-        framing.target.addScaledVector(right, -0.55);
-        framing.position.y -= 0.23;
-        framing.target.y -= 0.23;
+        const shift = wide ? -0.55 : -0.35;
+        framing.position.addScaledVector(right, shift);
+        framing.target.addScaledVector(right, shift);
+        if (wide) {
+          framing.zoom = 1.15;
+          framing.position.y -= 0.23;
+          framing.target.y -= 0.23;
+        }
       }
       return framing;
     }
@@ -280,7 +341,7 @@ export async function createExhibitScene(
     const inside = state.level === 'interior';
     controls.enablePan = !inside;
     controls.enableZoom = !inside;
-    controls.minDistance = inside ? 0.03 : 0.42;
+    controls.minDistance = !onSelect ? 3.6 : inside ? 0.03 : 0.42;
     if (state.level === 'podium' && detailedBody) controls.maxPolarAngle = Math.PI - 0.01;
     else controls.maxPolarAngle = inside || state.body !== 'visible' ? Math.PI - 0.1 : 1.56;
   }
@@ -305,7 +366,7 @@ export async function createExhibitScene(
   }
 
   function exteriorPath(from: T.Vector3, to: T.Vector3, progress: number) {
-    if (Math.min(from.y, to.y) > podiumHeight || !detailedBody) return from.clone().lerp(to, progress);
+    if ((onSelect && Math.min(from.y, to.y) > podiumHeight) || !detailedBody) return from.clone().lerp(to, progress);
     const start = new T.Spherical().setFromVector3(from);
     const end = new T.Spherical().setFromVector3(to);
     const yaw = end.theta - start.theta;
@@ -338,7 +399,13 @@ export async function createExhibitScene(
           ? exteriorPath(first, outside, T.MathUtils.smoothstep(route, 0, 0.64))
           : outside.clone().lerp(second, T.MathUtils.smoothstep(route, 0.64, 1));
     } else if (state.level === 'podium') {
-      position = exteriorPath(moving.from.position, moving.to.position, ease);
+      if (onSelect) {
+        position = exteriorPath(moving.from.position, moving.to.position, ease);
+      } else {
+        const from = moving.from.position.clone().sub(moving.from.target);
+        const to = moving.to.position.clone().sub(moving.to.target);
+        position = exteriorPath(from, to, ease).add(moving.from.target.clone().lerp(moving.to.target, ease));
+      }
     } else {
       position = moving.from.position.clone().lerp(moving.to.position, ease);
     }
@@ -357,7 +424,9 @@ export async function createExhibitScene(
   function updateBody() {
     const soft = state.level === 'podium' && state.body === 'visible';
     const outdoor = soft || state.level === 'interior' ? probe.daylight : undefined;
-    if (outdoor) {
+    if (garage) {
+      garage.illuminate(world, renderer, sky);
+    } else if (outdoor) {
       applyDaylight(world, renderer, sky, outdoor);
       light.intensity = fill.intensity = face.intensity = 0;
     } else {
@@ -379,8 +448,10 @@ export async function createExhibitScene(
     body.interior.visible = state.body === 'visible' || state.level === 'interior';
     cabinFill.visible = state.level === 'interior';
     passengerFill.visible = cabinFill.visible;
-    contactShadows.visible = state.body === 'visible';
-    setStageTheme(state.dark ? 'dark' : 'light', outdoor?.shadow);
+    if (studio) {
+      studio.contactShadows.visible = state.body === 'visible';
+      studio.setTheme(state.dark ? 'dark' : 'light', outdoor?.shadow);
+    }
     for (const object of shellMeshes) {
       const normal = object.userData.normalMaterial as T.Material;
       object.material = normal;
@@ -391,8 +462,8 @@ export async function createExhibitScene(
     }
   }
 
-  function updateStage() {
-    const below = camera.position.y <= podiumHeight + 0.01;
+  function updateStage(eyeHeight: number) {
+    const below = eyeHeight <= podiumHeight + 0.01;
     const entering = transit?.entering && transit.elapsed < 0.72;
     const returningBelow = transit?.exiting && transit.to.position.y <= podiumHeight;
     const showStage = state.level === 'podium' || state.level === 'assembly' || state.level === 'drivetrain';
@@ -403,7 +474,7 @@ export async function createExhibitScene(
     }
     inspectionLight.intensity =
       (state.level === 'podium' || entering) && state.body === 'visible' && detailedBody
-        ? 2.45 * T.MathUtils.smoothstep(podiumHeight - camera.position.y, 0, 2.6)
+        ? 2.45 * T.MathUtils.smoothstep(podiumHeight - eyeHeight, 0, 2.6)
         : 0;
   }
 
@@ -485,7 +556,7 @@ export async function createExhibitScene(
   }
 
   async function prepareDetail() {
-    if (detail) return;
+    if (!palette || detail) return;
     detailLoading ??= import('./geometry/assembly')
       .then(({ buildAssembly }) => {
         if (disposed) return;
@@ -498,7 +569,7 @@ export async function createExhibitScene(
         world.add(detail.root);
         updateParts();
         showParts();
-        invalid = true;
+        invalidate();
       })
       .finally(() => {
         detailLoading = undefined;
@@ -527,62 +598,62 @@ export async function createExhibitScene(
     return null;
   }
 
-  let pointer: { id: number; x: number; y: number; dragged: boolean } | null = null;
   const events = new AbortController();
   const listener = { signal: events.signal };
-  canvas.addEventListener(
-    'pointerdown',
-    (e) => {
-      if (pointer) {
-        pointer.dragged = true;
-        return;
-      }
-      if (!controls.enabled || e.button !== 0) return;
-      pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, dragged: false };
-      canvas.style.cursor = 'grabbing';
-    },
-    listener,
-  );
-  let hoverTime = 0;
-  canvas.addEventListener(
-    'pointermove',
-    (e) => {
-      if (pointer) {
-        if (Math.hypot(pointer.x - e.clientX, pointer.y - e.clientY) > 5) pointer.dragged = true;
-      } else if (e.pointerType === 'mouse' && performance.now() - hoverTime > 80) {
-        hoverTime = performance.now();
-        canvas.style.cursor = pick(e) ? 'pointer' : 'grab';
-      }
-    },
-    listener,
-  );
-  canvas.addEventListener(
-    'pointerup',
-    (e) => {
-      if (pointer?.id !== e.pointerId) return;
-      const gesture = pointer;
-      pointer = null;
-      canvas.style.cursor = 'grab';
-      if (gesture.dragged || Math.hypot(gesture.x - e.clientX, gesture.y - e.clientY) > 5) return;
-      const id = pick(e);
-      if (id) onSelect(id);
-    },
-    listener,
-  );
-  canvas.addEventListener(
-    'pointercancel',
-    () => {
-      pointer = null;
-    },
-    listener,
-  );
-  canvas.addEventListener(
-    'lostpointercapture',
-    () => {
-      pointer = null;
-    },
-    listener,
-  );
+  if (onSelect) {
+    let pointer: { id: number; x: number; y: number; dragged: boolean } | null = null;
+    canvas.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (pointer) {
+          pointer.dragged = true;
+          return;
+        }
+        if (!controls.enabled || e.button !== 0) return;
+        pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, dragged: false };
+      },
+      listener,
+    );
+    let hoverTime = 0;
+    canvas.addEventListener(
+      'pointermove',
+      (e) => {
+        if (pointer) {
+          if (Math.hypot(pointer.x - e.clientX, pointer.y - e.clientY) > 5) pointer.dragged = true;
+        } else if (e.pointerType === 'mouse' && performance.now() - hoverTime > 80) {
+          hoverTime = performance.now();
+          canvas.style.cursor = pick(e) ? 'pointer' : 'grab';
+        }
+      },
+      listener,
+    );
+    canvas.addEventListener(
+      'pointerup',
+      (e) => {
+        if (pointer?.id !== e.pointerId) return;
+        const gesture = pointer;
+        pointer = null;
+        if (gesture.dragged || Math.hypot(gesture.x - e.clientX, gesture.y - e.clientY) > 5) return;
+        const id = pick(e);
+        if (id) onSelect(id);
+      },
+      listener,
+    );
+    canvas.addEventListener(
+      'pointercancel',
+      () => {
+        pointer = null;
+      },
+      listener,
+    );
+    canvas.addEventListener(
+      'lostpointercapture',
+      () => {
+        pointer = null;
+      },
+      listener,
+    );
+  }
   canvas.addEventListener(
     'keydown',
     (event) => {
@@ -596,50 +667,50 @@ export async function createExhibitScene(
         offset.phi = T.MathUtils.clamp(offset.phi + step[1], 0.05, controls.maxPolarAngle);
         camera.position.copy(controls.target).add(new T.Vector3().setFromSpherical(offset));
         controls.update();
-        invalid = true;
+        invalidate();
       } else if (event.key === 'Home') startPose(pose());
       else if (['+', '=', '-'].includes(event.key)) {
         camera.zoom = T.MathUtils.clamp(camera.zoom * (event.key === '-' ? 0.85 : 1.18), 0.65, 3);
         camera.updateProjectionMatrix();
-        invalid = true;
+        invalidate();
       } else return;
       event.preventDefault();
     },
     listener,
   );
-  controls.addEventListener('change', () => {
-    invalid = true;
-  });
+  controls.addEventListener('change', invalidate);
+  document.addEventListener('visibilitychange', invalidate, listener);
 
   let resized = false;
   const resize = new ResizeObserver(() => {
-    const refitUnderside =
-      resized &&
-      state.level === 'podium' &&
-      state.angle === 'underside' &&
-      camera.zoom === 1 &&
-      camera.position.distanceToSquared(pose().position) < 1e-8;
+    const previous = resized && state.level === 'podium' && !transit ? pose() : null;
+    const refitPodium =
+      previous &&
+      camera.zoom === previous.zoom &&
+      camera.position.distanceToSquared(previous.position) < 1e-8 &&
+      controls.target.distanceToSquared(previous.target) < 1e-8;
     width = Math.max(1, host.clientWidth);
     height = Math.max(1, host.clientHeight);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
+    if (garage) camera.fov = T.MathUtils.clamp(2 * T.MathUtils.radToDeg(Math.atan(0.36 / camera.aspect)), 22, 85);
     camera.updateProjectionMatrix();
-    if (!resized || refitUnderside) {
+    if (!resized || refitPodium) {
       restore(pose());
       resized = true;
     }
-    invalid = true;
+    invalidate();
   });
   resize.observe(host);
   const intersection = new IntersectionObserver(([entry]) => {
     onscreen = entry.isIntersecting;
-    invalid = true;
+    invalidate();
   });
   intersection.observe(host);
 
   function draw(now: number) {
     if (disposed) return;
-    frameId = requestAnimationFrame(draw);
+    frameId = 0;
     const dt = Math.min(0.09, (now - lastTime) / 1000);
     lastTime = now;
     if (!onscreen || document.hidden || !resized) return;
@@ -648,25 +719,26 @@ export async function createExhibitScene(
     if (Math.abs(turn - body.door.rotation.y) > 0.0005) {
       body.door.rotation.y = T.MathUtils.lerp(body.door.rotation.y, turn, rate);
       host.dataset.door = body.door.rotation.y < -0.89 ? 'open' : 'closed';
-      invalid = true;
+      invalidate();
     }
     if (Math.abs(state.exploded - explosion) > 0.001) {
       explosion = T.MathUtils.lerp(explosion, state.exploded, rate);
       updateParts();
-      invalid = true;
+      invalidate();
     }
     updateTransit(dt);
     if (controls.enabled) controls.update();
-    if (!invalid) return;
-    updateStage();
+    const view = onSelect ? camera : exteriorLens(camera, controls.target, lens, garage?.bounds);
+    updateStage(view.position.y);
     try {
-      renderer.render(world, camera);
-    } catch {
+      renderer.render(world, view);
+    } catch (error) {
+      console.error('Could not render vehicle', error);
       cancelAnimationFrame(frameId);
       onDeviceLost();
       return;
     }
-    if (state.labels && state.level === 'podium') {
+    if (onSelect && state.labels && state.level === 'podium') {
       const point = rearMarker.clone();
       point.z = Math.sign(camera.position.z || 1) * rearMarker.z;
       point.project(camera);
@@ -675,17 +747,16 @@ export async function createExhibitScene(
         ((1 - point.y) * height) / 2,
         Math.abs(point.x) < 0.96 && Math.abs(point.y) < 0.9 && Math.abs(point.z) < 1,
       );
-    } else onMarker(0, 0, false);
+    } else if (onSelect) onMarker(0, 0, false);
     if (!ready) host.dataset.ready = 'true';
     ready = true;
-    invalid = false;
   }
   host.dataset.camera = 'settled';
   host.dataset.door = 'closed';
   updateBody();
   showParts();
   updateParts();
-  frameId = requestAnimationFrame(draw);
+  invalidate();
   return {
     capture,
     prepareDetail,
@@ -699,12 +770,12 @@ export async function createExhibitScene(
       const entering = previous.level !== 'interior' && state.level === 'interior';
       const exiting = previous.level === 'interior' && state.level !== 'interior';
       if (nextPose !== undefined) startPose(nextPose ?? pose(), entering, exiting);
-      invalid = true;
+      invalidate();
     },
     animate(next: SimFrame) {
       frame = next;
       updateParts();
-      invalid = true;
+      invalidate();
     },
     focus() {
       canvas.focus({ preventScroll: true });
@@ -717,27 +788,11 @@ export async function createExhibitScene(
       intersection.disconnect();
       events.abort();
       canvas.remove();
-      const geometries = new Set<T.BufferGeometry>();
-      const materials = new Set<T.Material>([
-        bodyGhost,
-        ...Object.values(palette),
-        ...glassGhosts.values(),
-        ...selectedMaterials.values(),
-      ]);
-      world.traverse((object) => {
-        if (object instanceof T.InstancedMesh) object.dispose();
-        if (!(object instanceof T.Mesh || object instanceof T.Line)) return;
-        geometries.add(object.geometry);
-        for (const value of [object.userData.normalMaterial, ...[object.material].flat()])
-          if (value instanceof T.Material) materials.add(value);
-      });
-      const textures = new Set<T.Texture>();
-      for (const material of materials) {
-        for (const value of Object.values(material)) if (value instanceof T.Texture) textures.add(value);
-        material.dispose();
-      }
-      for (const geometry of geometries) geometry.dispose();
-      for (const texture of textures) texture.dispose();
+      disposeScene(
+        world,
+        [bodyGhost, ...Object.values(palette ?? {}), ...glassGhosts.values(), ...selectedMaterials.values()],
+        garage?.textures,
+      );
       probe.dispose();
       renderer.dispose();
     },

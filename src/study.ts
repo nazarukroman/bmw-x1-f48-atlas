@@ -3,6 +3,7 @@ import { html, render } from 'lit';
 import * as T from 'three/webgpu';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createWebGPURenderer } from './webgpu';
+import { disposeScene } from './geometry/dispose-scene';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { openBodyOverlays } from './inspection-overlays';
 import photoCamera from '../public/inspection/corner-camera.json';
@@ -230,6 +231,7 @@ const key = new T.DirectionalLight(0xfffbf6);
 const fill = new T.HemisphereLight(0xf3f6fa, 0x6d6c71);
 const lighting = {
   body: { key: 0.065, fill: 4.9, environment: 1.05 },
+  cabin: { key: 2.8, fill: 2.85, environment: 1 },
   parts: { key: 2.15, fill: 1.3, environment: 1.24 },
   raking: { key: 4.1, fill: 0.65, environment: 0.85 },
 };
@@ -436,9 +438,11 @@ function frameModel() {
     if (rearDoor) rearDoor.rotation.y = detailView === 'rear-seat' ? 1.15 : 0;
     if (detailView === 'front-seat' || detailView === 'rear-seat') {
       const front = detailView === 'front-seat';
-      center.set(front ? -0.055 : 0.83, front ? 0.84 : 0.8, front ? -0.27 : -0.14);
-      camera.position.set(front ? -0.065 : 0.77, front ? 1.16 : 1.19, front ? -1.62 : -1.6);
-      camera.fov = T.MathUtils.radToDeg(2 * Math.atan(18 / ((front ? 34 : 32) * Math.min(1.6, camera.aspect))));
+      center.set(front ? 0.07 : 0.82, front ? 0.84 : 0.81, front ? -0.23 : -0.14);
+      camera.position.set(front ? -0.13 : 0.8, front ? 1.04 : 1.08, front ? -1 : -0.98);
+      camera.fov = T.MathUtils.radToDeg(
+        2 * Math.atan(18 / ((front ? 22 : 21) * T.MathUtils.clamp(camera.aspect, 0.92, 1.6))),
+      );
       camera.updateProjectionMatrix();
     } else if (detailView === 'door') {
       center.set(-0.333, 0.809, 0.698);
@@ -451,8 +455,10 @@ function frameModel() {
       camera.fov = T.MathUtils.radToDeg(2 * Math.atan(18 / (29 * Math.min(1.57, camera.aspect))));
       camera.updateProjectionMatrix();
     } else {
-      center.set(-0.47, 0.856, 0.23);
-      camera.position.set(0.6, 1.26, 0.1);
+      center.set(-0.47, 0.83, 0.14);
+      camera.position.set(0.325, 1.18, 0.04);
+      camera.fov = T.MathUtils.radToDeg(2 * Math.atan(0.865 / T.MathUtils.clamp(camera.aspect, 0.9, 1.82)));
+      camera.updateProjectionMatrix();
     }
   } else {
     if (mode === 'underfloor' || detailView === 'underside') {
@@ -508,7 +514,8 @@ function light() {
   fill.groundColor.setHex(mode === 'underfloor' ? 0xe1e3e4 : 0x6d6c71);
   const hardLight = current === 'raking';
   const softBody = !hardLight && isExterior();
-  const preset = hardLight ? lighting.raking : softBody ? lighting.body : lighting.parts;
+  const softCabin = !hardLight && mode === 'cabin';
+  const preset = hardLight ? lighting.raking : softBody ? lighting.body : softCabin ? lighting.cabin : lighting.parts;
   world.environment = softBody ? reflections.soft : reflections.standard;
   key.color.set(hardLight ? 0xffcb94 : 0xfffbf6);
   key.intensity = preset.key;
@@ -523,8 +530,44 @@ function light() {
   renderer.toneMappingExposure = mode === 'corner' ? (hardLight ? 1.55 : 1.2) : 1;
   world.environmentIntensity = preset.environment;
   environmentAngle = hardLight ? 1.18 : mode === 'corner' ? 4.35 : -0.33;
+  if (softCabin) {
+    key.position.set(-0.8, 1, -2);
+    fill.color.setHex(0xe8f0ff);
+    fill.groundColor.setHex(0xa09a90);
+    renderer.toneMappingExposure = 1.18;
+    environmentAngle = 2.55;
+  }
   world.environmentRotation.y = environmentAngle;
   invalidate();
+}
+
+function prepareCabin(model: T.Object3D) {
+  const trim = new Set(['doors', 'steering_wheel', 'Torpeda', 'Tonel', 'Potolok']);
+  const materials = new Set<T.MeshStandardMaterial>();
+  model.traverse((node) => {
+    if (!(node instanceof T.Mesh)) return;
+    for (const material of [node.material].flat()) {
+      if (material instanceof T.MeshStandardMaterial) materials.add(material);
+    }
+  });
+  for (const material of materials) {
+    const name = material.name;
+    if (material.map) material.map.anisotropy = 4;
+    const seat = name === 'front_seat' || name === 'back_seat';
+    if (seat || trim.has(name)) {
+      material.color.setScalar(seat ? 2.55 : 1.65);
+      material.roughness = name === 'Torpeda' ? 0.57 : 0.51;
+      if (material instanceof T.MeshPhysicalMaterial) material.specularIntensity = 0.37;
+    } else if (name === 'Seat | charcoal grain') {
+      material.color.setScalar(0.018);
+      material.roughness = 0.61;
+    } else if (name === 'Seat | armrest insert') {
+      material.color.setScalar(0.012);
+    } else if (name.includes('satin')) {
+      material.color.setScalar(0.335);
+      material.roughness = 0.34;
+    }
+  }
 }
 
 function applyValve() {
@@ -650,21 +693,6 @@ function toolsView() {
   );
 }
 
-function release(model: T.Object3D) {
-  const materials = new Set<T.Material>();
-  const textures = new Set<T.Texture>();
-  model.traverse((node) => {
-    if (!(node instanceof T.Mesh)) return;
-    node.geometry.dispose();
-    for (const mat of [node.material].flat()) materials.add(mat);
-  });
-  for (const mat of materials) {
-    for (const value of Object.values(mat)) if (value instanceof T.Texture) textures.add(value);
-    mat.dispose();
-  }
-  for (const value of textures) value.dispose();
-}
-
 function mountTyre(wheel: T.Object3D, replacement: T.Object3D) {
   wheel.traverse((node) => {
     if (!(node instanceof T.Mesh)) return;
@@ -693,7 +721,7 @@ async function select(next: Mode) {
   history.replaceState(null, '', url);
   if (active) {
     world.remove(active);
-    release(active);
+    disposeScene(active);
     active = undefined;
   }
   if (gpuFailed) {
@@ -733,9 +761,10 @@ async function select(next: Mode) {
       }
     }
     if (generation !== token) {
-      release(model);
+      disposeScene(model);
       return;
     }
+    if (next === 'cabin') prepareCabin(model);
     active = model;
     world.add(model);
     const onStage = mode === 'exterior';

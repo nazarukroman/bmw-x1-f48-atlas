@@ -1,0 +1,43 @@
+{
+  "source": "a925b284d6eaf0c39c4abe9f838a1d732976cf11d5436246c127a25d9631231f",
+  "guard": {
+    "units": "mm",
+    "leading_x": [
+      -2167.5,
+      -2158.85
+    ],
+    "maximum_shift": 14.59,
+    "end_shift": 0.0
+  },
+  "Front bumper cover / front": {
+    "corners": 29310,
+    "median_degrees": 0.4576,
+    "max_degrees": 3.6764
+  },
+  "Body trim / hood": {
+    "corners": 13592,
+    "median_degrees": 0.2554,
+    "max_degrees": 2.5658
+  },
+  "Body trim / doors": {
+    "corners": 73966,
+    "median_degrees": 0.3367,
+    "max_degrees": 3.6462
+  },
+  "Driver door trim.001 / doors": {
+    "corners": 21866,
+    "median_degrees": 0.2363,
+    "max_degrees": 2.5742
+  },
+  "Front fender L / wing": {
+    "corners": 41183,
+    "median_degrees": 0.8955,
+    "max_degrees": 3.8059
+  },
+  "Front fender R / wing": {
+    "corners": 41183,
+    "median_degrees": 0.895,
+    "max_degrees": 3.8056
+  },
+  "result": "4bd9e1e4f639286de73a0cd10ebf5a1d135e7a0bfe8dfcb3038b237861f669c1"
+}

@@ -2,8 +2,8 @@
   "validator": "2.0.0-dev.3.10",
   "models": {
     "exterior": {
-      "bytes": 13059952,
-      "sha256": "82acaa3e3482a46b96c2a9d81f672ca026825722a94aea2d85fa67ab03b6b449",
+      "bytes": 13085204,
+      "sha256": "7d945a74df7b9f5df66ef523e79869f0b5251fbc71f6dc5d02fd774b934514ec",
       "uncompressed": {
         "numErrors": 0,
         "numWarnings": 0,
@@ -66,8 +66,8 @@
       }
     },
     "corner": {
-      "bytes": 2615396,
-      "sha256": "579e8ac044b71479ea0b0309f15ee7a63f0cfed6c8441911361a5a351de97acd",
+      "bytes": 2615436,
+      "sha256": "cb087028e9637326363ebfa15dade4ce0c5b531220620b6b7783675877d1cb61",
       "uncompressed": {
         "numErrors": 0,
         "numWarnings": 0,
@@ -93,8 +93,8 @@
       }
     },
     "cabin": {
-      "bytes": 2738580,
-      "sha256": "5116faf2ab03503b6ed2a28183296022768d7bdb4da0f74c42834af80eb3ee90",
+      "bytes": 2761480,
+      "sha256": "5ca8cf44699f85648e60c49e17c7c2912835763ffaba7f3e09c16fcace74b074",
       "uncompressed": {
         "numErrors": 0,
         "numWarnings": 0,
